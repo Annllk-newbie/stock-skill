@@ -6,7 +6,8 @@ còn tìm bài báo bằng WebSearch lúc 5 giờ sáng hay ra bài năm cũ ho�
 GitHub (lịch ở .github/workflows/quoc-te.yml), lấy mỗi số từ HAI nguồn độc lập và tự gắn nhãn theo
 nguyen-tac.md; bản tin chỉ việc đọc file (scripts/quoc_te.py).
 
-Nguồn: Yahoo Finance (lịch sử), CNBC (số mới nhất), FRED, Bộ Tài chính Mỹ (lợi suất), Cboe (VIX), Vietcombank (giá USD).
+Nguồn: nasdaq.com, CNBC (số mới nhất), Bộ Tài chính Mỹ (lợi suất), Cboe (VIX), Nikkei Inc., Vietcombank (giá USD);
+Yahoo Finance và FRED làm dự phòng (thường chặn máy chủ GitHub).
 
 Cách dùng (trên GitHub Actions; chạy tay cũng được nếu máy có internet):
     python scripts/lay_quoc_te.py --thu-muc du-lieu/quoc-te            # cập nhật 10 ngày gần nhất
@@ -41,10 +42,14 @@ GIU_NGAY = 400
 # kiểu so khớp theo nguyen-tac.md "Số quốc tế": chi_so = % thay đổi lệch ≤ 0,1 điểm %; loi_suat = lệch ≤ 2 điểm cơ bản;
 # gia = lệch ≤ 0,5% (dầu, DXY, vàng). Cấp 1 (FRED chuỗi của Fed/Bộ Tài chính Mỹ, trang của chính Vietcombank): một nguồn là ✔.
 MUC = {
-    "sp500":       ("S&P 500", "chi_so", ("America/New_York", 16, 0), [("yahoo", "^GSPC", 2), ("cnbc", ".SPX", 2), ("fred", "SP500", 2)]),
-    "nasdaq":      ("Nasdaq Composite", "chi_so", ("America/New_York", 16, 0), [("yahoo", "^IXIC", 2), ("cnbc", ".IXIC", 2), ("fred", "NASDAQCOM", 2)]),
-    "dow":         ("Dow Jones", "chi_so", ("America/New_York", 16, 0), [("yahoo", "^DJI", 2), ("cnbc", ".DJI", 2), ("fred", "DJIA", 2)]),
-    "nikkei":      ("Nikkei 225", "chi_so", ("Asia/Tokyo", 15, 30), [("yahoo", "^N225", 2), ("cnbc", ".N225", 2), ("fred", "NIKKEI225", 2)]),
+    "sp500":       ("S&P 500", "chi_so", ("America/New_York", 16, 0),
+                    [("nasdaq", "SPX", 2), ("cnbc", ".SPX", 2), ("yahoo", "^GSPC", 2), ("fred", "SP500", 2)]),
+    "nasdaq":      ("Nasdaq Composite", "chi_so", ("America/New_York", 16, 0),
+                    [("nasdaq", "COMP", 1), ("cnbc", ".IXIC", 2), ("yahoo", "^IXIC", 2), ("fred", "NASDAQCOM", 2)]),
+    "dow":         ("Dow Jones", "chi_so", ("America/New_York", 16, 0),
+                    [("nasdaq", "INDU", 2), ("cnbc", ".DJI", 2), ("yahoo", "^DJI", 2), ("fred", "DJIA", 2)]),
+    "nikkei":      ("Nikkei 225", "chi_so", ("Asia/Tokyo", 15, 30),
+                    [("nikkei", "N225", 1), ("cnbc", ".N225", 2), ("yahoo", "^N225", 2), ("fred", "NIKKEI225", 2)]),
     "hang_seng":   ("Hang Seng", "chi_so", ("Asia/Hong_Kong", 16, 10), [("yahoo", "^HSI", 2), ("cnbc", ".HSI", 2)]),
     "shanghai":    ("Shanghai Composite", "chi_so", ("Asia/Shanghai", 15, 0), [("yahoo", "000001.SS", 2), ("cnbc", ".SSEC", 2)]),
     "kospi":       ("Kospi", "chi_so", ("Asia/Seoul", 15, 30), [("yahoo", "^KS11", 2), ("cnbc", ".KS11", 2)]),
@@ -54,14 +59,14 @@ MUC = {
                     [("treasury", "2 Yr", 1), ("fred", "DGS2", 1), ("cnbc", "US2Y", 2)]),
     "breakeven5y": ("Breakeven Mỹ 5 năm (%)", "loi_suat", ("America/New_York", 16, 0), [("fred", "T5YIE", 1)]),
     "dxy":         ("DXY", "gia", ("America/New_York", 17, 0), [("yahoo", "DX-Y.NYB", 2), ("cnbc", ".DXY", 2)]),
-    "vix":         ("VIX", "gia", ("America/New_York", 16, 15), [("cboe", "VIX", 1), ("yahoo", "^VIX", 2), ("cnbc", ".VIX", 2), ("fred", "VIXCLS", 2)]),
+    "vix":         ("VIX", "gia", ("America/New_York", 16, 15), [("cboe", "VIX", 1), ("cboe_q", "VIX", 1), ("cnbc", ".VIX", 2), ("yahoo", "^VIX", 2), ("fred", "VIXCLS", 2)]),
     "brent":       ("Brent kỳ hạn gần (USD/thùng)", "gia", ("Europe/London", 19, 30), [("yahoo", "BZ=F", 2), ("cnbc", "@LCO.1", 2)]),
     "vang":        ("Vàng kỳ hạn gần (USD/ounce)", "gia", ("America/New_York", 17, 0), [("yahoo", "GC=F", 2), ("cnbc", "@GC.1", 2)]),
     "usd_vcb_ban": ("Giá bán USD Vietcombank (đồng)", "dung_so", ("Asia/Ho_Chi_Minh", 23, 59), [("vcb", "USD", 1)]),
 }
-# Nguồn (thử 12/2026 trên máy chủ GitHub): stooq đòi apikey (trả trang HTML) → bỏ; Yahoo chặn khi gọi dồn (429) → gọi lần lượt;
-# FRED chậm → chờ 45 giây. CNBC chỉ có số MỚI NHẤT (một lần gọi cho mọi mã) nên làm nguồn thứ hai cho phiên vừa đóng cửa.
-# Bộ Tài chính Mỹ (lợi suất) và Cboe (VIX) là nơi công bố gốc: cấp 1.
+# Nguồn (thử 08/12/2026 trên máy chủ GitHub): đọc được CNBC, treasury.gov, Cboe, Vietcombank; Yahoo (429) và FRED (hết giờ)
+# chặn máy chủ GitHub – vẫn giữ làm nguồn dự phòng; stooq đòi apikey → bỏ. CNBC chỉ có số MỚI NHẤT (một lần gọi cho mọi mã).
+# Nơi công bố gốc là cấp 1: Bộ Tài chính Mỹ (lợi suất), Cboe (VIX), Nasdaq (Nasdaq Composite), Nikkei Inc. (Nikkei 225).
 KHAC_DINH_NGHIA = set()
 NGUONG = {"chi_so": 0.1, "loi_suat": 0.02, "gia": 0.5}
 
@@ -73,7 +78,7 @@ HOST_KHOA = threading.Lock()
 HET_GIO = [None]       # mốc dừng tải (giới hạn tổng thời gian của cả lượt)
 
 
-def tai(url, lan=2, cho=3, cho_doc=15):
+def tai(url, lan=2, cho=3, cho_doc=15, them_header=None):
     host = urllib.parse.urlparse(url).netloc
     loi = None
     for i in range(lan):
@@ -83,7 +88,7 @@ def tai(url, lan=2, cho=3, cho_doc=15):
         if HET_GIO[0] and time.time() > HET_GIO[0]:
             raise RuntimeError(f"{host}: hết thời gian của lượt chạy")
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", **(them_header or {})})
             with urllib.request.urlopen(req, timeout=cho_doc) as r:
                 s = r.read().decode("utf-8", "replace")
             with HOST_KHOA:
@@ -126,6 +131,8 @@ def fred(ma, ngay_bat_dau):
     s = tai(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={ma}&cosd={ngay_bat_dau.isoformat()}", cho_doc=45)
     out = {}
     for r in csv.reader(s.splitlines()[1:]):
+        if len(r) >= 2 and dt.date.fromisoformat(r[0]) < ngay_bat_dau:
+            continue
         if len(r) >= 2 and r[1] not in (".", ""):
             try:
                 out[dt.date.fromisoformat(r[0])] = float(r[1])
@@ -152,9 +159,11 @@ def cnbc(ma, ngay_bat_dau):
     q = next((x for x in qs if x.get("symbol") == ma), None)
     if not q or not q.get("last"):
         raise RuntimeError(f"cnbc {ma}: không có trong kết quả")
-    t = q.get("last_time") or ""
-    luc = dt.datetime.strptime(t[:19], "%Y-%m-%dT%H:%M:%S")
-    ngay = luc.date()
+    t = (q.get("last_time") or "").strip()
+    try:
+        ngay = dt.date.fromisoformat(t[:10])   # "2026-12-07T17:15:00.000-0500" hoặc "2026-12-07"
+    except ValueError:
+        raise RuntimeError(f"cnbc {ma}: không đọc được ngày {t!r}")
     v = so(q["last"])
     if q.get("change_pct") not in (None, "", "UNCH"):
         PCT[(f"cnbc:{ma}", ngay)] = so(q["change_pct"])
@@ -199,6 +208,61 @@ def cboe(ma, ngay_bat_dau):
     return out
 
 
+def nasdaq(ma, ngay_bat_dau):
+    """Lịch sử chỉ số trên nasdaq.com (Nasdaq Composite: nơi công bố gốc)."""
+    url = (f"https://api.nasdaq.com/api/quote/{ma}/historical?assetclass=index&fromdate={ngay_bat_dau.isoformat()}"
+           f"&todate={dt.date.today().isoformat()}&limit=60")
+    j = json.loads(tai(url, them_header={"Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com",
+                                          "Referer": "https://www.nasdaq.com/"}))
+    rows = (((j.get("data") or {}).get("tradesTable") or {}).get("rows")) or []
+    out = {}
+    for r in rows:
+        try:
+            out[dt.datetime.strptime(r["date"], "%m/%d/%Y").date()] = so(r["close"])
+        except (KeyError, ValueError):
+            continue
+    if not out:
+        raise RuntimeError(f"nasdaq {ma}: không có dòng ({str(j.get('status'))[:80]})")
+    return out
+
+
+def nikkei(ma, ngay_bat_dau):
+    """Bảng giá đóng cửa hằng ngày do Nikkei Inc. công bố (cấp 1)."""
+    s = tai("https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv", cho_doc=30)
+    out = {}
+    for r in csv.reader(s.lstrip("\ufeff").splitlines()[1:]):
+        if len(r) < 2:
+            continue
+        for f in ("%Y/%m/%d", "%Y-%m-%d", "%m/%d/%Y"):
+            try:
+                d = dt.datetime.strptime(r[0].strip(), f).date()
+                break
+            except ValueError:
+                d = None
+        if d and d >= ngay_bat_dau:
+            try:
+                out[d] = so(r[1])
+            except ValueError:
+                continue
+    if not out:
+        raise RuntimeError("nikkei: không đọc được bảng")
+    return out
+
+
+def cboe_q(ma, ngay_bat_dau):
+    """Giá đóng cửa trong ngày của Cboe (bảng lịch sử Cboe chỉ có từ hôm sau)."""
+    j = json.loads(tai(f"https://cdn.cboe.com/api/global/delayed_quotes/quotes/_{ma}.json"))
+    d = j.get("data") or {}
+    t = str(d.get("last_trade_time") or j.get("timestamp") or "")
+    gia = d.get("close") or d.get("current_price")
+    if not t or gia in (None, ""):
+        raise RuntimeError(f"cboe_q {ma}: thiếu giờ hoặc giá")
+    ngay = dt.date.fromisoformat(t[:10])
+    if d.get("prev_day_close"):
+        PCT[(f"cboe_q:{ma}", ngay)] = (float(gia) / float(d["prev_day_close"]) - 1) * 100
+    return {ngay: float(gia)}
+
+
 def vcb(ma, ngay_bat_dau):
     """Bảng tỷ giá XML của Vietcombank: số hiện tại kèm giờ cập nhật (giờ Việt Nam)."""
     s = tai("https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx")
@@ -220,10 +284,12 @@ def vcb(ma, ngay_bat_dau):
     raise RuntimeError("vcb: không có dòng USD")
 
 
-DOC = {"yahoo": yahoo, "fred": fred, "cnbc": cnbc, "treasury": treasury, "cboe": cboe}
+DOC = {"yahoo": yahoo, "fred": fred, "cnbc": cnbc, "treasury": treasury, "cboe": cboe, "cboe_q": cboe_q,
+       "nasdaq": nasdaq, "nikkei": nikkei}
 TEN_NGUON = {"yahoo": "Yahoo Finance", "fred": "FRED", "vcb": "vietcombank.com.vn", "cnbc": "CNBC",
-             "treasury": "treasury.gov", "cboe": "Cboe"}
-GIAN_CACH = {"yahoo": 1.5, "fred": 0.5}   # giây giữa hai lần gọi cùng nguồn (Yahoo trả 429 khi gọi dồn)
+             "treasury": "treasury.gov", "cboe": "Cboe", "cboe_q": "Cboe (trong ngày)", "nasdaq": "nasdaq.com",
+             "nikkei": "indexes.nikkei.co.jp"}
+GIAN_CACH = {"yahoo": 1.5, "fred": 0.5, "nasdaq": 1.0}   # giây giữa hai lần gọi cùng nguồn (Yahoo trả 429 khi gọi dồn)
 
 
 # ---------- gắn nhãn ----------
