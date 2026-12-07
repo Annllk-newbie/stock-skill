@@ -17,7 +17,9 @@ Ghi trong --thu-muc:
 Chỉ dùng thư viện chuẩn của Python. Không lấy giá cổ phiếu Việt Nam (chỉ VND MCP).
 """
 import argparse
+import concurrent.futures as cf
 import csv
+import threading
 import datetime as dt
 import json
 import os
@@ -59,16 +61,33 @@ NGUONG = {"chi_so": 0.1, "loi_suat": 0.02, "gia": 0.5}
 
 
 # ---------- tải ----------
-def tai(url, lan=3, cho=4):
+HOST_LOI = {}          # số lần lỗi theo tên miền: trang chặn máy chủ GitHub thì bỏ nhanh, không chờ từng mã
+HOST_KHOA = threading.Lock()
+HET_GIO = [None]       # mốc dừng tải (giới hạn tổng thời gian của cả lượt)
+
+
+def tai(url, lan=2, cho=3):
+    host = urllib.parse.urlparse(url).netloc
     loi = None
     for i in range(lan):
+        with HOST_KHOA:
+            if HOST_LOI.get(host, 0) >= 3:
+                raise RuntimeError(f"{host}: bỏ qua sau 3 lần lỗi liên tiếp ({loi or 'trang chặn hoặc không phản hồi'})")
+        if HET_GIO[0] and time.time() > HET_GIO[0]:
+            raise RuntimeError(f"{host}: hết thời gian của lượt chạy")
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-            with urllib.request.urlopen(req, timeout=25) as r:
-                return r.read().decode("utf-8", "replace")
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                s = r.read().decode("utf-8", "replace")
+            with HOST_KHOA:
+                HOST_LOI[host] = 0
+            return s
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             loi = e
-            time.sleep(cho * (i + 1))
+            with HOST_KHOA:
+                HOST_LOI[host] = HOST_LOI.get(host, 0) + 1
+            if i + 1 < lan:
+                time.sleep(cho)
     raise RuntimeError(f"{url}: {loi}")
 
 
@@ -245,6 +264,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--thu-muc", required=True)
     ap.add_argument("--bu", type=int, default=10, help="số ngày gần nhất cần ghi/ghi lại (mặc định 10)")
+    ap.add_argument("--gioi-han-giay", type=int, default=240, help="giới hạn tổng thời gian tải (giây)")
     a = ap.parse_args()
 
     bay_gio = dt.datetime.now(dt.timezone.utc)
@@ -252,25 +272,34 @@ def main():
     tu_ngay = (bay_gio - dt.timedelta(days=a.bu)).date()
     lay_luc = bay_gio.strftime("%Y-%m-%d %H:%M")
     ket_qua_nguon, moi = {}, []
-    cache = {}
-    for muc, (ten, kieu, (mui, gio, phut), nguon) in MUC.items():
-        nguon_co = []
-        gio_vcb = None
-        for loai, ma, cap in nguon:
-            k = f"{loai}:{ma}"
+    HET_GIO[0] = time.time() + a.gioi_han_giay
+    # tải song song mọi (nguồn, mã) một lần
+    viec = {f"{l}:{m}": (l, m) for _, _, _, ng in MUC.values() for l, m, _ in ng}
+
+    def mot(lm):
+        l, m = lm
+        return vcb(m, bat_dau) if l == "vcb" else (DOC[l](m, bat_dau), None)
+
+    cache, gio_vcb = {}, None
+    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+        fut = {ex.submit(mot, lm): k for k, lm in viec.items()}
+        for f in cf.as_completed(fut):
+            k = fut[f]
             try:
-                if loai == "vcb":
-                    s, gio_vcb = vcb(ma, bat_dau)
-                else:
-                    if k not in cache:
-                        cache[k] = DOC[loai](ma, bat_dau)
-                    s = cache[k]
-                # bỏ phiên chưa đóng cửa (số đang chạy trong phiên)
-                s = {d: v for d, v in s.items() if loai == "vcb" or phien_da_dong(d, mui, gio, phut, bay_gio)}
-                nguon_co.append((loai, ma, cap, s))
-                ket_qua_nguon[k] = f"ok ({len(s)} ngày, mới nhất {max(s) if s else '—'})"
+                cache[k], g = f.result()
+                gio_vcb = g or gio_vcb
             except Exception as e:  # noqa: BLE001 – ghi lỗi từng nguồn, không dừng cả lượt
                 ket_qua_nguon[k] = f"LỖI: {str(e)[:160]}"
+    for muc, (ten, kieu, (mui, gio, phut), nguon) in MUC.items():
+        nguon_co = []
+        for loai, ma, cap in nguon:
+            k = f"{loai}:{ma}"
+            if k not in cache:
+                continue
+            # bỏ phiên chưa đóng cửa (số đang chạy trong phiên)
+            s = {d: v for d, v in cache[k].items() if loai == "vcb" or phien_da_dong(d, mui, gio, phut, bay_gio)}
+            nguon_co.append((loai, ma, cap, s))
+            ket_qua_nguon[k] = f"ok ({len(s)} ngày, mới nhất {max(s) if s else '—'})"
         ngay_co = sorted({d for _, _, _, s in nguon_co for d in s if d >= tu_ngay})
         for d in ngay_co:
             r = gan_nhan(muc, kieu, nguon_co, d)
