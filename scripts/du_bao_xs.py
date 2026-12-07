@@ -442,9 +442,17 @@ def tom_tat(out):
                     f"bootstrap {k['xac_suat_bootstrap_thang']}, {k['so_diem_thi']} điểm thi; "
                     f"đúng hướng {100*k['ty_le_dung_huong_thi']:.0f}% vs cơ sở {100*k['ty_le_dung_huong_co_so_thi']:.0f}%); "
                     f"vùng 80% phủ {k['do_phu_vung_80_pct']}%; giữ: {', '.join(k['tin_hieu_giu']) or 'không'}")
-        for ma, x in v["hom_nay"].items():
-            dong.append(f"  {ma}: P(tăng sau {h} phiên) {x['xac_suat_tang_pct']}% "
-                        f"(cơ sở {x['xac_suat_co_so_pct']}%), vùng 80% {x['vung_80']}")
+        hn = v["hom_nay"]
+        xs = {x["xac_suat_tang_pct"] for x in hn.values()}
+        if k["ket_luan"] != "co_loi_the" and len(xs) == 1:
+            # mọi mã cùng một con số = mức cơ sở chung: ghi MỘT dòng (bản tin chép dòng này, không lặp theo mã)
+            dong.append(f"  Mọi mã: P(tăng sau {h} phiên) = mức cơ sở {xs.pop()}% (chưa có tín hiệu nào đoán hướng tốt hơn "
+                        f"tỷ lệ tăng trong quá khứ)")
+            dong += [f"  {ma}: vùng 80% {x['vung_80']}" for ma, x in hn.items()]
+        else:
+            for ma, x in hn.items():
+                dong.append(f"  {ma}: P(tăng sau {h} phiên) {x['xac_suat_tang_pct']}% "
+                            f"(cơ sở {x['xac_suat_co_so_pct']}%), vùng 80% {x['vung_80']}")
     t = out.get("lich_su", {}).get("tong")
     if t:
         dong.append(f"Lịch sử: {t['so_du_bao_da_cham']} dự báo đã chấm, Brier {t['brier_trung_binh']} "

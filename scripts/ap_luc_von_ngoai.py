@@ -35,6 +35,7 @@ import json
 import math
 import sys
 
+NGUONG_DO_PHU = 60  # % trọng số có dữ liệu tối thiểu để công bố điểm
 COLS = ["kn_rong_hose_ty", "dxy", "ust10y", "ust2y", "fed_xs_tang", "usd_vnd_trung_tam", "usd_vnd_nh_ban",
         "usd_vnd_tu_do_ban", "lien_nh_qua_dem", "omo_rong_ty", "etf_tuan_ty", "khu_vuc_tuan_trieu_usd", "brent"]
 
@@ -310,10 +311,14 @@ def verify(rows, horizon=5, min_rows=40):
 
 
 def text(res):
-    L = [f"Áp lực bán của khối ngoại (toàn thị trường), ngày {res['ngay']}: {res['diem'] if res['diem'] is not None else '—'}/100 – {res['muc']}"
-         f" (dựa trên {res['do_phu_pct']}% trọng số có dữ liệu)"]
-    if res["do_phu_pct"] < 60:
-        L.append("  ⚠ Độ tin cậy thấp: thiếu nhiều chỉ báo, điểm có thể lệch nhiều khi bổ sung số.")
+    if res["do_phu_pct"] < NGUONG_DO_PHU:
+        # Dưới ngưỡng: KHÔNG công bố điểm (12/2026: điểm 95/100 dựa trên 42% dữ liệu gây hiểu lầm)
+        L = [f"Áp lực bán của khối ngoại (toàn thị trường), ngày {res['ngay']}: CHƯA ĐỦ DỮ LIỆU để chấm điểm "
+             f"(chỉ {res['do_phu_pct']}% trọng số có số, cần ≥ {NGUONG_DO_PHU}%). Bản tin ghi \"áp lực bán: chưa đủ dữ liệu\"; "
+             f"điểm tạm {res['diem'] if res['diem'] is not None else '—'}/100 không được dùng."]
+    else:
+        L = [f"Áp lực bán của khối ngoại (toàn thị trường), ngày {res['ngay']}: {res['diem'] if res['diem'] is not None else '—'}/100 – {res['muc']}"
+             f" (dựa trên {res['do_phu_pct']}% trọng số có dữ liệu)"]
     if res.get("thay_doi"):
         L.append(f"  So với {res['thay_doi']['ngay']}: {res['thay_doi']['diem']}/100")
     keys = sorted([i for i in res["chi_bao"] if i["diem"] is not None], key=lambda i: -i["diem"] * i["trong_so"])
@@ -344,6 +349,7 @@ def main():
     e = len(rows) - 1
     s, items, cov = score_at(rows, e)
     res = {"ngay": rows[e]["date"].isoformat(), "diem": s, "muc": level(s), "do_phu_pct": cov, "chi_bao": items,
+           "cong_bo_diem": cov >= NGUONG_DO_PHU,
            "kiem_chung": verify(rows, args.chan_troi),
            "ghi_chu": "Quy tắc theo lý thuyết cho tới khi kiểm chứng đủ dữ liệu. Không phải khuyến nghị mua/bán."}
     for back in range(5, 0, -1):

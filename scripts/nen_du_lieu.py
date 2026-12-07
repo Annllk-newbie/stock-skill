@@ -147,7 +147,9 @@ def tom_tat(goc, hom_nay, ket_qua):
             j = json.load(open(pj, encoding="utf-8"))
             diem = j.get("diem") or j.get("diem_ap_luc")
             muc = j.get("muc") or j.get("muc_do")
-            L.append(f"- Điểm áp lực: {diem} ({muc}); độ phủ {j.get('do_phu', '?')}; kiểm chứng: {j.get('kiem_chung', {}).get('trang_thai', 'chưa') if isinstance(j.get('kiem_chung'), dict) else j.get('kiem_chung', 'chưa')}")
+            if j.get("cong_bo_diem") is False:
+                diem, muc = "chưa đủ dữ liệu", f"độ phủ {j.get('do_phu_pct')}% < 60%"
+            L.append(f"- Điểm áp lực: {diem} ({muc}); độ phủ {j.get('do_phu_pct', j.get('do_phu', '?'))}; kiểm chứng: {j.get('kiem_chung', {}).get('trang_thai', 'chưa') if isinstance(j.get('kiem_chung'), dict) else j.get('kiem_chung', 'chưa')}")
         except Exception as e:  # noqa: BLE001
             L.append(f"- Không đọc được ap_luc_von_ngoai.json ({e})")
     vp = os.path.join(goc, "data", "von-ngoai.csv")
