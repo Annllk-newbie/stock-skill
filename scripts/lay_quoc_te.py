@@ -43,11 +43,11 @@ GIU_NGAY = 400
 # gia = lệch ≤ 0,5% (dầu, DXY, vàng). Cấp 1 (FRED chuỗi của Fed/Bộ Tài chính Mỹ, trang của chính Vietcombank): một nguồn là ✔.
 MUC = {
     "sp500":       ("S&P 500", "chi_so", ("America/New_York", 16, 0),
-                    [("nasdaq", "SPX", 2), ("cnbc", ".SPX", 2), ("yahoo", "^GSPC", 2), ("fred", "SP500", 2)]),
+                    [("cnbc", ".SPX", 2), ("wsj", "SPX", 2), ("yahoo", "^GSPC", 2), ("fred", "SP500", 2)]),
     "nasdaq":      ("Nasdaq Composite", "chi_so", ("America/New_York", 16, 0),
                     [("nasdaq", "COMP", 1), ("cnbc", ".IXIC", 2), ("yahoo", "^IXIC", 2), ("fred", "NASDAQCOM", 2)]),
     "dow":         ("Dow Jones", "chi_so", ("America/New_York", 16, 0),
-                    [("nasdaq", "INDU", 2), ("cnbc", ".DJI", 2), ("yahoo", "^DJI", 2), ("fred", "DJIA", 2)]),
+                    [("cnbc", ".DJI", 2), ("wsj", "DJIA", 2), ("yahoo", "^DJI", 2), ("fred", "DJIA", 2)]),
     "nikkei":      ("Nikkei 225", "chi_so", ("Asia/Tokyo", 15, 30),
                     [("nikkei", "N225", 1), ("cnbc", ".N225", 2), ("yahoo", "^N225", 2), ("fred", "NIKKEI225", 2)]),
     "hang_seng":   ("Hang Seng", "chi_so", ("Asia/Hong_Kong", 16, 10), [("yahoo", "^HSI", 2), ("cnbc", ".HSI", 2)]),
@@ -59,14 +59,16 @@ MUC = {
                     [("treasury", "2 Yr", 1), ("fred", "DGS2", 1), ("cnbc", "US2Y", 2)]),
     "breakeven5y": ("Breakeven Mỹ 5 năm (%)", "loi_suat", ("America/New_York", 16, 0), [("fred", "T5YIE", 1)]),
     "dxy":         ("DXY", "gia", ("America/New_York", 17, 0), [("yahoo", "DX-Y.NYB", 2), ("cnbc", ".DXY", 2)]),
-    "vix":         ("VIX", "gia", ("America/New_York", 16, 15), [("cboe", "VIX", 1), ("cboe_q", "VIX", 1), ("cnbc", ".VIX", 2), ("yahoo", "^VIX", 2), ("fred", "VIXCLS", 2)]),
-    "brent":       ("Brent kỳ hạn gần (USD/thùng)", "gia", ("Europe/London", 19, 30), [("yahoo", "BZ=F", 2), ("cnbc", "@LCO.1", 2)]),
+    "vix":         ("VIX", "gia", ("America/New_York", 16, 15), [("cboe", "VIX", 1), ("cnbc", ".VIX", 2), ("yahoo", "^VIX", 2), ("fred", "VIXCLS", 2)]),
+    "brent":       ("Brent kỳ hạn gần (USD/thùng)", "gia", ("Europe/London", 19, 30), [("yahoo", "BZ=F", 2)]),
+    # Brent: CNBC ghi ngày giao dịch mới ngay sau giờ chốt của ICE → không dùng; Brent chính lấy từ VND.
     "vang":        ("Vàng kỳ hạn gần (USD/ounce)", "gia", ("America/New_York", 17, 0), [("yahoo", "GC=F", 2), ("cnbc", "@GC.1", 2)]),
     "usd_vcb_ban": ("Giá bán USD Vietcombank (đồng)", "dung_so", ("Asia/Ho_Chi_Minh", 23, 59), [("vcb", "USD", 1)]),
 }
 # Nguồn (thử 08/12/2026 trên máy chủ GitHub): đọc được CNBC, treasury.gov, Cboe, Vietcombank; Yahoo (429) và FRED (hết giờ)
 # chặn máy chủ GitHub – vẫn giữ làm nguồn dự phòng; stooq đòi apikey → bỏ. CNBC chỉ có số MỚI NHẤT (một lần gọi cho mọi mã).
 # Nơi công bố gốc là cấp 1: Bộ Tài chính Mỹ (lợi suất), Cboe (VIX), Nasdaq (Nasdaq Composite), Nikkei Inc. (Nikkei 225).
+# Thử 08/12: nasdaq.com không có SPX/INDU (400), Cboe giá trong ngày 403 → bỏ. WSJ đang thử nghiệm.
 KHAC_DINH_NGHIA = set()
 NGUONG = {"chi_so": 0.1, "loi_suat": 0.02, "gia": 0.5}
 
@@ -164,13 +166,8 @@ def cnbc(ma, ngay_bat_dau):
         ngay = dt.date.fromisoformat(t[:10])   # "2026-12-07T17:15:00.000-0500" hoặc "2026-12-07"
     except ValueError:
         raise RuntimeError(f"cnbc {ma}: không đọc được ngày {t!r}")
-    v = so(q["last"])
-    if q.get("change_pct") not in (None, "", "UNCH"):
-        PCT[(f"cnbc:{ma}", ngay)] = so(q["change_pct"])
-    elif q.get("previous_day_closing"):
-        p0 = so(q["previous_day_closing"])
-        PCT[(f"cnbc:{ma}", ngay)] = (v / p0 - 1) * 100 if p0 else None
-    return {ngay: v}
+    # KHÔNG dùng change_pct của CNBC: quanh giờ giao phiên nó về 0 (thử 08/12/2026); % tính từ số đã lưu ở các lần trước.
+    return {ngay: so(q["last"])}
 
 
 def treasury(cot, ngay_bat_dau):
@@ -226,6 +223,23 @@ def nasdaq(ma, ngay_bat_dau):
     return out
 
 
+def wsj(ma, ngay_bat_dau):
+    """Bảng giá lịch sử của Wall Street Journal (thử nghiệm; trang có thể chặn máy chủ)."""
+    url = (f"https://www.wsj.com/market-data/quotes/index/{ma}/historical-prices/download?MOD_VIEW=page&num_rows=30"
+           f"&range_days=30&startDate={ngay_bat_dau:%m/%d/%Y}&endDate={dt.date.today():%m/%d/%Y}")
+    s = tai(url)
+    out = {}
+    for r in csv.DictReader(s.lstrip("\ufeff").splitlines()):
+        r = {k.strip(): v for k, v in r.items() if k}
+        try:
+            out[dt.datetime.strptime(r["Date"].strip(), "%m/%d/%y").date()] = so(r["Close"])
+        except (KeyError, ValueError, AttributeError):
+            continue
+    if not out:
+        raise RuntimeError(f"wsj {ma}: không đọc được bảng ({s[:60]!r})")
+    return out
+
+
 def nikkei(ma, ngay_bat_dau):
     """Bảng giá đóng cửa hằng ngày do Nikkei Inc. công bố (cấp 1)."""
     s = tai("https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv", cho_doc=30)
@@ -249,20 +263,6 @@ def nikkei(ma, ngay_bat_dau):
     return out
 
 
-def cboe_q(ma, ngay_bat_dau):
-    """Giá đóng cửa trong ngày của Cboe (bảng lịch sử Cboe chỉ có từ hôm sau)."""
-    j = json.loads(tai(f"https://cdn.cboe.com/api/global/delayed_quotes/quotes/_{ma}.json"))
-    d = j.get("data") or {}
-    t = str(d.get("last_trade_time") or j.get("timestamp") or "")
-    gia = d.get("close") or d.get("current_price")
-    if not t or gia in (None, ""):
-        raise RuntimeError(f"cboe_q {ma}: thiếu giờ hoặc giá")
-    ngay = dt.date.fromisoformat(t[:10])
-    if d.get("prev_day_close"):
-        PCT[(f"cboe_q:{ma}", ngay)] = (float(gia) / float(d["prev_day_close"]) - 1) * 100
-    return {ngay: float(gia)}
-
-
 def vcb(ma, ngay_bat_dau):
     """Bảng tỷ giá XML của Vietcombank: số hiện tại kèm giờ cập nhật (giờ Việt Nam)."""
     s = tai("https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx")
@@ -284,19 +284,25 @@ def vcb(ma, ngay_bat_dau):
     raise RuntimeError("vcb: không có dòng USD")
 
 
-DOC = {"yahoo": yahoo, "fred": fred, "cnbc": cnbc, "treasury": treasury, "cboe": cboe, "cboe_q": cboe_q,
-       "nasdaq": nasdaq, "nikkei": nikkei}
+DOC = {"yahoo": yahoo, "fred": fred, "cnbc": cnbc, "treasury": treasury, "cboe": cboe,
+       "nasdaq": nasdaq, "nikkei": nikkei, "wsj": wsj}
 TEN_NGUON = {"yahoo": "Yahoo Finance", "fred": "FRED", "vcb": "vietcombank.com.vn", "cnbc": "CNBC",
-             "treasury": "treasury.gov", "cboe": "Cboe", "cboe_q": "Cboe (trong ngày)", "nasdaq": "nasdaq.com",
+             "treasury": "treasury.gov", "cboe": "Cboe", "nasdaq": "nasdaq.com", "wsj": "WSJ",
              "nikkei": "indexes.nikkei.co.jp"}
 GIAN_CACH = {"yahoo": 1.5, "fred": 0.5, "nasdaq": 1.0}   # giây giữa hai lần gọi cùng nguồn (Yahoo trả 429 khi gọi dồn)
 
 
 # ---------- gắn nhãn ----------
-def pct(chuoi, ngay, khoa=None):
+LICH_SU = {}   # muc → {ngày: số đã lưu} từ quoc-te.csv (để tính % khi nguồn chỉ có số mới nhất, như CNBC)
+
+
+def pct(chuoi, ngay, khoa=None, muc=None):
     if khoa and (khoa, ngay) in PCT:
         return PCT[(khoa, ngay)]
     truoc = [d for d in chuoi if d < ngay]
+    if not truoc and muc in LICH_SU:
+        chuoi = {**LICH_SU[muc], ngay: chuoi[ngay]}
+        truoc = [d for d in chuoi if d < ngay and (ngay - d).days <= 7]
     if not truoc:
         return None
     c0 = chuoi[max(truoc)]
@@ -335,7 +341,7 @@ def _gan_nhan(muc, kieu, nguon_co, ngay):
         return None
     co.sort(key=lambda x: x[2])  # cấp cao (số nhỏ) trước
     l1, m1, c1, s1 = co[0]
-    v1, p1 = s1[ngay], pct(s1, ngay, f"{l1}:{m1}")
+    v1, p1 = s1[ngay], pct(s1, ngay, f"{l1}:{m1}", muc)
     dong = {"ngay": ngay.isoformat(), "muc": muc, "gia_tri": round(v1, 4), "thay_doi_pct": None if p1 is None else round(p1, 2),
             "nguon_1": f"{TEN_NGUON[l1]} {m1}", "gia_tri_1": round(v1, 4), "nguon_2": "", "gia_tri_2": "", "ghi_chu": ""}
     doc_lap = [(l, m, c, s) for l, m, c, s in co[1:] if (muc, l) not in KHAC_DINH_NGHIA and l != l1]
@@ -344,7 +350,7 @@ def _gan_nhan(muc, kieu, nguon_co, ngay):
         dong["ghi_chu"] = "nguồn cấp 1"
         for l2, m2, _, s2 in doc_lap:  # nguồn đối chiếu: chỉ ghi khi khớp, lệch thì ghi chú (số cấp 1 vẫn ✔)
             v2 = s2[ngay]
-            if khop(kieu, v1, v2, p1, pct(s2, ngay, f"{l2}:{m2}")):
+            if khop(kieu, v1, v2, p1, pct(s2, ngay, f"{l2}:{m2}", muc)):
                 dong["nguon_2"], dong["gia_tri_2"] = f"{TEN_NGUON[l2]} {m2}", round(v2, 4)
                 break
             dong["ghi_chu"] += f"; {TEN_NGUON[l2]} {m2} lệch ({round(v2, 4)})"
@@ -354,14 +360,14 @@ def _gan_nhan(muc, kieu, nguon_co, ngay):
         dong["ghi_chu"] = "một nguồn"
         return dong
     l2, m2, _, s2 = doc_lap[0]
-    v2, p2 = s2[ngay], pct(s2, ngay, f"{l2}:{m2}")
+    v2, p2 = s2[ngay], pct(s2, ngay, f"{l2}:{m2}", muc)
     dong["nguon_2"], dong["gia_tri_2"] = f"{TEN_NGUON[l2]} {m2}", round(v2, 4)
     if khop(kieu, v1, v2, p1, p2):
         dong["nhan"] = "✔"
     else:
         # thử nguồn thứ ba trước khi kết luận mâu thuẫn
         for l3, m3, _, s3 in doc_lap[1:]:
-            v3, p3 = s3[ngay], pct(s3, ngay, f"{l3}:{m3}")
+            v3, p3 = s3[ngay], pct(s3, ngay, f"{l3}:{m3}", muc)
             if khop(kieu, v1, v3, p1, p3):
                 dong["nguon_2"], dong["gia_tri_2"], dong["nhan"] = f"{TEN_NGUON[l3]} {m3}", round(v3, 4), "✔"
                 dong["ghi_chu"] = f"{TEN_NGUON[l2]} lệch ({round(v2, 4)})"
@@ -405,6 +411,11 @@ def main():
     tu_ngay = (bay_gio - dt.timedelta(days=a.bu)).date()
     lay_luc = bay_gio.strftime("%Y-%m-%d %H:%M")
     ket_qua_nguon, moi = {}, []
+    for r in doc_csv(os.path.join(a.thu_muc, "quoc-te.csv")):
+        try:
+            LICH_SU.setdefault(r["muc"], {})[dt.date.fromisoformat(r["ngay"])] = float(r["gia_tri"])
+        except (KeyError, ValueError):
+            continue
     HET_GIO[0] = time.time() + a.gioi_han_giay
     # tải song song mọi (nguồn, mã) một lần
     viec = {f"{l}:{m}": (l, m) for _, _, _, ng in MUC.values() for l, m, _ in ng}
