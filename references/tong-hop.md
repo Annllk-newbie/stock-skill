@@ -120,9 +120,9 @@ Cấu trúc cố định: giữ đúng tên và thứ tự mục; mục không c
 
 ```
 # [MÃ] – Chu kỳ, nguyên nhân và rủi ro – [ngày dữ liệu cuối]
-## 0. Chấm dự báo kỳ trước và dữ liệu hôm nay (dữ liệu đến phiên nào ở VN/Mỹ/châu Á; đã đồng bộ và đọc vault chưa, ghi chú nào của người dùng được dùng; kết quả kiem_tra_du_lieu, dòng tạm; kiểm chứng tuần: x ✔ · y ◐ · z ✖ và các số được đính chính)
+## 0. Chấm dự báo kỳ trước và dữ liệu hôm nay (dữ liệu đến phiên nào ở VN/Mỹ/châu Á; đã đồng bộ và đọc vault chưa, ghi chú nào của người dùng được dùng; kết quả kiem_tra_du_lieu, dòng tạm; kiểm chứng tuần: x ✔ · y ◐ · z ✖ · w ⊘ · v ⏳ (⏳ = chưa công bố lúc chạy, không phải thiếu) và các số được đính chính)
 ## Tóm tắt (4–6 dòng: chu kỳ có thật không, nguyên nhân chính, đang ở đâu, rủi ro lớn nhất)
-## Toàn thị trường: dòng vốn ngoại và tin nền tảng (điểm áp lực và diễn biến từ báo cáo sâu trước; các chỉ báo đang đẩy và kéo; kết quả kiểm chứng; **Chuỗi truyền dẫn** (mục trên); tin F1–F7 quan trọng nhất trong kỳ, mỗi tin kèm chuỗi nhân quả; ba kịch bản cho dòng vốn ngoại 1–2 tuần tới, mỗi kịch bản có dấu hiệu xác nhận; lịch sự kiện nền tảng: họp Fed, CPI/PCE Mỹ, họp báo NHNN, đáo hạn trái phiếu lớn, kỳ xem xét chỉ số)
+## Toàn thị trường: dòng vốn ngoại và tin nền tảng (điểm áp lực và diễn biến từ báo cáo sâu trước – `ap_luc.txt` ghi CHƯA ĐỦ DỮ LIỆU thì viết đúng như vậy, không nêu điểm tạm; các chỉ báo đang đẩy và kéo; kết quả kiểm chứng; **Chuỗi truyền dẫn** (mục trên); tin F1–F7 quan trọng nhất trong kỳ, mỗi tin kèm chuỗi nhân quả; ba kịch bản cho dòng vốn ngoại 1–2 tuần tới, mỗi kịch bản có dấu hiệu xác nhận; lịch sự kiện nền tảng: họp Fed, CPI/PCE Mỹ, họp báo NHNN, đáo hạn trái phiếu lớn, kỳ xem xét chỉ số)
 ## 1. Chu kỳ đo được (số năm dữ liệu; độ dài, độ đều, biên độ; bảng so sánh từng năm; chu kỳ có thay đổi không; so với quan sát của người dùng; kết quả kiểm định so với ngẫu nhiên và đồng pha với VN-Index)
 ## 2. Dòng thời gian đỉnh/đáy và sự kiện
 ## 3. Nguyên nhân: bảng giả thuyết (mức liên kết, trùng/số lần, mức tình cờ, q, cơ chế) + chuỗi nhân quả
