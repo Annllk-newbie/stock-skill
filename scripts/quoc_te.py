@@ -41,7 +41,7 @@ LICH = {
     "breakeven5y": ("my", 1, "lam_phat_ky_vong_5y", "Breakeven Mỹ 5 năm"),
     "dxy": ("my", 0, "dxy", "DXY"),
     "vix": ("my", 0, "vix", "VIX"),
-    "brent": ("my", 0, None, "Brent (Yahoo/stooq, đối chiếu VND)"),
+    "brent": ("my", 0, None, "Brent (Yahoo/CNBC, đối chiếu VND)"),
     "vang": ("my", 0, None, "Vàng kỳ hạn"),
     "usd_vcb_ban": ("vn", 0, "usd_vnd_nh_ban", "Giá bán USD Vietcombank"),
 }
