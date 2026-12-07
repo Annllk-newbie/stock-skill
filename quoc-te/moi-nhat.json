@@ -1,0 +1,44 @@
+{
+ "lay_luc_utc": "2026-12-07 23:48",
+ "nguon": {
+  "stooq:^spx": "LỖI: stooq ^spx: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "stooq:^ndq": "LỖI: stooq ^ndq: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "yahoo:^N225": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
+  "stooq:^dji": "LỖI: stooq ^dji: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "stooq:^nkx": "LỖI: stooq ^nkx: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "yahoo:^HSI": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
+  "stooq:^hsi": "LỖI: stooq ^hsi: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "yahoo:000001.SS": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
+  "stooq:^shc": "LỖI: stooq ^shc: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "yahoo:^KS11": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
+  "stooq:^kospi": "LỖI: stooq ^kospi: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "yahoo:^DJI": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 429: Too Many Requests)",
+  "yahoo:^TNX": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
+  "yahoo:^GSPC": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 429: Too Many Requests)",
+  "yahoo:^IXIC": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 429: Too Many Requests)",
+  "yahoo:DX-Y.NYB": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
+  "stooq:dx.f": "LỖI: stooq dx.f: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "yahoo:^VIX": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
+  "fred:SP500": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
+  "yahoo:BZ=F": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
+  "fred:NASDAQCOM": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
+  "yahoo:GC=F": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
+  "stooq:cb.f": "LỖI: stooq cb.f: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "stooq:gc.f": "LỖI: stooq gc.f: trả về không phải CSV ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=')",
+  "fred:DJIA": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
+  "fred:NIKKEI225": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
+  "fred:DGS10": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
+  "fred:DGS2": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
+  "fred:T5YIE": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
+  "fred:VIXCLS": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
+  "vcb:USD": "ok (1 ngày, mới nhất 2026-12-08)"
+ },
+ "moi_nhat": {
+  "usd_vcb_ban": {
+   "ngay": "2026-12-08",
+   "gia_tri": 26230.0,
+   "thay_doi_pct": null,
+   "nhan": "✔"
+  }
+ }
+}
