@@ -108,5 +108,6 @@ Hướng dẫn: `nguyen-tac.md` + `thu-thap.md` (mục "Agent nào làm thẻ n�
 
 Lịch sử `on-dinh` (mới nhất ở cuối):
 - 2026-11-22 → `dc9be80` – đặt TẠM: bản chỉ lấy giá từ VND cuối cùng trước khi thêm nhật ký và chay.py. Chưa có lần chạy thật trọn vẹn trên bản này (bản chạy thật gần nhất, `3ef948d`, còn lấy giá KBS/Vietcap nên không dùng làm bản ổn định được). Sẽ được thay bằng commit đầu tiên ghi trong `ban-chay-tot.txt`.
+- 2026-12-08 → `678058d` – bản tin sáng chạy trọn không lỗi 01, 02, 03, 04 và 08/12 (`ban-chay-tot.txt`); dời trước khi sửa trên nhánh `toi-uu-thu-thap`.
 
 Mỗi thay đổi là một commit có ghi lý do. Muốn quay lại bản trước: `git revert`. Đổi bước, thêm script hay đổi file đầu vào/đầu ra thì sửa luôn sơ đồ này và danh sách tên bước ở mục "Nhật ký chạy" của `phien-chinh.md`.
