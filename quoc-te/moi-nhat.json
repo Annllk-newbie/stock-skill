@@ -1,7 +1,7 @@
 {
- "lay_luc_utc": "2026-12-08 00:02",
+ "lay_luc_utc": "2026-12-08 21:18",
  "nguon": {
-  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1788048000&period2=1796774542&interval=1d: HTTP Error 429: Too Many Requests",
+  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1794960000&period2=1796851114&interval=1d: HTTP Error 429: Too Many Requests",
   "yahoo:^IXIC": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 429: Too Many Requests)",
   "yahoo:^DJI": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "yahoo:^N225": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
@@ -13,7 +13,7 @@
   "yahoo:^VIX": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "yahoo:BZ=F": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "yahoo:GC=F": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
-  "fred:SP500": "LỖI: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-08-30: The read operation timed out",
+  "fred:SP500": "LỖI: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-11-18: The read operation timed out",
   "fred:NASDAQCOM": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
   "fred:DJIA": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "fred:NIKKEI225": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
@@ -21,102 +21,102 @@
   "fred:DGS2": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "fred:T5YIE": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "fred:VIXCLS": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
-  "cnbc:.SPX": "ok (1 ngày, mới nhất 2026-12-07)",
-  "nasdaq:COMP": "ok (60 ngày, mới nhất 2026-12-04)",
-  "cnbc:.IXIC": "ok (1 ngày, mới nhất 2026-12-07)",
-  "cnbc:.DJI": "ok (1 ngày, mới nhất 2026-12-07)",
-  "nikkei:N225": "ok (65 ngày, mới nhất 2026-12-07)",
-  "cnbc:.N225": "ok (1 ngày, mới nhất 2026-12-07)",
-  "cnbc:.HSI": "ok (1 ngày, mới nhất 2026-12-07)",
-  "cnbc:.SSEC": "ok (1 ngày, mới nhất 2026-12-07)",
-  "cnbc:.KS11": "ok (1 ngày, mới nhất 2026-12-07)",
-  "treasury:10 Yr": "ok (233 ngày, mới nhất 2026-12-07)",
-  "cnbc:US10Y": "ok (1 ngày, mới nhất 2026-12-07)",
-  "treasury:2 Yr": "ok (233 ngày, mới nhất 2026-12-07)",
-  "cnbc:US2Y": "ok (1 ngày, mới nhất 2026-12-07)",
-  "cnbc:.DXY": "ok (1 ngày, mới nhất 2026-12-07)",
-  "cboe:VIX": "ok (70 ngày, mới nhất 2026-12-04)",
-  "cnbc:.VIX": "ok (1 ngày, mới nhất 2026-12-07)",
-  "cnbc:@GC.1": "ok (1 ngày, mới nhất 2026-12-07)",
-  "vcb:USD": "ok (1 ngày, mới nhất 2026-12-08)"
+  "cnbc:.SPX": "ok (1 ngày, mới nhất 2026-12-08)",
+  "nasdaq:COMP": "ok (13 ngày, mới nhất 2026-12-07)",
+  "cnbc:.IXIC": "ok (1 ngày, mới nhất 2026-12-08)",
+  "cnbc:.DJI": "ok (1 ngày, mới nhất 2026-12-08)",
+  "nikkei:N225": "ok (14 ngày, mới nhất 2026-12-08)",
+  "cnbc:.N225": "ok (1 ngày, mới nhất 2026-12-08)",
+  "cnbc:.HSI": "ok (1 ngày, mới nhất 2026-12-08)",
+  "cnbc:.SSEC": "ok (1 ngày, mới nhất 2026-12-08)",
+  "cnbc:.KS11": "ok (1 ngày, mới nhất 2026-12-08)",
+  "treasury:10 Yr": "ok (234 ngày, mới nhất 2026-12-08)",
+  "cnbc:US10Y": "ok (1 ngày, mới nhất 2026-12-08)",
+  "treasury:2 Yr": "ok (234 ngày, mới nhất 2026-12-08)",
+  "cnbc:US2Y": "ok (1 ngày, mới nhất 2026-12-08)",
+  "cnbc:.DXY": "ok (0 ngày, mới nhất —)",
+  "cboe:VIX": "ok (14 ngày, mới nhất 2026-12-07)",
+  "cnbc:.VIX": "ok (0 ngày, mới nhất —)",
+  "cnbc:@GC.1": "ok (0 ngày, mới nhất —)",
+  "vcb:USD": "ok (1 ngày, mới nhất 2026-12-09)"
  },
  "moi_nhat": {
   "nikkei": {
-   "ngay": "2026-12-07",
-   "gia_tri": "59623.36",
-   "thay_doi_pct": "-0.54",
+   "ngay": "2026-12-08",
+   "gia_tri": 60012.33,
+   "thay_doi_pct": 0.65,
    "nhan": "✔"
   },
   "ust10y": {
-   "ngay": "2026-12-07",
+   "ngay": "2026-12-08",
    "gia_tri": 5.01,
    "thay_doi_pct": null,
    "nhan": "✔"
   },
   "ust2y": {
-   "ngay": "2026-12-07",
-   "gia_tri": 4.79,
+   "ngay": "2026-12-08",
+   "gia_tri": 4.83,
    "thay_doi_pct": null,
    "nhan": "✔"
   },
   "vix": {
    "ngay": "2026-12-07",
-   "gia_tri": "23.26",
-   "thay_doi_pct": "7.34",
-   "nhan": "◐"
+   "gia_tri": 23.26,
+   "thay_doi_pct": 7.34,
+   "nhan": "✔"
   },
   "nasdaq": {
-   "ngay": "2026-12-07",
-   "gia_tri": "23826.036",
-   "thay_doi_pct": "-1.49",
+   "ngay": "2026-12-08",
+   "gia_tri": 24026.105,
+   "thay_doi_pct": 0.84,
    "nhan": "◐"
   },
   "dow": {
-   "ngay": "2026-12-07",
-   "gia_tri": 50420.61,
-   "thay_doi_pct": null,
+   "ngay": "2026-12-08",
+   "gia_tri": 50738.8,
+   "thay_doi_pct": 0.63,
    "nhan": "◐"
   },
   "dxy": {
    "ngay": "2026-12-07",
-   "gia_tri": 104.644,
-   "thay_doi_pct": null,
+   "gia_tri": "104.644",
+   "thay_doi_pct": "",
    "nhan": "◐"
   },
   "hang_seng": {
-   "ngay": "2026-12-07",
-   "gia_tri": 22351.86,
-   "thay_doi_pct": null,
+   "ngay": "2026-12-08",
+   "gia_tri": 22552.78,
+   "thay_doi_pct": 0.9,
    "nhan": "◐"
   },
   "kospi": {
-   "ngay": "2026-12-07",
-   "gia_tri": 5223.94,
-   "thay_doi_pct": null,
+   "ngay": "2026-12-08",
+   "gia_tri": 5328.41,
+   "thay_doi_pct": 2.0,
    "nhan": "◐"
   },
   "shanghai": {
-   "ngay": "2026-12-07",
-   "gia_tri": 3600.621,
-   "thay_doi_pct": null,
+   "ngay": "2026-12-08",
+   "gia_tri": 3639.595,
+   "thay_doi_pct": 1.08,
    "nhan": "◐"
   },
   "sp500": {
-   "ngay": "2026-12-07",
-   "gia_tri": 7222.54,
-   "thay_doi_pct": null,
+   "ngay": "2026-12-08",
+   "gia_tri": 7257.08,
+   "thay_doi_pct": 0.48,
    "nhan": "◐"
   },
   "vang": {
    "ngay": "2026-12-07",
-   "gia_tri": 3803.9,
-   "thay_doi_pct": null,
+   "gia_tri": "3803.9",
+   "thay_doi_pct": "",
    "nhan": "◐"
   },
   "usd_vcb_ban": {
-   "ngay": "2026-12-08",
+   "ngay": "2026-12-09",
    "gia_tri": 26230.0,
-   "thay_doi_pct": null,
+   "thay_doi_pct": 0.0,
    "nhan": "✔"
   }
  }
