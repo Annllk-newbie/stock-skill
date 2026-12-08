@@ -1,10 +1,9 @@
 {
- "lay_luc_utc": "2026-12-07 23:55",
+ "lay_luc_utc": "2026-12-07 23:59",
  "nguon": {
-  "nasdaq:SPX": "LỖI: nasdaq SPX: không có dòng ({'rCode': 400, 'bCodeMessage': [{'code': 1001, 'errorMessage': 'Symbol not exist)",
-  "cboe_q:VIX": "LỖI: https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json: HTTP Error 403: Forbidden",
-  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1794873600&period2=1796774121&interval=1d: HTTP Error 429: Too Many Requests",
-  "nasdaq:INDU": "LỖI: nasdaq INDU: không có dòng ({'rCode': 400, 'bCodeMessage': [{'code': 1001, 'errorMessage': 'Symbol not exist)",
+  "wsj:SPX": "LỖI: https://www.wsj.com/market-data/quotes/index/SPX/historical-prices/download?MOD_VIEW=page&num_rows=30&range_days=30&startDate=11/17/2026&endDate=12/07/2026: HTT",
+  "wsj:DJIA": "LỖI: www.wsj.com: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 401: HTTP Forbidden)",
+  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1794873600&period2=1796774348&interval=1d: HTTP Error 429: Too Many Requests",
   "yahoo:^IXIC": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 429: Too Many Requests)",
   "yahoo:^DJI": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "yahoo:^N225": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
@@ -40,7 +39,6 @@
   "cnbc:.DXY": "ok (1 ngày, mới nhất 2026-12-07)",
   "cboe:VIX": "ok (14 ngày, mới nhất 2026-12-04)",
   "cnbc:.VIX": "ok (1 ngày, mới nhất 2026-12-07)",
-  "cnbc:@LCO.1": "ok (0 ngày, mới nhất —)",
   "cnbc:@GC.1": "ok (1 ngày, mới nhất 2026-12-07)",
   "vcb:USD": "ok (1 ngày, mới nhất 2026-12-08)"
  },
@@ -77,44 +75,44 @@
   },
   "dow": {
    "ngay": "2026-12-07",
-   "gia_tri": "50420.61",
-   "thay_doi_pct": "-0.67",
+   "gia_tri": 50420.61,
+   "thay_doi_pct": null,
    "nhan": "◐"
   },
   "dxy": {
    "ngay": "2026-12-07",
    "gia_tri": 104.644,
-   "thay_doi_pct": 0.0,
+   "thay_doi_pct": null,
    "nhan": "◐"
   },
   "hang_seng": {
    "ngay": "2026-12-07",
    "gia_tri": 22351.86,
-   "thay_doi_pct": 0.0,
+   "thay_doi_pct": null,
    "nhan": "◐"
   },
   "kospi": {
    "ngay": "2026-12-07",
    "gia_tri": 5223.94,
-   "thay_doi_pct": 0.0,
+   "thay_doi_pct": null,
    "nhan": "◐"
   },
   "shanghai": {
    "ngay": "2026-12-07",
    "gia_tri": 3600.621,
-   "thay_doi_pct": 0.0,
+   "thay_doi_pct": null,
    "nhan": "◐"
   },
   "sp500": {
    "ngay": "2026-12-07",
-   "gia_tri": "7222.54",
-   "thay_doi_pct": "-1.02",
+   "gia_tri": 7222.54,
+   "thay_doi_pct": null,
    "nhan": "◐"
   },
   "vang": {
    "ngay": "2026-12-07",
-   "gia_tri": 3803.0,
-   "thay_doi_pct": 0.48,
+   "gia_tri": 3804.4,
+   "thay_doi_pct": null,
    "nhan": "◐"
   },
   "usd_vcb_ban": {
