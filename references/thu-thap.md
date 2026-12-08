@@ -16,6 +16,14 @@ Một thẻ hay một mã gặp lỗi thì ghi lỗi vào file của thẻ/mã �
 - **KHÔNG BAO GIỜ tìm giá cổ phiếu, chỉ số (VN-Index, VN30), thanh khoản hay khối ngoại toàn sàn trên web.** Các số đó phiên chính đã lấy từ VND MCP trước khi giao việc (G1, G2, khối ngoại toàn sàn của G3, Brent và vàng của V2); VND lỗi thì cả lần chạy đã dừng.
 - **Cách lấy trang:** WebFetch chỉ đọc được URL đã xuất hiện trong kết quả WebSearch; gõ tay URL thường bị từ chối (`URL_NOT_ON_ALLOWLIST`). Luôn WebSearch trước (từ khóa tiếng Việt + tên mã + tháng/năm, có thể đặt `allowed_domains` = tên miền ở `thu-thap.md` (mục "Trang web")), rồi WebFetch đúng link trả về. Bị từ chối một lần thì đổi truy vấn, không thử lại cùng URL. Kiểm ngày trong thân bài (kết quả tìm trộn bài năm cũ, metadata ngày có thể sai).
 - **Truy vấn số hằng ngày luôn có NĂM:** viết đủ `dd/mm/yyyy` hoặc `ngày dd tháng mm năm yyyy` (ví dụ "tỷ giá trung tâm 23/11/2026", không phải "tỷ giá hôm nay 23/11"); tiếng Anh ghi "November 23, 2026". Tiêu đề kiểu "Tỷ giá hôm nay (23/11)" lặp lại mỗi năm nên truy vấn không có năm sẽ ra bài năm cũ.
+- **Số tự động có sẵn – không tìm lại:** chỉ số Mỹ và châu Á, lợi suất Mỹ 2/10 năm, breakeven 5 năm, DXY, VIX, Brent, vàng kỳ hạn và giá bán USD Vietcombank được GitHub Actions lấy sẵn từ hai nguồn và gắn nhãn (`<W>/quoc_te.md`). Agent CHỈ tìm trên web các mục phiên chính ghi trong danh sách `con_tim_tren_web`; mục không có trong danh sách thì ghi "đã có số tự động (quoc_te.md)" ở danh mục, không tìm.
+- **Lịch công bố – số chưa công bố lúc chạy là ⏳, không phải ⊘:** trước khi tìm, so giờ chạy với bảng dưới. Số của phiên cần lấy chưa tới giờ công bố thì KHÔNG tìm: ghi số của phiên gần nhất đã có, kèm ngày, nhãn ⏳ và lý do "chưa công bố lúc chạy". Bản tin sáng chạy ~05:30 giờ VN sáng ngày D+1 (D = phiên Việt Nam mới nhất):
+  - Tỷ giá trung tâm NHNN, giá USD Vietcombank và tự do của ngày D: đăng sáng ngày D (8–9 giờ) → có. Của ngày D+1: chưa có → không tìm.
+  - Phiên Mỹ ngày D (ET): đóng cửa 04:00 giờ VN (03:00 mùa hè) → số tự động có; bài báo thường CHƯA được công cụ tìm kiếm đưa vào lúc 5 giờ sáng → không dựa vào tìm bài cho phiên này.
+  - FRED (lợi suất, breakeven, VIXCLS…): đăng chậm ~1 ngày làm việc → phiên D luôn ⏳ ở bản tin sáng.
+  - Brent, vàng của VND: cập nhật 23:59 ngày trước → phiên mới nhất ở bản tin là ⏳.
+  - Tự doanh, liên ngân hàng qua đêm, OMO ngày D: đăng chiều tối ngày D nhưng nhiều bài không ghi ngày phiên → CHỈ thu thập ở phân tích sâu, số từng phiên của cả tuần (Thẻ A3).
+  - Xác suất Fed (FedWatch): chỉ có số do báo trích lại, ngày nào có bài thì có → ◐ là bình thường.
 - **Trước khi ghi ⊘ phải thử ít nhất 2 truy vấn khác nhau** (đổi cách viết ngày, đổi `allowed_domains` sang trang khác trong danh sách nguồn, hoặc dùng nguồn dự phòng nước ngoài). Lý do ⊘ phải là kết quả đã tìm ("không có bài 2026 đúng phiên sau 2 truy vấn: …"); **"chưa mở / chưa tìm trong lượt này" không phải lý do hợp lệ** — mục nào trong thẻ cũng phải được tìm.
 - Mỗi số quan trọng lấy từ **hai nguồn độc lập** ngay khi thu thập (nguồn chính và nguồn kiểm tra); trang Việt Nam không đọc được thì dùng "Nguồn dự phòng nước ngoài" (`thu-thap.md` (mục "Trang web")) và ghi lý do. Mỗi số ghi kèm: ngày của phiên, phạm vi/định nghĩa mà bài nêu, nguồn 1, nguồn 2.
 - **Ghi kết quả** vào thư mục phiên chính chỉ định (`<W>`), đúng tên file và tên mục ghi trong thẻ việc (lệnh `chay.py … ghep` tìm theo tên):
@@ -29,14 +37,14 @@ Một thẻ hay một mã gặp lỗi thì ghi lỗi vào file của thẻ/mã �
 Mỗi mục: nội dung — ai làm. Nguồn của từng mục ghi trong thẻ việc của agent làm mục đó.
 - **G1** Giá phiên mới — phiên chính (VND)
 - **G2** VN-Index, VN30: điểm, %; thanh khoản HOSE = TỔNG giá trị gồm thỏa thuận — phiên chính (VND)
-- **G3** Khối ngoại ròng HOSE (phiên chính, VND) và **tự doanh** ròng HOSE (B2, A3) kèm PHẠM VI bài nêu (HOSE / ba sàn / không nêu); ghi riêng giao dịch thỏa thuận lớn đơn lẻ — phiên chính · B2 · A3
+- **G3** Khối ngoại ròng HOSE (phiên chính, VND) và **tự doanh** ròng HOSE (chỉ A3, số từng phiên của cả tuần) kèm PHẠM VI bài nêu (HOSE / ba sàn / không nêu); ghi riêng giao dịch thỏa thuận lớn đơn lẻ — phiên chính · A3
 - **T1** Tin doanh nghiệp từng mã (KQKD, cổ tức, ĐHCĐ, phát hành, giao dịch cổ đông lớn/nội bộ) — agent theo mã
 - **T2** Ngành chung: ngân hàng (lãi suất, tín dụng, NHNN), thép (giá thép, quặng sắt, Trung Quốc), chứng khoán (thanh khoản, margin, ETF) — A3 (phần riêng của mã: agent theo mã)
-- **V1** Vĩ mô Việt Nam: tỷ giá USD/VND, lãi suất liên ngân hàng, chính sách NHNN — B2 (số hằng ngày), A3
-- **V2** Quốc tế đêm qua: Dow Jones, S&P 500, Nasdaq, Nikkei, Hang Seng, Shanghai, Kospi, lợi suất Mỹ 2 và 10 năm, DXY, VIX, breakeven Mỹ 5 năm; Brent và vàng phiên chính đưa từ VND — B2 (rút gọn), A3. **Phiên cần lấy là "phiên quốc tế cần lấy" phiên chính ghi trong lời giao việc** (bản tin sáng: phiên Mỹ của ngày hôm trước theo ET; châu Á: cùng ngày phiên Việt Nam mới nhất), không tự suy từ phiên Việt Nam.
+- **V1** Vĩ mô Việt Nam: tỷ giá USD/VND (B2 hằng ngày: tỷ giá trung tâm, USD tự do; USD Vietcombank đã tự động), lãi suất liên ngân hàng và OMO (chỉ A3, cả tuần), chính sách NHNN — B2, A3
+- **V2** Quốc tế đêm qua: Dow Jones, S&P 500, Nasdaq, Nikkei, Hang Seng, Shanghai, Kospi, lợi suất Mỹ 2 và 10 năm, DXY, VIX, breakeven Mỹ 5 năm; Brent và vàng phiên chính đưa từ VND — **số tự động (`quoc_te.md`)**; B2, A3 chỉ tìm mục trong `con_tim_tren_web`. **Phiên cần lấy là "phiên quốc tế cần lấy" phiên chính ghi trong lời giao việc** (bản tin sáng: phiên Mỹ của ngày hôm trước theo ET; châu Á: cùng ngày phiên Việt Nam mới nhất), không tự suy từ phiên Việt Nam.
 - **L1** Lịch sự kiện 10 ngày tới: GDKHQ, công bố KQKD, đáo hạn phái sinh, cơ cấu ETF, FOMC, số liệu vĩ mô — B2 (3 phiên tới), A2
 - **F1** Fed và Mỹ: quyết định gần nhất, số phiếu, xác suất kỳ họp tới, lợi suất 2 và 10 năm, DXY, lịch CPI/PCE/việc làm/biên bản FOMC — A3
-- **F2** NHNN: lãi suất điều hành, văn bản mới, OMO và tín phiếu, tỷ giá trung tâm, giá USD Vietcombank và tự do, liên ngân hàng qua đêm, chỉ tiêu tín dụng — A4 (số hằng ngày: B2)
+- **F2** NHNN: lãi suất điều hành, văn bản mới, OMO và tín phiếu, tỷ giá trung tâm, giá USD Vietcombank và tự do, liên ngân hàng qua đêm, chỉ tiêu tín dụng — A4 (số hằng ngày: tỷ giá trung tâm, USD tự do ở B2; USD Vietcombank tự động; liên ngân hàng, OMO theo tuần ở A3)
 - **F3** Lãi suất huy động và cho vay mới của từng ngân hàng theo dõi và mặt bằng chung — agent theo mã
 - **F4** Trái phiếu: lợi suất TPCP 10 năm; TPDN đáo hạn và mua lại trước hạn; phát hành mới của ngân hàng, bất động sản — A4 (phần của mã: agent theo mã)
 - **F5** Đầu tư công, dự án trọng điểm, FDI — A4 (dự án của mã: agent theo mã)
@@ -141,10 +149,10 @@ Bạn là agent TẢI DỮ LIỆU. Không phân tích, không tóm tắt, không
 Phiên chính đưa thêm: Brent và % thay đổi từ VND, và sự kiện F1/F2 trong lịch 24 giờ qua (nếu có).
 
 Việc:
-0. **Dòng tiền Việt Nam** (G3 phần tự doanh, V1 và F2 phần số hằng ngày; trước đây là agent B1): tự doanh ròng HOSE của phiên cần lấy (kèm phạm vi bài nêu); các cột hằng ngày của `von-ngoai.csv`: tỷ giá trung tâm (`usd_vnd_trung_tam`), giá bán USD Vietcombank (`usd_vnd_nh_ban`), giá bán USD tự do (`usd_vnd_tu_do_ban`), liên ngân hàng qua đêm (`lien_nh_qua_dem`), NHNN bơm(+)/hút(−) ròng qua OMO và tín phiếu (`omo_rong_ty`). Mỗi số: ngày, giờ (nếu là số trong phiên), nguồn 1, nguồn 2. Không làm G1, G2 và khối ngoại toàn sàn (phiên chính đã lấy từ VND).
-   Giờ đăng để biết số nào đã có lúc chạy (bản tin chạy ~05:30 sáng hôm sau phiên): tỷ giá trung tâm và giá USD Vietcombank, tự do của ngày D đăng **sáng ngày D** (8–9 giờ) → luôn có; tự doanh và liên ngân hàng/OMO ngày D đăng **chiều tối ngày D** → thường có. Truy vấn mẫu: "tỷ giá trung tâm ngày dd/mm/yyyy", "tỷ giá USD hôm nay dd/mm/yyyy Vietcombank", "tự doanh bán ròng/mua ròng phiên dd/mm/yyyy", "lãi suất liên ngân hàng qua đêm dd/mm/yyyy", "NHNN hút ròng/bơm ròng dd/mm/yyyy", dự phòng "SNAPSHOT Vietnam dong November dd, 2026".
+0. **Dòng tiền Việt Nam** (V1 phần số hằng ngày): tỷ giá trung tâm (`usd_vnd_trung_tam`) và giá bán USD tự do (`usd_vnd_tu_do_ban`) của ngày D; giá bán USD Vietcombank (`usd_vnd_nh_ban`) chỉ khi có trong `con_tim_tren_web`. Mỗi số: ngày, giờ (nếu là số trong phiên), nguồn 1, nguồn 2. Không làm G1, G2 và khối ngoại toàn sàn (phiên chính đã lấy từ VND). **Bản tin sáng KHÔNG tìm tự doanh, liên ngân hàng qua đêm, OMO** (chuyển sang phân tích sâu theo tuần, Thẻ A3): trong `danh_muc_B2.md` ghi "chỉ thu thập ở phân tích sâu".
+   Truy vấn mẫu: "tỷ giá trung tâm ngày dd/mm/yyyy", "giá USD tự do ngày dd/mm/yyyy", dự phòng "SNAPSHOT Vietnam dong December dd, 2026".
 1. Tin chung toàn thị trường đăng sau lần chạy trước (tin riêng từng mã làm ở phần "Agent theo mã" ngay sau).
-2. V2 rút gọn cho **phiên quốc tế cần lấy** (phiên chính ghi ngày; bản tin sáng = phiên Mỹ của ngày hôm trước theo ET): S&P 500, Nasdaq, Dow, Nikkei, Hang Seng, Shanghai, Kospi, lợi suất Mỹ 2 và 10 năm, DXY, VIX, breakeven Mỹ 5 năm. Làm đủ mọi mục, mỗi mục ít nhất 2 truy vấn trước khi ⊘ (mục "Quy tắc chung"). Thứ tự tìm:
+2. V2: **chỉ các mục quốc tế có trong `con_tim_tren_web`** cho **phiên quốc tế cần lấy** (phiên chính ghi ngày). Mục không có trong danh sách đã có số tự động: không tìm. Thường danh sách chỉ còn xác suất Fed; khi file tự động lỗi thì danh sách gồm mọi mục V2. Mỗi mục ít nhất 2 truy vấn trước khi ⊘ (mục "Quy tắc chung"). Thứ tự tìm:
    - **Ba chỉ số Mỹ (một bài là đủ cho cả ba):** bài AP "How major US stock indexes fared <thứ> <m/d/yyyy>" (tìm đúng cụm này; bài đăng lại trên lanacion.com.ar, KSAT, apnews.com…), nguồn thứ hai CNBC / Reuters / MarketWatch "stock market today" cùng ngày.
    - **Lợi suất 10 và 2 năm, DXY, VIX:** cùng bài AP/CNBC/Reuters phiên đó (bài tổng kết phiên thường ghi lợi suất 10 năm), rồi Trading Economics (`/united-states/government-bond-yield`, `/united-states/currency`), uk.investing.com. FRED chỉ khi đã có đúng ngày.
    - **Breakeven 5 năm:** FRED `T5YIE` (thường chỉ có phiên trước; khi đó ghi ⊘ "FRED chưa cập nhật phiên dd/mm" kèm số phiên trước làm tham chiếu).
@@ -153,7 +161,7 @@ Việc:
 3. L1 cho 3 phiên tới (chỉ sự kiện mới công bố so với lịch trong `TOM-TAT.md`/`MOC-THEO-DOI.md`), và đúng sự kiện F1/F2 phiên chính nêu.
 4. R1 – doanh nghiệp và ngành tham chiếu (mục dưới): tối đa 8 tin, chỉ tin mới.
 
-**Nguồn:** tự doanh: stockbiz.vn → CafeF / Vietstock / Tin nhanh chứng khoán; tỷ giá, liên ngân hàng, OMO: sbv.gov.vn → báo tài chính (thoibaotaichinhvietnam.vn, thitruongtaichinhtiente.vn, thoibaonganhang.vn), dự phòng Reuters "SNAPSHOT-Vietnam dong"; V2: theo thứ tự ở việc 2 trên (bài tin trước, FRED chỉ khi đã có đúng ngày); L1: Tin nhanh chứng khoán, vsd.vn, federalreserve.gov; tin chung và R1: trang ưu tiên ở `thu-thap.md` (mục "Trang web").
+**Nguồn:** tỷ giá: sbv.gov.vn → báo tài chính (thoibaotaichinhvietnam.vn, thitruongtaichinhtiente.vn, thoibaonganhang.vn), dự phòng Reuters "SNAPSHOT-Vietnam dong"; V2 (chỉ mục còn tìm): theo thứ tự ở việc 2 trên; L1: Tin nhanh chứng khoán, vsd.vn, federalreserve.gov; tin chung và R1: trang ưu tiên ở `thu-thap.md` (mục "Trang web").
 
 Ghi: `<W>/ket_qua_B2.md` (bốn mục đúng tên: `## Dòng tiền Việt Nam` (mỗi số một dòng: mục · cột von-ngoai · giá trị · ngày · nguồn 1 · nguồn 2), `## Tin chung`, `## Quốc tế đêm qua`, `## Lịch 3 phiên tới`), `<W>/tham_chieu_B2.csv` (đúng cột của `tham-chieu.csv`), `danh_muc_B2.md`, `nguon_B2.md`.
 
@@ -198,7 +206,8 @@ Ghi CSV cột `date,event,group,source_url,reliability,note`; `group` là **lo�
 
 Phiên chính đưa mức chạy (đầy đủ / cập nhật).
 
-Việc: tự doanh (phần tự doanh của G3), T2 (phần chung của ngành), V1, V2 (trừ Brent, vàng), F1, F6, F7. Bản cập nhật giữa tuần: bỏ T2, F6, F7 (ghi "chỉ thu thập ở bản đầy đủ cuối tuần" trong danh mục).
+Việc: tự doanh (phần tự doanh của G3), T2 (phần chung của ngành), V1, V2 (chỉ mục trong `con_tim_tren_web`; còn lại đã có trong `quoc_te.md`), F1, F6, F7. Bản cập nhật giữa tuần: bỏ T2, F6, F7 (ghi "chỉ thu thập ở bản đầy đủ cuối tuần" trong danh mục).
+**Số theo tuần (bản tin sáng không còn lấy, cả hai mức đều làm):** tự doanh ròng HOSE, lãi suất liên ngân hàng qua đêm, NHNN bơm/hút ròng qua OMO và tín phiếu – số **từng phiên** kể từ lần phân tích sâu trước. Ưu tiên một bài tổng kết tuần có số từng phiên (Vietstock/CafeF "tự doanh tuần", thitruongtaichinhtiente.vn/thoibaonganhang.vn "thị trường tiền tệ tuần", báo cáo tuần sbv.gov.vn), rồi mới tìm từng ngày. Ghi vào mục G3 và V1 của `ket_qua_A3.md` mỗi phiên một dòng (ngày · cột `von-ngoai` · số · nguồn 1 · nguồn 2) để phiên chính ghi vào đúng ngày.
 
 **Nguồn Fed đã đọc được:** thông cáo trên federalreserve.gov (qua link kết quả tìm kiếm); trang tin trực tiếp về Fed của Yahoo Finance (xác suất theo hợp đồng tương lai); Mitrade Insights; fedratecalc.com (lịch, cần đối chiếu cơ quan chính thức). Trang CME FedWatch và lịch họp gốc của Fed bị chặn khi mở trực tiếp.
 
@@ -226,7 +235,7 @@ Ghi: `<W>/ket_qua_A4.md` (`## F2`, `## F4`, `## F5`; mỗi tin: ngày · nhóm F
 
 Chạy sau các agent thu thập: luôn chạy ở phân tích sâu; ở bản tin sáng khi còn số quan trọng ◐ hoặc ⊘.
 
-Việc: đọc `<W>/can_kiem_chung.md` phiên chính đã ghi (mỗi dòng: mục, số, nguồn hiện có), tìm thêm nguồn cấp 1 hoặc 2 cho từng dòng. Dòng **⊘**: tìm số từ đầu bằng nguồn KHÁC nguồn agent trước đã thử (lý do ⊘ ghi trong dòng), theo thứ tự nguồn của mục đó ở Thẻ B2/A3 và "Nguồn dự phòng nước ngoài"; tìm được một nguồn thì ◐, hai nguồn khớp thì ✔. Áp dụng quy tắc truy vấn có năm và "ít nhất 2 truy vấn trước khi ⊘" của mục "Quy tắc chung". Tối đa 10 dòng (bản tin sáng) hoặc 25 dòng (phân tích sâu); dòng còn lại để ◐.
+Việc: đọc `<W>/can_kiem_chung.md` phiên chính đã ghi (mỗi dòng: mục, số, nguồn hiện có), tìm thêm nguồn cấp 1 hoặc 2 cho từng dòng. Dòng có số chưa tới giờ công bố (bảng "Lịch công bố" ở "Quy tắc chung") thì ghi ⏳, không tìm. Dòng **⊘**: tìm số từ đầu bằng nguồn KHÁC nguồn agent trước đã thử (lý do ⊘ ghi trong dòng), theo thứ tự nguồn của mục đó ở Thẻ B2/A3 và "Nguồn dự phòng nước ngoài"; tìm được một nguồn thì ◐, hai nguồn khớp thì ✔. Áp dụng quy tắc truy vấn có năm và "ít nhất 2 truy vấn trước khi ⊘" của mục "Quy tắc chung". Tối đa 10 dòng (bản tin sáng) hoặc 25 dòng (phân tích sâu); dòng còn lại để ◐.
 
 Ghi: `<W>/kiem_chung.md` (mỗi dòng: mục · số cuối · nhãn mới · nguồn đã dùng · ghi chú), `danh_muc_A5.md`, `nguon_A5.md`.
 

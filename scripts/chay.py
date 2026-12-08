@@ -12,6 +12,9 @@ Chế độ: ban-tin (bản tin sáng) · sau (phân tích sâu bản đầy đ�
     python research/skill/scripts/chay.py <chế độ> gia --phien yyyy-mm-dd --cong-cu "<tên công cụ mcp__VND__, cách nhau dấu phẩy>"
         → (sau khi agent T đã tải dự án và <W>/gia/vnd.json đã ghi) bước 04 gia_vnd.py, 05 kiem_tra_du_lieu.py.
           Mã thoát 2 = DỪNG cả lần chạy (mục "Khi DỪNG" của phien-chinh.md).
+    python research/skill/scripts/chay.py <chế độ> quoc-te --phien yyyy-mm-dd
+        → (ngay sau lệnh gia) bước 03b: đọc số quốc tế tự động (nhánh du-lieu, bước 02b tải trong bat-dau) theo lịch công bố,
+          điền ô trống của von-ngoai.csv, ghi <W>/quoc_te.md, <W>/quoc_te.json; in mục agent còn phải tìm trên web.
     python research/skill/scripts/chay.py <chế độ> tinh [--nghi yyyy-mm-dd …] [--kich-ban MBB=3:2 …]
         → (sau khi gắn nhãn và ghi nhật ký CSV) ban-tin: bước 20–23 (+ TB20 các mã không có biểu đồ);
           sau/sau-nhe: ghép sự kiện mới (ma/su_kien_<MÃ>.csv, su_kien_A2.csv, su_kien_A3.csv) vào
@@ -55,12 +58,13 @@ KE_HOACH = [
     ("06 Agent T", "BA", "agent Haiku: nguyen-tac.md + thu-thap.md (Thẻ T), song song với 02–03; ghi nhật ký"),
     ("03 VND lịch, giá, chỉ số, khối ngoại sàn", "BA", "phiên chính: gọi VND theo mục 'VND MCP' của phien-chinh.md, ghi <W>/gia/vnd.json; ghi nhật ký"),
     ("04–05 Giá", "BA", "`chay.py <chế độ> gia --phien … --cong-cu …` (mã thoát 2 → DỪNG)"),
+    ("02b–03b Số quốc tế tự động", "BA", "`chay.py <chế độ> quoc-te --phien …` (02b đã tự chạy trong bat-dau): đọc quoc_te.json, đưa danh sách `con_tim_tren_web` vào lời giao việc của agent thu thập"),
     ("07 Đồng bộ và liệt kê vault", "A", "skill dong-bo-obsidian; ghi nhật ký"),
     ("08 Chấm dự báo kỳ trước", "A", "script chấm ở bước 25a; phiên chính chỉ chấm nốt dòng kịch bản cũ trong nhat-ky-du-bao.md; ghi nhật ký"),
     ("09 Agent B", "B", "MỘT agent Haiku: nguyen-tac.md + thu-thap.md (Thẻ B2 rồi Agent theo mã cho mọi mã); ghi nhật ký"),
     ("11 Agent A-chung", "A", "agent Haiku: nguyen-tac.md + thu-thap.md (Thẻ A2, A3, A4 – A4 chỉ bản đầy đủ); song song với 14"),
     ("14 Agent A-ma", "A", "MỘT agent Haiku: nguyen-tac.md + thu-thap.md (Agent theo mã, chế độ A, cho mọi mã); ghi nhật ký"),
-    ("18 Agent A5", "BA", "phiên chính gắn nhãn, gom số chưa ✔ vào can_kiem_chung.md; agent Haiku: nguyen-tac.md + thu-thap.md (Thẻ A5). A: luôn; B: khi còn số quan trọng ◐ hoặc ⊘, gồm số quốc tế và tỷ giá (không còn thì BỎ QUA)"),
+    ("18 Agent A5", "BA", "phiên chính gắn nhãn, gom số chưa ✔ vào can_kiem_chung.md; agent Haiku: nguyen-tac.md + thu-thap.md (Thẻ A5). A: luôn; B: khi còn số quan trọng ◐/✖/⊘ do agent B tìm trên web (không đưa số ⏳ và số tự động ✔/◐ của quoc_te.md; không còn thì BỎ QUA)"),
     ("19 Gắn nhãn và ghi nhật ký CSV", "BA", "phiên chính, Python (phien-chinh.md, mục bước 18–19); ghi nhật ký"),
     ("20–25a Tính toán", "BA", "`chay.py <chế độ> tinh` (kể cả du_bao_xs.py; --nghi nếu có)"),
     ("25 Agent tổng hợp", "A", "agent Sonnet: nguyen-tac.md + tong-hop.md → <W>/bao_cao.md"),
@@ -197,12 +201,41 @@ def cmd_bat_dau(cx):
         pb = ""
     tieu_de = {"ban-tin": "Bản tin sáng", "sau": "Phân tích sâu đầy đủ", "sau-nhe": "Phân tích sâu cập nhật"}[a.che_do]
     os.makedirs(cx.W, exist_ok=True)
+    dau = f"# Nhật ký chạy – {tieu_de} {ngay}"
+    cu = doc_file(cx.NK) or ""
+    if cu.startswith(dau) and not a.moi:
+        # bat-dau bị gọi lại trong CÙNG lần chạy (lỗi 08/12/2026: nhật ký bị xóa giữa chừng): giữ nhật ký cũ
+        cx.ghi("01 Tải code GitHub", "canh-bao", "bat-dau gọi lại lần 2: giữ nguyên nhật ký và trạng thái đã có",
+               "Chỉ gọi bat-dau một lần mỗi lần chạy; muốn làm lại từ đầu thì thêm --moi.")
+        t = doc_json(cx.TT) or {}
+        t.update({"che_do": a.che_do, "ngay": ngay, "ma": a.ma, "bieu_do": a.bieu_do, "phien_ban": pb})
+        cx.luu_tt(t)
+        return cmd_ke_hoach(cx)
     with open(cx.NK, "w", encoding="utf-8") as f:
-        f.write(f"# Nhật ký chạy – {tieu_de} {ngay}" + (f" · code {pb}" if pb else "")
-                + f" · bắt đầu {dt.datetime.now(VN).strftime('%Y-%m-%d %H:%M')}\n")
+        f.write(dau + (f" · code {pb}" if pb else "") + f" · bắt đầu {dt.datetime.now(VN).strftime('%Y-%m-%d %H:%M')}\n")
     cx.ghi("01 Tải code GitHub", "ok", pb)
     cx.luu_tt({"che_do": a.che_do, "ngay": ngay, "ma": a.ma, "bieu_do": a.bieu_do, "phien_ban": pb})
+    tai_quoc_te(cx)
     return cmd_ke_hoach(cx)
+
+
+def tai_quoc_te(cx):
+    """Bước 02b: lấy file số quốc tế do GitHub Actions ghi ở nhánh du-lieu (scripts/lay_quoc_te.py)."""
+    p = subprocess.run([sys.executable, os.path.join(HERE, "quoc_te.py"), "tai", "--skill", SKILL, "--ra", cx.p("quoc-te")],
+                       capture_output=True, text=True)
+    kq = {}
+    try:
+        kq = json.loads((p.stdout.strip().splitlines() or ["{}"])[-1])
+    except ValueError:
+        pass
+    if kq.get("ok"):
+        loi = kq.get("nguon_loi") or []
+        cx.ghi("02b Số quốc tế (GitHub)", "canh-bao" if loi else "ok",
+               f"lấy lúc {kq.get('lay_luc_utc')} UTC" + (f"; nguồn lỗi: {', '.join(loi)}" if loi else ""),
+               "Một nguồn lỗi thì số đó chỉ còn một nguồn (◐); lỗi nhiều ngày liền thì báo người dùng." if loi else "")
+    else:
+        cx.ghi("02b Số quốc tế (GitHub)", "canh-bao", kq.get("loi") or (p.stderr.strip().splitlines() or ["lỗi không rõ"])[-1],
+               "Không có số tự động: agent thu thập tìm mọi số quốc tế trên web như trước. Xem tab Actions của kho (workflow quoc-te).")
 
 
 def cmd_gia(cx):
@@ -239,6 +272,33 @@ def cmd_gia(cx):
     gon["kiem_tra"] = {k: kt.get(k) for k in ("loi", "dong_tam") if kt.get(k)} or "sạch"
     print(json.dumps(gon, ensure_ascii=False))
     return 0
+
+
+def cmd_quoc_te(cx):
+    """Bước 03b (sau lệnh gia, trước agent thu thập): đọc số quốc tế tự động theo lịch công bố, điền ô trống của
+    von-ngoai.csv, in danh sách mục agent còn phải tìm trên web."""
+    a = cx.a
+    f = cx.p("quoc-te", "quoc-te.csv")
+    if not os.path.isfile(f):
+        tai_quoc_te(cx)
+    if not os.path.isfile(f):
+        cx.ghi("03b quoc_te.py", "canh-bao", "không có file số quốc tế tự động", "Agent thu thập tìm mọi số quốc tế trên web như trước.")
+        print(json.dumps({"co_so_tu_dong": False, "con_tim_tren_web": "mọi mục V2 và tỷ giá"}, ensure_ascii=False))
+        return 0
+    args = [os.path.join(HERE, "quoc_te.py"), "doc", "--file", f, "--phien-vn", a.phien, "--ra", cx.W,
+            "--von-ngoai", os.path.join(cx.DA, "data", "von-ngoai.csv")]
+    if a.bay_gio:
+        args += ["--bay-gio", a.bay_gio]
+    mt, out = chay_lenh(cx, "03b quoc_te.py", args, ghi_ok=False)
+    if mt == 0:
+        try:
+            j = json.loads(out.strip().splitlines()[-1])
+            cx.ghi("03b quoc_te.py", "canh-bao" if j.get("cu_qua") else "ok",
+                   f"nhãn {j.get('nhan')}; điền {j.get('dien_von_ngoai')} ô von-ngoai" + ("; FILE CŨ HƠN 30 GIỜ" if j.get("cu_qua") else ""))
+        except (ValueError, IndexError):
+            cx.ghi("03b quoc_te.py", "ok")
+    print(out.strip())
+    return mt
 
 
 def tb20(path):
@@ -367,7 +427,7 @@ def cmd_tinh(cx):
         if ls:
             args += ["--lich-su", ls]
             cu = (doc_json(ls) or {}).get("du_bao") or []
-            hs = cu[-1].get("he_so_gian_vung") if cu else None
+            hs = (cu[-1].get("he_so_goc") or cu[-1].get("he_so_gian_vung")) if cu else None  # hệ số GỐC; bội số tự hiệu chỉnh do forecast6 tính lại
             hs = hs[5] if isinstance(hs, list) and len(hs) >= 6 else hs[-1] if isinstance(hs, list) and hs else hs
             if isinstance(hs, (int, float)):
                 args += ["--khong-kiem-chung", "--he-so", str(hs)]
@@ -430,7 +490,7 @@ def ghep_phu_luc(cx, t):
     tu_dong = {
         M["Kỹ thuật MBB, TCB"]: [W(f"{m}-6-phien.txt") for m in t["bieu_do"]] + [W("tb20.txt")],
         M["Dự báo xác suất"]: [W("du_bao_xs.txt")],
-        M["Thế giới đêm qua"]: [("tru", W("ket_qua_B2.md"), "Dòng tiền Việt Nam")],
+        M["Thế giới đêm qua"]: [W("quoc_te.md"), ("tru", W("ket_qua_B2.md"), "Dòng tiền Việt Nam")],
         M["Dòng vốn ngoại"]: [W("ap_luc.txt"), ("muc", W("ket_qua_B2.md"), "Dòng tiền Việt Nam")],
         M["Chuỗi truyền dẫn"]: [W("chuoi.txt")],
         M["Tin doanh nghiệp không đưa lên thân bản tin"]: [W("ma", f"{m}.md") for m in t["ma"]],
@@ -585,6 +645,10 @@ def main():
     b.add_argument("--ma", nargs="+", required=True)
     b.add_argument("--bieu-do", nargs="*", default=["MBB", "TCB"])
     b.add_argument("--ngay")
+    b.add_argument("--moi", action="store_true", help="bắt đầu lại từ đầu, xóa nhật ký cũ của lần chạy này")
+    q = sp.add_parser("quoc-te")
+    q.add_argument("--phien", required=True, help="phiên Việt Nam gần nhất đã đóng cửa (yyyy-mm-dd)")
+    q.add_argument("--bay-gio", help="giờ Việt Nam 'yyyy-mm-dd HH:MM' (mặc định: bây giờ)")
     g = sp.add_parser("gia")
     g.add_argument("--phien", required=True)
     g.add_argument("--cong-cu")
@@ -595,7 +659,7 @@ def main():
         sp.add_parser(n)
     a = ap.parse_args()
     cx = Ctx(a)
-    f = {"bat-dau": cmd_bat_dau, "gia": cmd_gia, "tinh": cmd_tinh, "ghep": cmd_ghep, "luu": cmd_luu,
+    f = {"bat-dau": cmd_bat_dau, "gia": cmd_gia, "quoc-te": cmd_quoc_te, "tinh": cmd_tinh, "ghep": cmd_ghep, "luu": cmd_luu,
          "ke-hoach": cmd_ke_hoach}[a.lenh]
     try:
         return f(cx)

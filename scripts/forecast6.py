@@ -14,6 +14,8 @@ Mô hình (không phụ thuộc thư viện ngoài):
      Biên độ mỗi phiên bị chặn theo biên độ sàn (mặc định HOSE ±7%).
   3. Độ lệch (drift) đặt bằng 0: mô hình KHÔNG đoán hướng, nó đo độ rộng của những gì có thể xảy ra.
      Vì vậy xác suất tăng/giảm quanh 50% là bình thường. Hướng đi do phần phân tích kịch bản đánh giá.
+  4b. Tự hiệu chỉnh theo KẾT QUẢ THẬT (khi có --lich-su và ≥ 30 phiên đã chấm): độ phủ vùng 80% thật lệch quá 5 điểm %
+     thì nhân hệ số thêm một bội số (he_so_tu_lich_su) – sửa lỗi vùng 80% chỉ trúng ~63% (12/2026).
   4. Kiểm chứng (backtest) đi theo thời gian: tại mỗi thời điểm trong quá khứ chỉ dùng dữ liệu đến lúc đó,
      dự báo 6 phiên, rồi xem giá thực tế có nằm trong vùng 50%/80%/95% không. Nếu vùng đo được quá hẹp
      hoặc quá rộng so với thực tế, hệ số giãn vùng được hiệu chỉnh (hiệu chỉnh trên 70% đầu, chấm lại trên 30% sau).
@@ -334,6 +336,38 @@ def grade_history(hist, data, h):
     return rows, summary, flags
 
 
+def he_so_tu_lich_su(hist, data, h, toi_da_diem=120, toi_thieu=30, muc_tieu=0.80):
+    """Hiệu chỉnh theo KẾT QUẢ THẬT: với mỗi phiên đã chấm của các dự báo cũ, tính cần nhân hệ số GỐC lên bao nhiêu
+    lần thì giá thật vừa nằm trong vùng 80%; lấy phân vị 80% của các bội số đó (điểm gần nhất trước).
+    Trả về (bội số, số điểm, độ phủ 80% hiện tại %) hoặc None khi chưa đủ điểm. Chặn trong [0,8; 2,0]."""
+    dates = {d["date"].isoformat(): i for i, d in enumerate(data)}
+    closes = [d["close"] for d in data]
+    can = []
+    for fc in sorted(hist.get("du_bao", []), key=lambda x: x.get("lam_vao_ngay", ""), reverse=True):
+        ib = dates.get(fc.get("lam_vao_ngay"))
+        if ib is None:
+            continue
+        cuoi, goc = fc.get("he_so_gian_vung"), fc.get("he_so_goc", fc.get("he_so_gian_vung"))
+        for ph in fc.get("phien", []):
+            k = ph["k"]
+            if ib + k > len(data) - 1:
+                continue
+            a, m, (lo, hi) = closes[ib + k], ph["trung_vi"], ph["vung_80"]
+            if not (a > 0 and m > 0 and lo > 0 and hi > 0) or lo >= m or hi <= m:
+                continue
+            r = math.log(a / m) / math.log(hi / m) if a >= m else math.log(m / a) / math.log(m / lo)
+            sc = sk_of(cuoi, k - 1) if cuoi is not None else 1.0
+            sg = sk_of(goc, k - 1) if goc is not None else sc
+            can.append((r, r * (sc / sg if sg else 1.0)))
+    can = can[:toi_da_diem]
+    if len(can) < toi_thieu:
+        return None
+    phu = sum(1 for r, _ in can if r <= 1) / len(can) * 100
+    boi = sorted(x for _, x in can)
+    f = qsorted(boi, muc_tieu * 100)
+    return max(0.8, min(2.0, round(f, 2))), len(can), round(phu, 1)
+
+
 def load_history(path):
     if path and os.path.exists(path) and os.path.getsize(path) > 2:
         try:
@@ -357,7 +391,8 @@ def main():
     ap.add_argument("--lich-su", help="file JSON lịch sử dự báo: chấm các dự báo cũ rồi ghi thêm dự báo mới")
     ap.add_argument("--khong-ghi", action="store_true", help="chấm lịch sử nhưng không ghi dự báo mới vào file")
     ap.add_argument("--khong-kiem-chung", action="store_true", help="bỏ qua backtest (nhanh hơn, không hiệu chỉnh)")
-    ap.add_argument("--he-so", type=float, help="ép hệ số giãn vùng thay vì tự hiệu chỉnh")
+    ap.add_argument("--he-so", type=float, help="ép hệ số giãn vùng GỐC (vẫn nhân thêm bội số tự hiệu chỉnh theo kết quả thật)")
+    ap.add_argument("--khong-tu-hieu-chinh", action="store_true", help="không nhân bội số hiệu chỉnh theo dự báo đã chấm")
     ap.add_argument("--buoc", type=int, default=2, help="khoảng cách (phiên) giữa các điểm backtest")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--hom-nay", help="ngày hôm nay yyyy-mm-dd (để cảnh báo dữ liệu cũ)")
@@ -388,6 +423,18 @@ def main():
             bt_out = {"canh_bao": "Dữ liệu quá ngắn để kiểm chứng (cần ~140+ phiên); dùng hệ số giãn vùng 1,0 và coi vùng là chưa kiểm chứng."}
     if args.he_so:
         s = [args.he_so] * h
+    s_goc = list(s)
+    hist_path = args.lich_su
+    hist = load_history(hist_path) if hist_path else {"du_bao": []}
+    hieu_chinh = None
+    if hist_path and not args.khong_tu_hieu_chinh:
+        hc = he_so_tu_lich_su(hist, data, h)
+        if hc:
+            f, n_hc, phu = hc
+            if abs(phu - 80) > 5:  # chỉ chỉnh khi độ phủ thật lệch mục tiêu quá 5 điểm %
+                s = [round(x * f, 3) for x in s_goc]
+            hieu_chinh = {"boi_so": f if abs(phu - 80) > 5 else 1.0, "so_diem_da_cham": n_hc, "do_phu_vung_80_thuc_te_pct": phu,
+                          "mo_ta": "vùng được nhân thêm bội số này để giá thật của các dự báo gần nhất nằm trong vùng 80% đúng ~80% số lần"}
 
     # 2) dự báo
     cum = simulate(model.var0(t), pool, h, args.so_duong, lo, hi, rng)
@@ -452,8 +499,6 @@ def main():
 
     # 5) lịch sử, chấm dự báo cũ
     graded, grade_sum, flags = None, None, []
-    hist_path = args.lich_su
-    hist = load_history(hist_path) if hist_path else {"du_bao": []}
     if hist_path:
         graded, grade_sum, flags = grade_history(hist, data, h)
     if shock >= 2.5:
@@ -466,6 +511,9 @@ def main():
     if missing >= 1:
         warn.append(f"Dữ liệu giá dừng ở {last_date.isoformat()}, thiếu khoảng {missing} phiên gần nhất so với hôm nay "
                     f"({today.isoformat()}). Các phiên đầu của dự báo có thể đã diễn ra; lấy thêm giá rồi chạy lại để vùng dự báo bắt đầu đúng chỗ.")
+    if hieu_chinh and hieu_chinh["boi_so"] != 1.0:
+        warn.append(f"Vùng 80% của các dự báo gần nhất chỉ chứa giá thật {hieu_chinh['do_phu_vung_80_thuc_te_pct']}% số lần "
+                    f"({hieu_chinh['so_diem_da_cham']} phiên đã chấm): vùng lần này đã nhân thêm {hieu_chinh['boi_so']} để quay về ~80%.")
     if max(s) > 1.25:
         warn.append(f"Hệ số giãn vùng theo phiên {s}: backtest cho thấy mô hình gốc quá hẹp với mã này "
                     "(thường do giá có đà/chu kỳ kéo dài nhiều phiên), vùng đã được nới rộng.")
@@ -484,7 +532,7 @@ def main():
         f"5%: {xs['it_nhat_1_phien_dong_cua_thap_hon_gia_hien_tai_5pct']}%.",
     ]
 
-    entry = {"lam_vao_ngay": last_date.isoformat(), "gia_goc": rnd(price0), "he_so_gian_vung": s,
+    entry = {"lam_vao_ngay": last_date.isoformat(), "gia_goc": rnd(price0), "he_so_gian_vung": s, "he_so_goc": s_goc,
              "phien": [{"k": p["k"], "ngay": p["ngay"], "trung_vi": p["trung_vi"], "vung_50": p["vung_50"],
                         "vung_80": p["vung_80"], "vung_95": p["vung_95"]} for p in phien]}
     saved = None
@@ -501,7 +549,7 @@ def main():
         "ngay_cuoi_du_lieu": last_date.isoformat(), "gia_dong_cua": rnd(price0), "so_phien_du_lieu": n,
         "so_phien_du_bao": h, "gioi_han_bien_do_phien": args.gioi_han,
         "bien_dong": {"dao_dong_1_phien_du_kien_pct": rnd(sig_now * 100, 2),
-                      "he_so_gian_vung_theo_phien": s},
+                      "he_so_gian_vung_theo_phien": s, "he_so_goc": s_goc, "tu_hieu_chinh_theo_ket_qua_that": hieu_chinh},
         "du_bao_tung_phien": phien,
         "xac_suat": xs,
         "xac_suat_cham_muc_gia": muc_out,
