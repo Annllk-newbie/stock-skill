@@ -1,44 +1,314 @@
 ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,lay_luc_utc
+2026-09-09,nikkei,65142.78,-0.19,✔,indexes.nikkei.co.jp N225,65142.78,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-09,ust10y,4.83,,✔,treasury.gov 10 Yr,4.83,,,+3 điểm cơ bản so với 08/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-09,ust2y,4.43,,✔,treasury.gov 2 Yr,4.43,,,+4 điểm cơ bản so với 08/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-09,vix,16.46,4.71,✔,Cboe VIX,16.46,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-10,nikkei,65270.95,0.2,✔,indexes.nikkei.co.jp N225,65270.95,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-10,ust10y,4.95,,✔,treasury.gov 10 Yr,4.95,,,+12 điểm cơ bản so với 09/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-10,ust2y,4.56,,✔,treasury.gov 2 Yr,4.56,,,+13 điểm cơ bản so với 09/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-10,vix,17.84,8.38,✔,Cboe VIX,17.84,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-11,nasdaq,26333.04,,✔,nasdaq.com COMP,26333.04,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-11,nikkei,64011.34,-1.93,✔,indexes.nikkei.co.jp N225,64011.34,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-11,ust10y,4.96,,✔,treasury.gov 10 Yr,4.96,,,+1 điểm cơ bản so với 10/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-11,ust2y,4.63,,✔,treasury.gov 2 Yr,4.63,,,+7 điểm cơ bản so với 10/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-11,vix,15.84,-11.21,✔,Cboe VIX,15.84,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-14,nasdaq,26186.41,-0.56,✔,nasdaq.com COMP,26186.41,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-14,nikkei,63492.99,-0.81,✔,indexes.nikkei.co.jp N225,63492.99,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-14,ust10y,4.97,,✔,treasury.gov 10 Yr,4.97,,,+1 điểm cơ bản so với 11/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-14,ust2y,4.65,,✔,treasury.gov 2 Yr,4.65,,,+2 điểm cơ bản so với 11/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-14,vix,17.1,7.95,✔,Cboe VIX,17.1,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-15,nasdaq,25981.57,-0.78,✔,nasdaq.com COMP,25981.57,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-15,nikkei,63484.1,-0.01,✔,indexes.nikkei.co.jp N225,63484.1,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-15,ust10y,5.0,,✔,treasury.gov 10 Yr,5.0,,,+3 điểm cơ bản so với 14/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-15,ust2y,4.67,,✔,treasury.gov 2 Yr,4.67,,,+2 điểm cơ bản so với 14/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-15,vix,17.2,0.58,✔,Cboe VIX,17.2,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-16,nasdaq,25978.42,-0.01,✔,nasdaq.com COMP,25978.42,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-16,nikkei,63923.0,0.69,✔,indexes.nikkei.co.jp N225,63923.0,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-16,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,+1 điểm cơ bản so với 15/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-16,ust2y,4.74,,✔,treasury.gov 2 Yr,4.74,,,+7 điểm cơ bản so với 15/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-16,vix,17.71,2.97,✔,Cboe VIX,17.71,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-17,nasdaq,26418.3,1.69,✔,nasdaq.com COMP,26418.3,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-17,nikkei,64136.25,0.33,✔,indexes.nikkei.co.jp N225,64136.25,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-17,ust10y,4.94,,✔,treasury.gov 10 Yr,4.94,,,-7 điểm cơ bản so với 16/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-17,ust2y,4.67,,✔,treasury.gov 2 Yr,4.67,,,-7 điểm cơ bản so với 16/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-17,vix,15.44,-12.82,✔,Cboe VIX,15.44,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-18,nasdaq,26522.55,0.39,✔,nasdaq.com COMP,26522.55,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-18,nikkei,65018.95,1.38,✔,indexes.nikkei.co.jp N225,65018.95,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-18,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,+7 điểm cơ bản so với 17/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-18,ust2y,4.76,,✔,treasury.gov 2 Yr,4.76,,,+9 điểm cơ bản so với 17/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-18,vix,14.81,-4.08,✔,Cboe VIX,14.81,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-21,nasdaq,27122.09,2.26,✔,nasdaq.com COMP,27122.09,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-21,ust10y,4.96,,✔,treasury.gov 10 Yr,4.96,,,-5 điểm cơ bản so với 18/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-21,ust2y,4.76,,✔,treasury.gov 2 Yr,4.76,,,+0 điểm cơ bản so với 18/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-21,vix,14.87,0.41,✔,Cboe VIX,14.87,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-22,nasdaq,27244.28,0.45,✔,nasdaq.com COMP,27244.28,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-22,ust10y,4.96,,✔,treasury.gov 10 Yr,4.96,,,+0 điểm cơ bản so với 21/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-22,ust2y,4.71,,✔,treasury.gov 2 Yr,4.71,,,-5 điểm cơ bản so với 21/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-22,vix,14.21,-4.44,✔,Cboe VIX,14.21,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-23,nasdaq,26936.04,-1.13,✔,nasdaq.com COMP,26936.04,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-23,ust10y,5.11,,✔,treasury.gov 10 Yr,5.11,,,+15 điểm cơ bản so với 22/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-23,ust2y,4.85,,✔,treasury.gov 2 Yr,4.85,,,+14 điểm cơ bản so với 22/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-23,vix,15.18,6.83,✔,Cboe VIX,15.18,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-24,nasdaq,26939.37,0.01,✔,nasdaq.com COMP,26939.37,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-24,nikkei,65513.99,0.76,✔,indexes.nikkei.co.jp N225,65513.99,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-24,ust10y,5.18,,✔,treasury.gov 10 Yr,5.18,,,+7 điểm cơ bản so với 23/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-24,ust2y,4.87,,✔,treasury.gov 2 Yr,4.87,,,+2 điểm cơ bản so với 23/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-24,vix,15.67,3.23,✔,Cboe VIX,15.67,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-25,nasdaq,27068.72,0.48,✔,nasdaq.com COMP,27068.72,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-25,nikkei,66364.2,1.3,✔,indexes.nikkei.co.jp N225,66364.2,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-25,ust10y,5.17,,✔,treasury.gov 10 Yr,5.17,,,-1 điểm cơ bản so với 24/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-25,ust2y,4.81,,✔,treasury.gov 2 Yr,4.81,,,-6 điểm cơ bản so với 24/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-25,vix,14.87,-5.11,✔,Cboe VIX,14.87,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-28,nasdaq,26820.38,-0.92,✔,nasdaq.com COMP,26820.38,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-28,nikkei,65877.62,-0.73,✔,indexes.nikkei.co.jp N225,65877.62,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-28,ust10y,5.24,,✔,treasury.gov 10 Yr,5.24,,,+7 điểm cơ bản so với 25/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-28,ust2y,4.92,,✔,treasury.gov 2 Yr,4.92,,,+11 điểm cơ bản so với 25/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-28,vix,16.07,8.07,✔,Cboe VIX,16.07,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-29,nasdaq,26797.54,-0.09,✔,nasdaq.com COMP,26797.54,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-29,nikkei,65481.27,-0.6,✔,indexes.nikkei.co.jp N225,65481.27,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-29,ust10y,5.26,,✔,treasury.gov 10 Yr,5.26,,,+2 điểm cơ bản so với 28/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-29,ust2y,4.89,,✔,treasury.gov 2 Yr,4.89,,,-3 điểm cơ bản so với 28/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-29,vix,16.04,-0.19,✔,Cboe VIX,16.04,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-30,nasdaq,26861.06,0.24,✔,nasdaq.com COMP,26861.06,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-30,nikkei,66753.72,1.94,✔,indexes.nikkei.co.jp N225,66753.72,,,nguồn cấp 1,2026-12-08 00:02
+2026-09-30,ust10y,5.29,,✔,treasury.gov 10 Yr,5.29,,,+3 điểm cơ bản so với 29/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-30,ust2y,4.88,,✔,treasury.gov 2 Yr,4.88,,,-1 điểm cơ bản so với 29/09; nguồn cấp 1,2026-12-08 00:02
+2026-09-30,vix,16.34,1.87,✔,Cboe VIX,16.34,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-01,nasdaq,26871.6,0.04,✔,nasdaq.com COMP,26871.6,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-01,nikkei,68956.72,3.3,✔,indexes.nikkei.co.jp N225,68956.72,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-01,ust10y,5.24,,✔,treasury.gov 10 Yr,5.24,,,-5 điểm cơ bản so với 30/09; nguồn cấp 1,2026-12-08 00:02
+2026-10-01,ust2y,4.78,,✔,treasury.gov 2 Yr,4.78,,,-10 điểm cơ bản so với 30/09; nguồn cấp 1,2026-12-08 00:02
+2026-10-01,vix,16.39,0.31,✔,Cboe VIX,16.39,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-02,nasdaq,27190.86,1.19,✔,nasdaq.com COMP,27190.86,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-02,nikkei,68309.46,-0.94,✔,indexes.nikkei.co.jp N225,68309.46,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-02,ust10y,5.28,,✔,treasury.gov 10 Yr,5.28,,,+4 điểm cơ bản so với 01/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-02,ust2y,4.83,,✔,treasury.gov 2 Yr,4.83,,,+5 điểm cơ bản so với 01/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-02,vix,15.31,-6.59,✔,Cboe VIX,15.31,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-05,nasdaq,27477.31,1.05,✔,nasdaq.com COMP,27477.31,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-05,nikkei,69946.86,2.4,✔,indexes.nikkei.co.jp N225,69946.86,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-05,ust10y,5.31,,✔,treasury.gov 10 Yr,5.31,,,+3 điểm cơ bản so với 02/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-05,ust2y,4.84,,✔,treasury.gov 2 Yr,4.84,,,+1 điểm cơ bản so với 02/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-05,vix,15.52,1.37,✔,Cboe VIX,15.52,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-06,nasdaq,27599.89,0.45,✔,nasdaq.com COMP,27599.89,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-06,nikkei,70683.98,1.05,✔,indexes.nikkei.co.jp N225,70683.98,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-06,ust10y,5.27,,✔,treasury.gov 10 Yr,5.27,,,-4 điểm cơ bản so với 05/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-06,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,,,-5 điểm cơ bản so với 05/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-06,vix,15.01,-3.29,✔,Cboe VIX,15.01,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-07,nasdaq,27538.69,-0.22,✔,nasdaq.com COMP,27538.69,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-07,nikkei,70035.71,-0.92,✔,indexes.nikkei.co.jp N225,70035.71,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-07,ust10y,5.28,,✔,treasury.gov 10 Yr,5.28,,,+1 điểm cơ bản so với 06/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-07,ust2y,4.77,,✔,treasury.gov 2 Yr,4.77,,,-2 điểm cơ bản so với 06/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-07,vix,15.08,0.47,✔,Cboe VIX,15.08,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-08,nasdaq,27193.34,-1.25,✔,nasdaq.com COMP,27193.34,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-08,nikkei,69042.11,-1.42,✔,indexes.nikkei.co.jp N225,69042.11,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-08,ust10y,5.22,,✔,treasury.gov 10 Yr,5.22,,,-6 điểm cơ bản so với 07/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-08,ust2y,4.75,,✔,treasury.gov 2 Yr,4.75,,,-2 điểm cơ bản so với 07/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-08,vix,15.41,2.19,✔,Cboe VIX,15.41,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-09,nasdaq,27366.17,0.64,✔,nasdaq.com COMP,27366.17,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-09,nikkei,69030.92,-0.02,✔,indexes.nikkei.co.jp N225,69030.92,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-09,ust10y,5.24,,✔,treasury.gov 10 Yr,5.24,,,+2 điểm cơ bản so với 08/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-09,ust2y,4.8,,✔,treasury.gov 2 Yr,4.8,,,+5 điểm cơ bản so với 08/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-09,vix,14.84,-3.7,✔,Cboe VIX,14.84,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-12,nasdaq,27245.9,-0.44,✔,nasdaq.com COMP,27245.9,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-12,vix,15.21,2.49,✔,Cboe VIX,15.21,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-13,nasdaq,27204.38,-0.15,✔,nasdaq.com COMP,27204.38,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-13,nikkei,67777.52,-1.82,✔,indexes.nikkei.co.jp N225,67777.52,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-13,ust10y,5.21,,✔,treasury.gov 10 Yr,5.21,,,-3 điểm cơ bản so với 09/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-13,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,,,-1 điểm cơ bản so với 09/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-13,vix,15.27,0.39,✔,Cboe VIX,15.27,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-14,nasdaq,26692.87,-1.88,✔,nasdaq.com COMP,26692.87,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-14,nikkei,67744.29,-0.05,✔,indexes.nikkei.co.jp N225,67744.29,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-14,ust10y,5.19,,✔,treasury.gov 10 Yr,5.19,,,-2 điểm cơ bản so với 13/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-14,ust2y,4.82,,✔,treasury.gov 2 Yr,4.82,,,+3 điểm cơ bản so với 13/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-14,vix,16.87,10.48,✔,Cboe VIX,16.87,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-15,nasdaq,26713.03,0.08,✔,nasdaq.com COMP,26713.03,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-15,nikkei,64425.95,-4.9,✔,indexes.nikkei.co.jp N225,64425.95,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-15,ust10y,5.1,,✔,treasury.gov 10 Yr,5.1,,,-9 điểm cơ bản so với 14/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-15,ust2y,4.77,,✔,treasury.gov 2 Yr,4.77,,,-5 điểm cơ bản so với 14/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-15,vix,16.46,-2.43,✔,Cboe VIX,16.46,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-16,nasdaq,26140.03,-2.15,✔,nasdaq.com COMP,26140.03,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-16,nikkei,65324.29,1.39,✔,indexes.nikkei.co.jp N225,65324.29,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-16,ust10y,5.09,,✔,treasury.gov 10 Yr,5.09,,,-1 điểm cơ bản so với 15/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-16,ust2y,4.74,,✔,treasury.gov 2 Yr,4.74,,,-3 điểm cơ bản so với 15/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-16,vix,19.99,21.45,✔,Cboe VIX,19.99,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-19,nasdaq,26430.89,1.11,✔,nasdaq.com COMP,26430.89,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-19,nikkei,64916.7,-0.62,✔,indexes.nikkei.co.jp N225,64916.7,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-19,ust10y,5.15,,✔,treasury.gov 10 Yr,5.15,,,+6 điểm cơ bản so với 16/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-19,ust2y,4.77,,✔,treasury.gov 2 Yr,4.77,,,+3 điểm cơ bản so với 16/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-19,vix,18.44,-7.75,✔,Cboe VIX,18.44,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-20,nasdaq,26424.82,-0.02,✔,nasdaq.com COMP,26424.82,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-20,nikkei,64075.42,-1.3,✔,indexes.nikkei.co.jp N225,64075.42,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-20,ust10y,5.12,,✔,treasury.gov 10 Yr,5.12,,,-3 điểm cơ bản so với 19/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-20,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,,,+2 điểm cơ bản so với 19/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-20,vix,17.31,-6.13,✔,Cboe VIX,17.31,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-21,nasdaq,26702.86,1.05,✔,nasdaq.com COMP,26702.86,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-21,nikkei,64621.24,0.85,✔,indexes.nikkei.co.jp N225,64621.24,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-21,ust10y,5.13,,✔,treasury.gov 10 Yr,5.13,,,+1 điểm cơ bản so với 20/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-21,ust2y,4.81,,✔,treasury.gov 2 Yr,4.81,,,+2 điểm cơ bản so với 20/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-21,vix,16.68,-3.64,✔,Cboe VIX,16.68,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-22,nasdaq,26008.86,-2.6,✔,nasdaq.com COMP,26008.86,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-22,nikkei,62907.84,-2.65,✔,indexes.nikkei.co.jp N225,62907.84,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-22,ust10y,4.96,,✔,treasury.gov 10 Yr,4.96,,,-17 điểm cơ bản so với 21/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-22,ust2y,4.65,,✔,treasury.gov 2 Yr,4.65,,,-16 điểm cơ bản so với 21/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-22,vix,19.03,14.09,✔,Cboe VIX,19.03,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-23,nasdaq,25955.34,-0.21,✔,nasdaq.com COMP,25955.34,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-23,nikkei,62693.16,-0.34,✔,indexes.nikkei.co.jp N225,62693.16,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-23,ust10y,5.0,,✔,treasury.gov 10 Yr,5.0,,,+4 điểm cơ bản so với 22/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-23,ust2y,4.69,,✔,treasury.gov 2 Yr,4.69,,,+4 điểm cơ bản so với 22/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-23,vix,19.45,2.21,✔,Cboe VIX,19.45,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-26,nasdaq,26169.38,0.82,✔,nasdaq.com COMP,26169.38,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-26,nikkei,62189.65,-0.8,✔,indexes.nikkei.co.jp N225,62189.65,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-26,ust10y,5.0,,✔,treasury.gov 10 Yr,5.0,,,+0 điểm cơ bản so với 23/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-26,ust2y,4.68,,✔,treasury.gov 2 Yr,4.68,,,-1 điểm cơ bản so với 23/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-26,vix,18.39,-5.45,✔,Cboe VIX,18.39,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-27,nasdaq,26477.81,1.18,✔,nasdaq.com COMP,26477.81,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-27,nikkei,63268.37,1.73,✔,indexes.nikkei.co.jp N225,63268.37,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-27,ust10y,4.99,,✔,treasury.gov 10 Yr,4.99,,,-1 điểm cơ bản so với 26/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-27,ust2y,4.7,,✔,treasury.gov 2 Yr,4.7,,,+2 điểm cơ bản so với 26/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-27,vix,17.52,-4.73,✔,Cboe VIX,17.52,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-28,nasdaq,26549.85,0.27,✔,nasdaq.com COMP,26549.85,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-28,nikkei,63954.19,1.08,✔,indexes.nikkei.co.jp N225,63954.19,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-28,ust10y,5.05,,✔,treasury.gov 10 Yr,5.05,,,+6 điểm cơ bản so với 27/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-28,ust2y,4.67,,✔,treasury.gov 2 Yr,4.67,,,-3 điểm cơ bản so với 27/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-28,vix,16.91,-3.48,✔,Cboe VIX,16.91,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-29,nasdaq,26184.72,-1.38,✔,nasdaq.com COMP,26184.72,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-29,nikkei,64659.47,1.1,✔,indexes.nikkei.co.jp N225,64659.47,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-29,ust10y,4.98,,✔,treasury.gov 10 Yr,4.98,,,-7 điểm cơ bản so với 28/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-29,ust2y,4.61,,✔,treasury.gov 2 Yr,4.61,,,-6 điểm cơ bản so với 28/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-29,vix,17.2,1.71,✔,Cboe VIX,17.2,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-30,nasdaq,25437.0,-2.86,✔,nasdaq.com COMP,25437.0,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-30,nikkei,63290.11,-2.12,✔,indexes.nikkei.co.jp N225,63290.11,,,nguồn cấp 1,2026-12-08 00:02
+2026-10-30,ust10y,4.94,,✔,treasury.gov 10 Yr,4.94,,,-4 điểm cơ bản so với 29/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-30,ust2y,4.56,,✔,treasury.gov 2 Yr,4.56,,,-5 điểm cơ bản so với 29/10; nguồn cấp 1,2026-12-08 00:02
+2026-10-30,vix,19.42,12.91,✔,Cboe VIX,19.42,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-02,nasdaq,25164.36,-1.07,✔,nasdaq.com COMP,25164.36,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-02,nikkei,63081.86,-0.33,✔,indexes.nikkei.co.jp N225,63081.86,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-02,ust10y,4.91,,✔,treasury.gov 10 Yr,4.91,,,-3 điểm cơ bản so với 30/10; nguồn cấp 1,2026-12-08 00:02
+2026-11-02,ust2y,4.59,,✔,treasury.gov 2 Yr,4.59,,,+3 điểm cơ bản so với 30/10; nguồn cấp 1,2026-12-08 00:02
+2026-11-02,vix,21.15,8.91,✔,Cboe VIX,21.15,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-03,nasdaq,25372.01,0.83,✔,nasdaq.com COMP,25372.01,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-03,ust10y,4.95,,✔,treasury.gov 10 Yr,4.95,,,+4 điểm cơ bản so với 02/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-03,ust2y,4.61,,✔,treasury.gov 2 Yr,4.61,,,+2 điểm cơ bản so với 02/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-03,vix,20.83,-1.51,✔,Cboe VIX,20.83,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-04,nasdaq,25736.51,1.44,✔,nasdaq.com COMP,25736.51,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-04,nikkei,62188.63,-1.42,✔,indexes.nikkei.co.jp N225,62188.63,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-04,ust10y,4.9,,✔,treasury.gov 10 Yr,4.9,,,-5 điểm cơ bản so với 03/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-04,ust2y,4.58,,✔,treasury.gov 2 Yr,4.58,,,-3 điểm cơ bản so với 03/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-04,vix,16.61,-20.26,✔,Cboe VIX,16.61,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-05,nasdaq,24315.0,-5.52,✔,nasdaq.com COMP,24315.0,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-05,nikkei,61077.9,-1.79,✔,indexes.nikkei.co.jp N225,61077.9,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-05,ust10y,4.84,,✔,treasury.gov 10 Yr,4.84,,,-6 điểm cơ bản so với 04/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-05,ust2y,4.46,,✔,treasury.gov 2 Yr,4.46,,,-12 điểm cơ bản so với 04/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-05,vix,28.18,69.66,✔,Cboe VIX,28.18,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-06,nasdaq,24579.42,1.09,✔,nasdaq.com COMP,24579.42,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-06,nikkei,57434.77,-5.96,✔,indexes.nikkei.co.jp N225,57434.77,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-06,ust10y,4.86,,✔,treasury.gov 10 Yr,4.86,,,+2 điểm cơ bản so với 05/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-06,ust2y,4.51,,✔,treasury.gov 2 Yr,4.51,,,+5 điểm cơ bản so với 05/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-06,vix,25.64,-9.01,✔,Cboe VIX,25.64,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-09,nasdaq,25253.14,2.74,✔,nasdaq.com COMP,25253.14,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-09,nikkei,58775.5,2.33,✔,indexes.nikkei.co.jp N225,58775.5,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-09,ust10y,4.88,,✔,treasury.gov 10 Yr,4.88,,,+2 điểm cơ bản so với 06/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-09,ust2y,4.56,,✔,treasury.gov 2 Yr,4.56,,,+5 điểm cơ bản so với 06/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-09,vix,19.92,-22.31,✔,Cboe VIX,19.92,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-10,nasdaq,25065.87,-0.74,✔,nasdaq.com COMP,25065.87,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-10,nikkei,60459.58,2.87,✔,indexes.nikkei.co.jp N225,60459.58,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-10,ust10y,4.98,,✔,treasury.gov 10 Yr,4.98,,,+10 điểm cơ bản so với 09/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-10,ust2y,4.73,,✔,treasury.gov 2 Yr,4.73,,,+17 điểm cơ bản so với 09/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-10,vix,19.46,-2.31,✔,Cboe VIX,19.46,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-11,nasdaq,25466.19,1.6,✔,nasdaq.com COMP,25466.19,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-11,nikkei,61248.59,1.31,✔,indexes.nikkei.co.jp N225,61248.59,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-11,vix,17.49,-10.12,✔,Cboe VIX,17.49,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-12,nasdaq,25366.09,-0.39,✔,nasdaq.com COMP,25366.09,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-12,nikkei,60819.36,-0.7,✔,indexes.nikkei.co.jp N225,60819.36,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-12,ust10y,5.1,,✔,treasury.gov 10 Yr,5.1,,,+12 điểm cơ bản so với 10/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-12,ust2y,4.86,,✔,treasury.gov 2 Yr,4.86,,,+13 điểm cơ bản so với 10/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-12,vix,18.7,6.92,✔,Cboe VIX,18.7,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-13,nasdaq,25136.27,-0.91,✔,nasdaq.com COMP,25136.27,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-13,nikkei,61142.35,0.53,✔,indexes.nikkei.co.jp N225,61142.35,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-13,ust10y,5.15,,✔,treasury.gov 10 Yr,5.15,,,+5 điểm cơ bản so với 12/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-13,ust2y,4.88,,✔,treasury.gov 2 Yr,4.88,,,+2 điểm cơ bản so với 12/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-13,vix,19.3,3.21,✔,Cboe VIX,19.3,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-16,nasdaq,24509.76,-2.49,✔,nasdaq.com COMP,24509.76,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-16,nikkei,59662.02,-2.42,✔,indexes.nikkei.co.jp N225,59662.02,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-16,ust10y,5.12,,✔,treasury.gov 10 Yr,5.12,,,-3 điểm cơ bản so với 13/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-16,ust2y,4.83,,✔,treasury.gov 2 Yr,4.83,,,-5 điểm cơ bản so với 13/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-16,vix,22.91,18.7,✔,Cboe VIX,22.91,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-17,nasdaq,24328.38,-0.74,✔,nasdaq.com COMP,24328.38,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-17,nikkei,58860.43,-1.34,✔,indexes.nikkei.co.jp N225,58860.43,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-17,ust10y,5.1,,✔,treasury.gov 10 Yr,5.1,,,-2 điểm cơ bản so với 16/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-17,ust2y,4.8,,✔,treasury.gov 2 Yr,4.8,,,-3 điểm cơ bản so với 16/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-17,vix,25.46,11.13,✔,Cboe VIX,25.46,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-18,nasdaq,24429.88,0.42,✔,nasdaq.com COMP,24429.88,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-18,nikkei,59024.28,0.28,✔,indexes.nikkei.co.jp N225,59024.28,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-18,ust10y,5.07,,✔,treasury.gov 10 Yr,5.07,,,-3 điểm cơ bản so với 17/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-18,ust2y,4.8,,✔,treasury.gov 2 Yr,4.8,,,+0 điểm cơ bản so với 17/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-18,vix,24.56,-3.53,✔,Cboe VIX,24.56,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-19,nasdaq,23879.2,-2.25,✔,nasdaq.com COMP,23879.2,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-19,nikkei,59444.21,0.71,✔,indexes.nikkei.co.jp N225,59444.21,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-19,ust10y,5.04,,✔,treasury.gov 10 Yr,5.04,,,-3 điểm cơ bản so với 18/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-19,ust2y,4.76,,✔,treasury.gov 2 Yr,4.76,,,-4 điểm cơ bản so với 18/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-19,vix,28.44,15.8,✔,Cboe VIX,28.44,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-20,nasdaq,22617.73,-5.28,✔,nasdaq.com COMP,22617.73,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-20,nikkei,56436.65,-5.06,✔,indexes.nikkei.co.jp N225,56436.65,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-20,ust10y,4.92,,✔,treasury.gov 10 Yr,4.92,,,-12 điểm cơ bản so với 19/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-20,ust2y,4.63,,✔,treasury.gov 2 Yr,4.63,,,-13 điểm cơ bản so với 19/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-20,vix,35.89,26.2,✔,Cboe VIX,35.89,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-23,nasdaq,24089.56,6.51,✔,nasdaq.com COMP,24089.56,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-23,ust10y,4.92,,✔,treasury.gov 10 Yr,4.92,,,+0 điểm cơ bản so với 20/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-23,ust2y,4.63,,✔,treasury.gov 2 Yr,4.63,,,+0 điểm cơ bản so với 20/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-23,vix,26.62,-25.83,✔,Cboe VIX,26.62,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-24,nasdaq,23733.54,-1.48,✔,nasdaq.com COMP,23733.54,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-24,nikkei,58644.63,3.91,✔,indexes.nikkei.co.jp N225,58644.63,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-24,ust10y,4.91,,✔,treasury.gov 10 Yr,4.91,,,-1 điểm cơ bản so với 23/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-24,ust2y,4.63,,✔,treasury.gov 2 Yr,4.63,,,+0 điểm cơ bản so với 23/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-24,vix,26.36,-0.98,✔,Cboe VIX,26.36,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-25,nasdaq,23585.8,-0.62,✔,nasdaq.com COMP,23585.8,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-25,nikkei,57011.62,-2.78,✔,indexes.nikkei.co.jp N225,57011.62,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-25,ust10y,4.85,,✔,treasury.gov 10 Yr,4.85,,,-6 điểm cơ bản so với 24/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-25,ust2y,4.61,,✔,treasury.gov 2 Yr,4.61,,,-2 điểm cơ bản so với 24/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-25,vix,28.29,7.32,✔,Cboe VIX,28.29,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-26,nikkei,57499.16,0.86,✔,indexes.nikkei.co.jp N225,57499.16,,,nguồn cấp 1,2026-12-08 00:02
+2026-11-26,vix,26.8,-5.27,✔,Cboe VIX,26.8,,,nguồn cấp 1,2026-12-08 00:02
 2026-11-27,nasdaq,24129.5,2.31,✔,nasdaq.com COMP,24129.5,,,nguồn cấp 1,2026-12-07 23:55
 2026-11-27,nikkei,58711.11,2.11,✔,indexes.nikkei.co.jp N225,58711.11,,,nguồn cấp 1,2026-12-07 23:55
-2026-11-27,ust10y,4.94,,✔,treasury.gov 10 Yr,4.94,,,+9 điểm cơ bản so với 25/11; nguồn cấp 1,2026-12-07 23:59
-2026-11-27,ust2y,4.69,,✔,treasury.gov 2 Yr,4.69,,,+8 điểm cơ bản so với 25/11; nguồn cấp 1,2026-12-07 23:59
+2026-11-27,ust10y,4.94,,✔,treasury.gov 10 Yr,4.94,,,+9 điểm cơ bản so với 25/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-27,ust2y,4.69,,✔,treasury.gov 2 Yr,4.69,,,+8 điểm cơ bản so với 25/11; nguồn cấp 1,2026-12-08 00:02
 2026-11-27,vix,23.76,-11.34,✔,Cboe VIX,23.76,,,nguồn cấp 1,2026-12-07 23:51
 2026-11-30,nasdaq,24479.21,1.45,✔,nasdaq.com COMP,24479.21,,,nguồn cấp 1,2026-12-07 23:55
 2026-11-30,nikkei,60070.75,2.32,✔,indexes.nikkei.co.jp N225,60070.75,,,nguồn cấp 1,2026-12-07 23:55
-2026-11-30,ust10y,4.93,,✔,treasury.gov 10 Yr,4.93,,,-1 điểm cơ bản so với 27/11; nguồn cấp 1,2026-12-07 23:59
-2026-11-30,ust2y,4.74,,✔,treasury.gov 2 Yr,4.74,,,+5 điểm cơ bản so với 27/11; nguồn cấp 1,2026-12-07 23:59
+2026-11-30,ust10y,4.93,,✔,treasury.gov 10 Yr,4.93,,,-1 điểm cơ bản so với 27/11; nguồn cấp 1,2026-12-08 00:02
+2026-11-30,ust2y,4.74,,✔,treasury.gov 2 Yr,4.74,,,+5 điểm cơ bản so với 27/11; nguồn cấp 1,2026-12-08 00:02
 2026-11-30,vix,21.85,-8.04,✔,Cboe VIX,21.85,,,nguồn cấp 1,2026-12-07 23:51
 2026-12-01,nasdaq,24800.05,1.31,✔,nasdaq.com COMP,24800.05,,,nguồn cấp 1,2026-12-07 23:55
 2026-12-01,nikkei,60355.85,0.47,✔,indexes.nikkei.co.jp N225,60355.85,,,nguồn cấp 1,2026-12-07 23:55
-2026-12-01,ust10y,5.06,,✔,treasury.gov 10 Yr,5.06,,,+13 điểm cơ bản so với 30/11; nguồn cấp 1,2026-12-07 23:59
-2026-12-01,ust2y,4.84,,✔,treasury.gov 2 Yr,4.84,,,+10 điểm cơ bản so với 30/11; nguồn cấp 1,2026-12-07 23:59
+2026-12-01,ust10y,5.06,,✔,treasury.gov 10 Yr,5.06,,,+13 điểm cơ bản so với 30/11; nguồn cấp 1,2026-12-08 00:02
+2026-12-01,ust2y,4.84,,✔,treasury.gov 2 Yr,4.84,,,+10 điểm cơ bản so với 30/11; nguồn cấp 1,2026-12-08 00:02
 2026-12-01,vix,19.08,-12.68,✔,Cboe VIX,19.08,,,nguồn cấp 1,2026-12-07 23:51
 2026-12-02,nasdaq,24689.01,-0.45,✔,nasdaq.com COMP,24689.01,,,nguồn cấp 1,2026-12-07 23:55
 2026-12-02,nikkei,60632.73,0.46,✔,indexes.nikkei.co.jp N225,60632.73,,,nguồn cấp 1,2026-12-07 23:55
-2026-12-02,ust10y,5.07,,✔,treasury.gov 10 Yr,5.07,,,+1 điểm cơ bản so với 01/12; nguồn cấp 1,2026-12-07 23:59
-2026-12-02,ust2y,4.86,,✔,treasury.gov 2 Yr,4.86,,,+2 điểm cơ bản so với 01/12; nguồn cấp 1,2026-12-07 23:59
+2026-12-02,ust10y,5.07,,✔,treasury.gov 10 Yr,5.07,,,+1 điểm cơ bản so với 01/12; nguồn cấp 1,2026-12-08 00:02
+2026-12-02,ust2y,4.86,,✔,treasury.gov 2 Yr,4.86,,,+2 điểm cơ bản so với 01/12; nguồn cấp 1,2026-12-08 00:02
 2026-12-02,vix,18.21,-4.56,✔,Cboe VIX,18.21,,,nguồn cấp 1,2026-12-07 23:51
 2026-12-03,nasdaq,24773.02,0.34,✔,nasdaq.com COMP,24773.02,,,nguồn cấp 1,2026-12-07 23:55
 2026-12-03,nikkei,61609.9,1.61,✔,indexes.nikkei.co.jp N225,61609.9,,,nguồn cấp 1,2026-12-07 23:55
-2026-12-03,ust10y,5.08,,✔,treasury.gov 10 Yr,5.08,,,+1 điểm cơ bản so với 02/12; nguồn cấp 1,2026-12-07 23:59
-2026-12-03,ust2y,4.86,,✔,treasury.gov 2 Yr,4.86,,,+0 điểm cơ bản so với 02/12; nguồn cấp 1,2026-12-07 23:59
+2026-12-03,ust10y,5.08,,✔,treasury.gov 10 Yr,5.08,,,+1 điểm cơ bản so với 02/12; nguồn cấp 1,2026-12-08 00:02
+2026-12-03,ust2y,4.86,,✔,treasury.gov 2 Yr,4.86,,,+0 điểm cơ bản so với 02/12; nguồn cấp 1,2026-12-08 00:02
 2026-12-03,vix,18.46,1.37,✔,Cboe VIX,18.46,,,nguồn cấp 1,2026-12-07 23:51
 2026-12-04,nasdaq,24186.78,-2.37,✔,nasdaq.com COMP,24186.78,,,nguồn cấp 1,2026-12-07 23:55
 2026-12-04,nikkei,59944.73,-2.7,✔,indexes.nikkei.co.jp N225,59944.73,,,nguồn cấp 1,2026-12-07 23:55
-2026-12-04,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,-7 điểm cơ bản so với 03/12; nguồn cấp 1,2026-12-07 23:59
-2026-12-04,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,,,-7 điểm cơ bản so với 03/12; nguồn cấp 1,2026-12-07 23:59
+2026-12-04,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,-7 điểm cơ bản so với 03/12; nguồn cấp 1,2026-12-08 00:02
+2026-12-04,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,,,-7 điểm cơ bản so với 03/12; nguồn cấp 1,2026-12-08 00:02
 2026-12-04,vix,21.67,17.39,✔,Cboe VIX,21.67,,,nguồn cấp 1,2026-12-07 23:51
-2026-12-07,dow,50420.61,,◐,CNBC .DJI,50420.61,,,một nguồn,2026-12-07 23:59
-2026-12-07,dxy,104.644,,◐,CNBC .DXY,104.644,,,một nguồn,2026-12-07 23:59
-2026-12-07,hang_seng,22351.86,,◐,CNBC .HSI,22351.86,,,một nguồn,2026-12-07 23:59
-2026-12-07,kospi,5223.94,,◐,CNBC .KS11,5223.94,,,một nguồn,2026-12-07 23:59
+2026-12-07,dow,50420.61,,◐,CNBC .DJI,50420.61,,,một nguồn,2026-12-08 00:02
+2026-12-07,dxy,104.644,,◐,CNBC .DXY,104.644,,,một nguồn,2026-12-08 00:02
+2026-12-07,hang_seng,22351.86,,◐,CNBC .HSI,22351.86,,,một nguồn,2026-12-08 00:02
+2026-12-07,kospi,5223.94,,◐,CNBC .KS11,5223.94,,,một nguồn,2026-12-08 00:02
 2026-12-07,nasdaq,23826.036,-1.49,◐,CNBC .IXIC,23826.036,,,một nguồn,2026-12-07 23:51
 2026-12-07,nikkei,59623.36,-0.54,✔,indexes.nikkei.co.jp N225,59623.36,CNBC .N225,59623.36,nguồn cấp 1,2026-12-07 23:59
-2026-12-07,shanghai,3600.621,,◐,CNBC .SSEC,3600.621,,,một nguồn,2026-12-07 23:59
-2026-12-07,sp500,7222.54,,◐,CNBC .SPX,7222.54,,,một nguồn,2026-12-07 23:59
-2026-12-07,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,+0 điểm cơ bản so với 04/12; nguồn cấp 1; CNBC US10Y lệch (4.987),2026-12-07 23:59
-2026-12-07,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,CNBC US2Y,4.788,+0 điểm cơ bản so với 04/12; nguồn cấp 1,2026-12-07 23:59
-2026-12-07,vang,3804.4,,◐,CNBC @GC.1,3804.4,,,một nguồn,2026-12-07 23:59
+2026-12-07,shanghai,3600.621,,◐,CNBC .SSEC,3600.621,,,một nguồn,2026-12-08 00:02
+2026-12-07,sp500,7222.54,,◐,CNBC .SPX,7222.54,,,một nguồn,2026-12-08 00:02
+2026-12-07,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,+0 điểm cơ bản so với 04/12; nguồn cấp 1; CNBC US10Y lệch (4.983),2026-12-08 00:02
+2026-12-07,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,CNBC US2Y,4.786,+0 điểm cơ bản so với 04/12; nguồn cấp 1,2026-12-08 00:02
+2026-12-07,vang,3803.9,,◐,CNBC @GC.1,3803.9,,,một nguồn,2026-12-08 00:02
 2026-12-07,vix,23.26,7.34,◐,CNBC .VIX,23.26,,,một nguồn,2026-12-07 23:51
-2026-12-08,usd_vcb_ban,26230.0,,✔,vietcombank.com.vn USD,26230.0,,,cập nhật 06:48 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-07 23:59
+2026-12-08,usd_vcb_ban,26230.0,,✔,vietcombank.com.vn USD,26230.0,,,cập nhật 07:01 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-08 00:02
