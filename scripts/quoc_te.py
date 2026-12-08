@@ -41,10 +41,10 @@ LICH = {
     "breakeven5y": ("my", 1, "lam_phat_ky_vong_5y", "Breakeven Mỹ 5 năm"),
     "dxy": ("my", 0, "dxy", "DXY"),
     "vix": ("my", 0, "vix", "VIX"),
-    "brent": ("my", 0, None, "Brent (Yahoo/CNBC, đối chiếu VND)"),
     "vang": ("my", 0, None, "Vàng kỳ hạn"),
     "usd_vcb_ban": ("vn", 0, "usd_vnd_nh_ban", "Giá bán USD Vietcombank"),
 }
+# Brent: không đọc ở đây – nguồn chính là VND (phiên chính), số tự động chỉ lưu để đối chiếu về sau.
 # Mục luôn để agent tìm trên web (không có nguồn tự động ổn định): tỷ giá trung tâm (công bố ~8 giờ sáng),
 # giá USD tự do, xác suất Fed. Tự doanh, OMO, liên ngân hàng chỉ lấy ở phân tích sâu (theo tuần).
 LUON_TIM_WEB = ["tỷ giá trung tâm (usd_vnd_trung_tam)", "giá bán USD tự do (usd_vnd_tu_do_ban)", "xác suất Fed tăng/giảm kỳ họp tới (fed_xs_tang)"]
@@ -174,7 +174,8 @@ def doc(a):
         if nhan in ("⊘", "✖"):
             con_tim.append(f"{ten} phiên {can:%d/%m/%Y} ({'mâu thuẫn: ' + ly_do if nhan == '✖' else 'không có số tự động'})")
         pc = "" if not so or so.get("thay_doi_pct") in (None, "") else f" ({float(so['thay_doi_pct']):+.2f}%)".replace(".", ",")
-        gia = f"{fmt(so['gia_tri'])}{pc}, phiên {dt.date.fromisoformat(so['ngay']):%d/%m}" if so else "—"
+        dv = "%" if muc in ("ust10y", "ust2y", "breakeven5y") else ""
+        gia = f"{fmt(so['gia_tri'])}{dv}{pc}, phiên {dt.date.fromisoformat(so['ngay']):%d/%m}" if so else "—"
         bp = (so or {}).get("ghi_chu", "") if muc in ("ust10y", "ust2y", "breakeven5y") else ""
         bp = bp.split(";")[0] if "điểm cơ bản" in bp else ""
         dong.append(f"- {ten}: {gia}{' (' + bp + ')' if bp else ''} · {nhan}" + (f" · {ly_do}" if nhan not in ("✔",) and ly_do else "")

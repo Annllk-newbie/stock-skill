@@ -9,10 +9,6 @@ on:
     - cron: "37 21 * * 1-5"
     - cron: "7 22 * * 1-5"
     - cron: "7 9 * * 1-5"
-  # chạy thử khi đẩy nhánh sửa skill (trước khi gộp vào main; lịch chỉ chạy trên main)
-  push:
-    branches: [toi-uu-thu-thap]
-    paths: [scripts/lay_quoc_te.py, .github/workflows/quoc-te.yml]
   workflow_dispatch:
     inputs:
       bu:

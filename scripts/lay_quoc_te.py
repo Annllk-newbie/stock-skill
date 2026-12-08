@@ -167,8 +167,16 @@ def cnbc(ma, ngay_bat_dau):
         ngay = dt.date.fromisoformat(t[:10])   # "2026-12-07T17:15:00.000-0500" hoặc "2026-12-07"
     except ValueError:
         raise RuntimeError(f"cnbc {ma}: không đọc được ngày {t!r}")
-    # KHÔNG dùng change_pct của CNBC: quanh giờ giao phiên nó về 0 (thử 08/12/2026); % tính từ số đã lưu ở các lần trước.
-    return {ngay: so(q["last"])}
+    # change_pct của CNBC về 0 khi sắp sang phiên mới (thử 08/12/2026): chỉ nhận khi khác 0 và giá đóng cửa hôm trước
+    # khác giá hiện tại; còn lại % tính từ số đã lưu ở các lần trước.
+    v = so(q["last"])
+    try:
+        cp, p0 = so(q.get("change_pct") or "0"), so(q.get("previous_day_closing") or "0")
+        if cp != 0 and p0 and p0 != v:
+            PCT[(f"cnbc:{ma}", ngay)] = cp
+    except ValueError:
+        pass
+    return {ngay: v}
 
 
 def treasury(cot, ngay_bat_dau):
