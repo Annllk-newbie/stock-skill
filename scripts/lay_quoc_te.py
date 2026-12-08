@@ -43,11 +43,11 @@ GIU_NGAY = 400
 # gia = lệch ≤ 0,5% (dầu, DXY, vàng). Cấp 1 (FRED chuỗi của Fed/Bộ Tài chính Mỹ, trang của chính Vietcombank): một nguồn là ✔.
 MUC = {
     "sp500":       ("S&P 500", "chi_so", ("America/New_York", 16, 0),
-                    [("cnbc", ".SPX", 2), ("wsj", "SPX", 2), ("yahoo", "^GSPC", 2), ("fred", "SP500", 2)]),
+                    [("cnbc", ".SPX", 2), ("yahoo", "^GSPC", 2), ("fred", "SP500", 2)]),
     "nasdaq":      ("Nasdaq Composite", "chi_so", ("America/New_York", 16, 0),
                     [("nasdaq", "COMP", 1), ("cnbc", ".IXIC", 2), ("yahoo", "^IXIC", 2), ("fred", "NASDAQCOM", 2)]),
     "dow":         ("Dow Jones", "chi_so", ("America/New_York", 16, 0),
-                    [("cnbc", ".DJI", 2), ("wsj", "DJIA", 2), ("yahoo", "^DJI", 2), ("fred", "DJIA", 2)]),
+                    [("cnbc", ".DJI", 2), ("yahoo", "^DJI", 2), ("fred", "DJIA", 2)]),
     "nikkei":      ("Nikkei 225", "chi_so", ("Asia/Tokyo", 15, 30),
                     [("nikkei", "N225", 1), ("cnbc", ".N225", 2), ("yahoo", "^N225", 2), ("fred", "NIKKEI225", 2)]),
     "hang_seng":   ("Hang Seng", "chi_so", ("Asia/Hong_Kong", 16, 10), [("yahoo", "^HSI", 2), ("cnbc", ".HSI", 2)]),
@@ -68,7 +68,8 @@ MUC = {
 # Nguồn (thử 08/12/2026 trên máy chủ GitHub): đọc được CNBC, treasury.gov, Cboe, Vietcombank; Yahoo (429) và FRED (hết giờ)
 # chặn máy chủ GitHub – vẫn giữ làm nguồn dự phòng; stooq đòi apikey → bỏ. CNBC chỉ có số MỚI NHẤT (một lần gọi cho mọi mã).
 # Nơi công bố gốc là cấp 1: Bộ Tài chính Mỹ (lợi suất), Cboe (VIX), Nasdaq (Nasdaq Composite), Nikkei Inc. (Nikkei 225).
-# Thử 08/12: nasdaq.com không có SPX/INDU (400), Cboe giá trong ngày 403 → bỏ. WSJ đang thử nghiệm.
+# Thử 08/12: nasdaq.com không có SPX/INDU (400), Cboe giá trong ngày (403), WSJ (401) → bỏ. Vì vậy S&P 500, Dow, DXY,
+# Hang Seng, Shanghai, Kospi, vàng hiện chỉ có CNBC (◐, "chưa xác nhận") khi Yahoo/FRED chặn máy chủ GitHub.
 KHAC_DINH_NGHIA = set()
 NGUONG = {"chi_so": 0.1, "loi_suat": 0.02, "gia": 0.5}
 
@@ -223,23 +224,6 @@ def nasdaq(ma, ngay_bat_dau):
     return out
 
 
-def wsj(ma, ngay_bat_dau):
-    """Bảng giá lịch sử của Wall Street Journal (thử nghiệm; trang có thể chặn máy chủ)."""
-    url = (f"https://www.wsj.com/market-data/quotes/index/{ma}/historical-prices/download?MOD_VIEW=page&num_rows=30"
-           f"&range_days=30&startDate={ngay_bat_dau:%m/%d/%Y}&endDate={dt.date.today():%m/%d/%Y}")
-    s = tai(url)
-    out = {}
-    for r in csv.DictReader(s.lstrip("\ufeff").splitlines()):
-        r = {k.strip(): v for k, v in r.items() if k}
-        try:
-            out[dt.datetime.strptime(r["Date"].strip(), "%m/%d/%y").date()] = so(r["Close"])
-        except (KeyError, ValueError, AttributeError):
-            continue
-    if not out:
-        raise RuntimeError(f"wsj {ma}: không đọc được bảng ({s[:60]!r})")
-    return out
-
-
 def nikkei(ma, ngay_bat_dau):
     """Bảng giá đóng cửa hằng ngày do Nikkei Inc. công bố (cấp 1)."""
     s = tai("https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv", cho_doc=30)
@@ -285,9 +269,9 @@ def vcb(ma, ngay_bat_dau):
 
 
 DOC = {"yahoo": yahoo, "fred": fred, "cnbc": cnbc, "treasury": treasury, "cboe": cboe,
-       "nasdaq": nasdaq, "nikkei": nikkei, "wsj": wsj}
+       "nasdaq": nasdaq, "nikkei": nikkei}
 TEN_NGUON = {"yahoo": "Yahoo Finance", "fred": "FRED", "vcb": "vietcombank.com.vn", "cnbc": "CNBC",
-             "treasury": "treasury.gov", "cboe": "Cboe", "nasdaq": "nasdaq.com", "wsj": "WSJ",
+             "treasury": "treasury.gov", "cboe": "Cboe", "nasdaq": "nasdaq.com",
              "nikkei": "indexes.nikkei.co.jp"}
 GIAN_CACH = {"yahoo": 1.5, "fred": 0.5, "nasdaq": 1.0}   # giây giữa hai lần gọi cùng nguồn (Yahoo trả 429 khi gọi dồn)
 
@@ -407,6 +391,8 @@ def main():
     a = ap.parse_args()
 
     bay_gio = dt.datetime.now(dt.timezone.utc)
+    if len({r["ngay"] for r in doc_csv(os.path.join(a.thu_muc, "quoc-te.csv"))}) < 40 and a.bu < 90:
+        a.bu = 90   # file còn ít lịch sử: lấy bù 90 ngày (nguồn có lịch sử: treasury, Cboe, Nikkei, nasdaq.com)
     bat_dau = (bay_gio - dt.timedelta(days=a.bu + 10)).date()   # thêm 10 ngày để tính % phiên đầu
     tu_ngay = (bay_gio - dt.timedelta(days=a.bu)).date()
     lay_luc = bay_gio.strftime("%Y-%m-%d %H:%M")
