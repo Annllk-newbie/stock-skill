@@ -1,7 +1,7 @@
 {
- "lay_luc_utc": "2026-12-08 21:18",
+ "lay_luc_utc": "2026-12-09 06:04",
  "nguon": {
-  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1794960000&period2=1796851114&interval=1d: HTTP Error 429: Too Many Requests",
+  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1795046400&period2=1796882650&interval=1d: HTTP Error 429: Too Many Requests",
   "yahoo:^IXIC": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 429: Too Many Requests)",
   "yahoo:^DJI": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "yahoo:^N225": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
@@ -13,7 +13,7 @@
   "yahoo:^VIX": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "yahoo:BZ=F": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "yahoo:GC=F": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
-  "fred:SP500": "LỖI: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-11-18: The read operation timed out",
+  "fred:SP500": "LỖI: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-11-19: The read operation timed out",
   "fred:NASDAQCOM": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (The read operation timed out)",
   "fred:DJIA": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "fred:NIKKEI225": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
@@ -22,59 +22,59 @@
   "fred:T5YIE": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "fred:VIXCLS": "LỖI: fred.stlouisfed.org: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "cnbc:.SPX": "ok (1 ngày, mới nhất 2026-12-08)",
-  "nasdaq:COMP": "ok (13 ngày, mới nhất 2026-12-07)",
+  "nasdaq:COMP": "ok (13 ngày, mới nhất 2026-12-08)",
   "cnbc:.IXIC": "ok (1 ngày, mới nhất 2026-12-08)",
   "cnbc:.DJI": "ok (1 ngày, mới nhất 2026-12-08)",
-  "nikkei:N225": "ok (14 ngày, mới nhất 2026-12-08)",
-  "cnbc:.N225": "ok (1 ngày, mới nhất 2026-12-08)",
-  "cnbc:.HSI": "ok (1 ngày, mới nhất 2026-12-08)",
-  "cnbc:.SSEC": "ok (1 ngày, mới nhất 2026-12-08)",
-  "cnbc:.KS11": "ok (1 ngày, mới nhất 2026-12-08)",
+  "nikkei:N225": "ok (13 ngày, mới nhất 2026-12-08)",
+  "cnbc:.N225": "ok (0 ngày, mới nhất —)",
+  "cnbc:.HSI": "ok (0 ngày, mới nhất —)",
+  "cnbc:.SSEC": "ok (0 ngày, mới nhất —)",
+  "cnbc:.KS11": "ok (0 ngày, mới nhất —)",
   "treasury:10 Yr": "ok (234 ngày, mới nhất 2026-12-08)",
-  "cnbc:US10Y": "ok (1 ngày, mới nhất 2026-12-08)",
+  "cnbc:US10Y": "ok (0 ngày, mới nhất —)",
   "treasury:2 Yr": "ok (234 ngày, mới nhất 2026-12-08)",
-  "cnbc:US2Y": "ok (1 ngày, mới nhất 2026-12-08)",
+  "cnbc:US2Y": "ok (0 ngày, mới nhất —)",
   "cnbc:.DXY": "ok (0 ngày, mới nhất —)",
-  "cboe:VIX": "ok (14 ngày, mới nhất 2026-12-07)",
-  "cnbc:.VIX": "ok (0 ngày, mới nhất —)",
+  "cboe:VIX": "ok (14 ngày, mới nhất 2026-12-08)",
+  "cnbc:.VIX": "ok (1 ngày, mới nhất 2026-12-08)",
   "cnbc:@GC.1": "ok (0 ngày, mới nhất —)",
   "vcb:USD": "ok (1 ngày, mới nhất 2026-12-09)"
  },
  "moi_nhat": {
   "nikkei": {
    "ngay": "2026-12-08",
-   "gia_tri": 60012.33,
-   "thay_doi_pct": 0.65,
+   "gia_tri": "60012.33",
+   "thay_doi_pct": "0.65",
    "nhan": "✔"
   },
   "ust10y": {
    "ngay": "2026-12-08",
-   "gia_tri": 5.01,
-   "thay_doi_pct": null,
+   "gia_tri": "5.01",
+   "thay_doi_pct": "",
    "nhan": "✔"
   },
   "ust2y": {
    "ngay": "2026-12-08",
-   "gia_tri": 4.83,
-   "thay_doi_pct": null,
+   "gia_tri": "4.83",
+   "thay_doi_pct": "",
    "nhan": "✔"
   },
   "vix": {
-   "ngay": "2026-12-07",
-   "gia_tri": 23.26,
-   "thay_doi_pct": 7.34,
+   "ngay": "2026-12-08",
+   "gia_tri": 21.83,
+   "thay_doi_pct": -6.15,
    "nhan": "✔"
   },
   "nasdaq": {
    "ngay": "2026-12-08",
-   "gia_tri": 24026.105,
+   "gia_tri": 24026.1,
    "thay_doi_pct": 0.84,
-   "nhan": "◐"
+   "nhan": "✔"
   },
   "dow": {
    "ngay": "2026-12-08",
-   "gia_tri": 50738.8,
-   "thay_doi_pct": 0.63,
+   "gia_tri": "50738.8",
+   "thay_doi_pct": "0.63",
    "nhan": "◐"
   },
   "dxy": {
@@ -85,26 +85,26 @@
   },
   "hang_seng": {
    "ngay": "2026-12-08",
-   "gia_tri": 22552.78,
-   "thay_doi_pct": 0.9,
+   "gia_tri": "22552.78",
+   "thay_doi_pct": "0.9",
    "nhan": "◐"
   },
   "kospi": {
    "ngay": "2026-12-08",
-   "gia_tri": 5328.41,
-   "thay_doi_pct": 2.0,
+   "gia_tri": "5328.41",
+   "thay_doi_pct": "2.0",
    "nhan": "◐"
   },
   "shanghai": {
    "ngay": "2026-12-08",
-   "gia_tri": 3639.595,
-   "thay_doi_pct": 1.08,
+   "gia_tri": "3639.595",
+   "thay_doi_pct": "1.08",
    "nhan": "◐"
   },
   "sp500": {
    "ngay": "2026-12-08",
-   "gia_tri": 7257.08,
-   "thay_doi_pct": 0.48,
+   "gia_tri": "7257.08",
+   "thay_doi_pct": "0.48",
    "nhan": "◐"
   },
   "vang": {
@@ -115,8 +115,8 @@
   },
   "usd_vcb_ban": {
    "ngay": "2026-12-09",
-   "gia_tri": 26230.0,
-   "thay_doi_pct": 0.0,
+   "gia_tri": 26180.0,
+   "thay_doi_pct": -0.19,
    "nhan": "✔"
   }
  }
