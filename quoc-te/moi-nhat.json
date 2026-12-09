@@ -1,7 +1,7 @@
 {
- "lay_luc_utc": "2026-12-09 06:04",
+ "lay_luc_utc": "2026-12-09 06:40",
  "nguon": {
-  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1795046400&period2=1796882650&interval=1d: HTTP Error 429: Too Many Requests",
+  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1795046400&period2=1796884811&interval=1d: HTTP Error 429: Too Many Requests",
   "yahoo:^IXIC": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 429: Too Many Requests)",
   "yahoo:^DJI": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "yahoo:^N225": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
@@ -61,14 +61,14 @@
   },
   "vix": {
    "ngay": "2026-12-08",
-   "gia_tri": 21.83,
-   "thay_doi_pct": -6.15,
+   "gia_tri": "21.83",
+   "thay_doi_pct": "-6.15",
    "nhan": "✔"
   },
   "nasdaq": {
    "ngay": "2026-12-08",
-   "gia_tri": 24026.1,
-   "thay_doi_pct": 0.84,
+   "gia_tri": "24026.1",
+   "thay_doi_pct": "0.84",
    "nhan": "✔"
   },
   "dow": {
