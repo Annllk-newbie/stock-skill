@@ -110,4 +110,6 @@ Lịch sử `on-dinh` (mới nhất ở cuối):
 - 2026-11-22 → `dc9be80` – đặt TẠM: bản chỉ lấy giá từ VND cuối cùng trước khi thêm nhật ký và chay.py. Chưa có lần chạy thật trọn vẹn trên bản này (bản chạy thật gần nhất, `3ef948d`, còn lấy giá KBS/Vietcap nên không dùng làm bản ổn định được). Sẽ được thay bằng commit đầu tiên ghi trong `ban-chay-tot.txt`.
 - 2026-12-08 → `678058d` – bản tin sáng chạy trọn không lỗi 01, 02, 03, 04 và 08/12 (`ban-chay-tot.txt`); dời trước khi sửa trên nhánh `toi-uu-thu-thap`.
 
-Mỗi thay đổi là một commit có ghi lý do. Muốn quay lại bản trước: `git revert`. Đổi bước, thêm script hay đổi file đầu vào/đầu ra thì sửa luôn sơ đồ này và danh sách tên bước ở mục "Nhật ký chạy" của `phien-chinh.md`.
+Mỗi thay đổi là một commit có ghi lý do. Muốn quay lại bản trước: `git revert`.
+
+**Cách đưa thay đổi lên (quyết định của người dùng 10/12/2026):** sửa nhỏ về hướng dẫn, quy tắc thu thập, sửa lỗi rõ ràng → Claude commit thẳng vào `main` (hoặc tạo PR rồi gộp ngay), không chờ người dùng xem trước, rồi báo lại đã đổi gì và commit nào. Lần chạy kế tiếp tự dùng bản mới vì bước 01 luôn clone `main`. Chỉ tạo PR chờ duyệt khi thay đổi lớn: đổi nguồn dữ liệu, đổi cách tính dự báo, thêm/bỏ bước hay agent, đổi lịch chạy. Đổi bước, thêm script hay đổi file đầu vào/đầu ra thì sửa luôn sơ đồ này và danh sách tên bước ở mục "Nhật ký chạy" của `phien-chinh.md`.
