@@ -1,7 +1,7 @@
 {
- "lay_luc_utc": "2026-12-11 11:06",
+ "lay_luc_utc": "2026-12-11 11:32",
  "nguon": {
-  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1795219200&period2=1797073616&interval=1d: HTTP Error 429: Too Many Requests",
+  "yahoo:^GSPC": "LỖI: https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1795219200&period2=1797075136&interval=1d: HTTP Error 429: Too Many Requests",
   "yahoo:^IXIC": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 429: Too Many Requests)",
   "yahoo:^DJI": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
   "yahoo:^N225": "LỖI: query1.finance.yahoo.com: bỏ qua sau 3 lần lỗi liên tiếp (trang chặn hoặc không phản hồi)",
@@ -43,8 +43,8 @@
  "moi_nhat": {
   "nikkei": {
    "ngay": "2026-12-11",
-   "gia_tri": 57564.61,
-   "thay_doi_pct": -3.76,
+   "gia_tri": "57564.61",
+   "thay_doi_pct": "-3.76",
    "nhan": "✔"
   },
   "ust10y": {
@@ -67,8 +67,8 @@
   },
   "nasdaq": {
    "ngay": "2026-12-10",
-   "gia_tri": 23334.34,
-   "thay_doi_pct": -3.03,
+   "gia_tri": "23334.34",
+   "thay_doi_pct": "-3.03",
    "nhan": "✔"
   },
   "dow": {
@@ -85,20 +85,20 @@
   },
   "hang_seng": {
    "ngay": "2026-12-11",
-   "gia_tri": 22227.41,
-   "thay_doi_pct": -0.88,
+   "gia_tri": "22227.41",
+   "thay_doi_pct": "-0.88",
    "nhan": "◐"
   },
   "kospi": {
    "ngay": "2026-12-11",
-   "gia_tri": 5064.32,
-   "thay_doi_pct": -5.36,
+   "gia_tri": "5064.32",
+   "thay_doi_pct": "-5.36",
    "nhan": "◐"
   },
   "shanghai": {
    "ngay": "2026-12-11",
-   "gia_tri": 3629.098,
-   "thay_doi_pct": -0.65,
+   "gia_tri": "3629.098",
+   "thay_doi_pct": "-0.65",
    "nhan": "◐"
   },
   "sp500": {
