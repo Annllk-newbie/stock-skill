@@ -506,6 +506,82 @@ def ve_bieu_do(gia, ma_list, p_out):
     plt.close(fig)
 
 
+VI_MO = {  # mục trong quoc-te.csv (nhánh du-lieu) -> (tên, kiểu, cột trong von-ngoai.csv)
+    "sp500": ("S&P 500", "chi_so", None), "nasdaq": ("Nasdaq", "chi_so", None),
+    "ust10y": ("Lợi suất Mỹ 10 năm", "loi_suat", "ust10y"), "ust2y": ("Lợi suất Mỹ 2 năm", "loi_suat", "ust2y"),
+    "dxy": ("DXY", "gia", "dxy"), "vix": ("VIX", "gia", "vix"),
+    "usd_vcb_ban": ("Giá bán USD Vietcombank", "dong", "usd_vnd_nh_ban"),
+}
+
+
+def doc_vi_mo(p, phien, so_ngay=5):
+    """Số vĩ mô mới nhất từng mục; bỏ số cũ hơn `so_ngay` ngày so với phiên, số ✖ hoặc giá trị ≤ 0."""
+    if not p or not os.path.exists(p):
+        return {}, ["số vĩ mô: không có file quoc-te.csv (⊘)"]
+    with open(p, newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r.get("muc") in VI_MO]
+    theo = {}
+    for r in rows:
+        theo.setdefault(r["muc"], []).append(r)
+    han = (dt.date.fromisoformat(phien) - dt.timedelta(days=so_ngay)).isoformat()
+    ra, ghi = {}, []
+    for muc, (ten, kieu, _) in VI_MO.items():
+        ds = sorted(theo.get(muc, []), key=lambda r: r["ngay"])
+        if not ds:
+            ghi.append(f"{ten}: chưa có số (⊘)")
+            continue
+        r = ds[-1]
+        try:
+            v = float(r["gia_tri"])
+        except ValueError:
+            v = 0
+        if r["ngay"] < han or v <= 0 or r.get("nhan") == "✖":
+            ghi.append(f"{ten}: số mới nhất ngày {ngay_vn(r['ngay'])} {r.get('nhan', '')} – không dùng (⊘)")
+            continue
+        muc_ra = {"ten": ten, "ngay": r["ngay"], "gia_tri": v, "nhan": r.get("nhan") or "◐",
+                  "nguon": r.get("nguon_1", "")}
+        if kieu == "loi_suat" and len(ds) > 1:
+            try:
+                muc_ra["thay_doi_dcb"] = round((v - float(ds[-2]["gia_tri"])) * 100)
+            except ValueError:
+                pass
+        elif r.get("thay_doi_pct"):
+            try:
+                muc_ra["thay_doi_pct"] = float(r["thay_doi_pct"])
+            except ValueError:
+                pass
+        ra[muc] = muc_ra
+    return ra, ghi
+
+
+def cau_vi_mo(vm):
+    """Các câu vĩ mô đã định dạng sẵn cho bản tin."""
+    def mo_ta(m, le=2):
+        x = vm[m]
+        if "thay_doi_dcb" in x:
+            d = x["thay_doi_dcb"]
+            tang = f"{'+' if d > 0 else '−'}{abs(d)} điểm cơ bản" if d else "đi ngang"
+            return f"{so_vn(x['gia_tri'])}% ({tang}) {x['nhan']}"
+        pt = f" ({pt_vn(x['thay_doi_pct'])})" if "thay_doi_pct" in x else ""
+        return f"{so_vn(x['gia_tri'], le)}{pt} {x['nhan']}"
+    cau = []
+    if "sp500" in vm or "nasdaq" in vm:
+        ngay = max(vm[m]["ngay"] for m in ("sp500", "nasdaq") if m in vm)
+        cau.append(f"Mỹ phiên {ngay_vn(ngay)}: " + ", ".join(
+            f"{vm[m]['ten']} {mo_ta(m)}" for m in ("sp500", "nasdaq") if m in vm))
+    if "ust10y" in vm or "ust2y" in vm:
+        cau.append("Lợi suất Mỹ: " + ", ".join(
+            f"{'10 năm' if m == 'ust10y' else '2 năm'} {mo_ta(m)}" for m in ("ust10y", "ust2y") if m in vm)
+            + f" (phiên {ngay_vn(vm.get('ust10y', vm.get('ust2y'))['ngay'])})")
+    if "dxy" in vm or "vix" in vm:
+        cau.append("; ".join(f"{vm[m]['ten']} {mo_ta(m)} ({ngay_vn(vm[m]['ngay'])})" for m in ("dxy", "vix") if m in vm))
+    if "usd_vcb_ban" in vm:
+        x = vm["usd_vcb_ban"]
+        pt = f" ({pt_vn(x['thay_doi_pct'])})" if "thay_doi_pct" in x else ""
+        cau.append(f"USD Vietcombank bán ra {so_vn(x['gia_tri'], 0)} đồng{pt} {x['nhan']} ({ngay_vn(x['ngay'])})")
+    return cau
+
+
 def lenh_phan_tich(a):
     ch = cau_hinh(a.data)
     ma = ch["ma"]
@@ -591,6 +667,34 @@ def lenh_phan_tich(a):
                              f"({so_vn((c - ng['gia_von']) * ng['so_luong'], 0)} nghìn đồng)").replace(",", ".", 1)
         cp[m] = muc
 
+    # số vĩ mô (GitHub Actions ghi vào nhánh du-lieu) + Brent/vàng của VND, ghi bổ sung vào von-ngoai.csv
+    vm, ghi_vm = doc_vi_mo(a.quoc_te, cuoi)
+    if p_vn:
+        with open(p_vn, newline="", encoding="utf-8") as f:
+            dr = csv.DictReader(f)
+            cot_vn, dong_vn = dr.fieldnames, list(dr)
+        dong = next((d for d in dong_vn if d["date"] == cuoi), None)
+        if dong is None:
+            dong = {c: "" for c in cot_vn}
+            dong["date"] = cuoi
+            dong_vn.append(dong)
+        them = []
+        for muc, (_, _, cot) in VI_MO.items():
+            if cot and muc in vm and not dong.get(cot):
+                dong[cot] = f"{vm[muc]['gia_tri']:g}"
+                them.append(f"{cot} {vm[muc]['nhan']} {vm[muc]['nguon']} ngày {vm[muc]['ngay']}")
+        for h in nap.get("hang_hoa", []):
+            cot = {"GEN1ST_BRENT_OIL": "brent", "SPOT_GOLDS": "vang"}.get(h["ma"])
+            if cot and cot in dong and not dong.get(cot):
+                dong[cot] = f"{h['gia']:g}"
+                them.append(f"{cot} ◐ VND cập nhật {h['cap_nhat']}")
+        if them:
+            dong["nguon"] = (dong.get("nguon", "") + "; vĩ mô: " + ", ".join(them)).lstrip("; ")
+        with open(os.path.join(a.out, "von-ngoai.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cot_vn)
+            w.writeheader()
+            w.writerows(dong_vn)
+
     diem = cham_du_bao(db_rows, gia)
     db_rows = [d for d in db_rows if d["ngay"] != cuoi] + moi_db
     with open(os.path.join(a.out, "du-bao.csv"), "w", newline="", encoding="utf-8") as f:
@@ -603,13 +707,13 @@ def lenh_phan_tich(a):
     if bd:
         ve_bieu_do(gia, bd, p_bd)
 
-    ra = {"thi_truong": thi_truong, "co_phieu": cp,
+    ra = {"thi_truong": thi_truong, "vi_mo": cau_vi_mo(vm), "co_phieu": cp,
           "hang_hoa": [f"{h['ten']} {so_vn(h['gia'])} ({pt_vn(h['thay_doi_pt'])}, cập nhật {ngay_vn(h['cap_nhat'])})"
                        for h in nap.get("hang_hoa", [])],
           "do_chinh_xac_du_bao": (f"{diem['trong_vung']}/{diem['so_du_bao']} lần giá thực nằm trong vùng 80% "
                                   f"(mục tiêu ~80%); Brier xác suất tăng {so_vn(diem['brier'])} (0,25 = đoán bừa)")
           if diem else "chưa đủ dự báo đến hạn để chấm",
-          "ghi_chu_du_lieu": nap.get("ghi_chu", []), "thong_bao_vnd": nap.get("thong_bao_vnd", []),
+          "ghi_chu_du_lieu": nap.get("ghi_chu", []) + ghi_vm, "thong_bao_vnd": nap.get("thong_bao_vnd", []),
           "bieu_do": p_bd if bd else None}
     with open(os.path.join(a.out, "tom-tat.json"), "w", encoding="utf-8") as f:
         json.dump(ra, f, ensure_ascii=False, indent=1)
@@ -623,6 +727,7 @@ def main():
     ap.add_argument("--out", default="ra")
     ap.add_argument("--lich")
     ap.add_argument("--vnd")
+    ap.add_argument("--quoc-te", dest="quoc_te", help="quoc-te.csv của nhánh du-lieu")
     a = ap.parse_args()
     if a.lenh == "thieu":
         if not a.lich:

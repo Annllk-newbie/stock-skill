@@ -15,6 +15,7 @@
 ```bash
 W=$HOME/bt && mkdir -p $W && cd $W
 git clone --depth 1 https://github.com/Annllk-newbie/stock-skill code
+git clone --depth 1 --branch du-lieu https://github.com/Annllk-newbie/stock-skill vimo   # số vĩ mô do GitHub Actions lấy lúc ~4h40
 ls /mnt/project/*.csv   # dữ liệu giá của Project; không có thì DỪNG
 ```
 Nạp công cụ VND bằng ToolSearch với truy vấn `mcp__VND__`, rồi gọi `mcp__VND__health`.
@@ -57,21 +58,24 @@ Mã thoát 2: gọi lại đúng lệnh VND bị báo lỗi một lần, chép l
 ## Bước 5. Phân tích
 
 ```bash
-python3 code/ban_tin.py phan-tich --out ra
+python3 code/ban_tin.py phan-tich --out ra --quoc-te vimo/quoc-te/quoc-te.csv
 ```
+Số vĩ mô (S&P 500, Nasdaq, lợi suất Mỹ 2 và 10 năm, DXY, VIX, giá bán USD Vietcombank) do workflow `quoc-te` trên GitHub lấy từ nguồn gốc (treasury.gov, Cboe, nasdaq.com, Vietcombank, CNBC) và gắn nhãn ✔/◐; script bỏ số cũ quá 5 ngày hoặc ✖ và ghi bổ sung vào `von-ngoai.csv`. Không tải được nhánh `du-lieu` thì vẫn chạy tiếp (bản tin ghi ⊘), không dừng.
+
 Ra `ra/tom-tat.json` (mọi con số đã định dạng kiểu Việt Nam), `ra/bieu-do-<phiên>.png`, `ra/du-bao.csv` (dự báo mới + chấm dự báo cũ). Đọc `tom-tat.json`; không đọc lại file CSV.
 
 ## Bước 6. Thu thập tin (một agent Haiku)
 
 Gọi công cụ Agent: `subagent_type` "general-purpose", `model` "haiku", `run_in_background` false, lời giao việc:
 
-> Thu thập tin có thể ảnh hưởng tới cổ phiếu MBB, TCB, CTG, HPG trong khoảng từ 15h ngày <phiên trước bản tin trước> đến bây giờ. Dùng WebSearch tối đa 8 lần (mode "standard"; nếu kết quả chỉ là bài cũ thì tìm lại một lần với mode "extended" và tên báo như cafef, vietstock, tinnhanhchungkhoan, vnexpress, sbv.gov.vn), WebFetch để mở bài khi cần đọc số. Chủ đề, theo thứ tự ưu tiên: (1) công bố và tin doanh nghiệp của 4 mã; (2) Ngân hàng Nhà nước: lãi suất, tỷ giá trung tâm, OMO, tín dụng; (3) Fed và thị trường Mỹ đêm qua: lợi suất 10 năm, DXY, phát biểu Fed; (4) thép: giá thép trong nước, quặng sắt, HRC, thuế phòng vệ thương mại; (5) dòng vốn ngoại, ETF; (6) Vingroup, Petrolimex, TKV, MWG, EVN, nhóm chứng khoán – chỉ khi tin có thể ảnh hưởng 4 mã trên. Chỉ nhận bài đăng trong khoảng thời gian trên. Trả về JSON, tối đa 10 mục: {"tin": câu tóm tắt bằng lời của bạn dưới 30 từ, "so_lieu": con số chính nếu có, "ma_lien_quan": [...], "nguon": [{"bao": tên, "url": link đã mở được, "gio_dang": thời điểm đăng}], "muc": "✔" nếu có nguồn chính thức (sbv.gov.vn, hsx.vn, federalreserve.gov, trang công ty, cơ quan nhà nước) hoặc hai nguồn độc lập khớp số, "◐" nếu một nguồn, "✖" nếu các nguồn mâu thuẫn}. Không chép nguyên văn bài báo. Không bịa link: không mở được thì bỏ mục đó.
+> Thu thập tin có thể ảnh hưởng tới cổ phiếu MBB, TCB, CTG, HPG trong khoảng từ 15h ngày <phiên trước bản tin trước> đến bây giờ. Dùng WebSearch tối đa 8 lần (mode "standard"; nếu kết quả chỉ là bài cũ thì tìm lại một lần với mode "extended" và tên báo như cafef, vietstock, tinnhanhchungkhoan, vnexpress, sbv.gov.vn), WebFetch để mở bài khi cần đọc số. Chủ đề, theo thứ tự ưu tiên: (1) công bố và tin doanh nghiệp của 4 mã; (2) Ngân hàng Nhà nước: tỷ giá trung tâm, lãi suất liên ngân hàng qua đêm, OMO bơm/hút ròng, tín dụng; (3) Fed: phát biểu, xác suất đổi lãi suất (không cần tìm lợi suất, DXY, VIX, chỉ số Mỹ – đã có số từ nhánh du-lieu); (4) thép: giá thép trong nước, quặng sắt, HRC, thuế phòng vệ thương mại; (5) dòng vốn ngoại, ETF; (6) Vingroup, Petrolimex, TKV, MWG, EVN, nhóm chứng khoán – chỉ khi tin có thể ảnh hưởng 4 mã trên. Chỉ nhận bài đăng trong khoảng thời gian trên. Trả về JSON, tối đa 10 mục: {"tin": câu tóm tắt bằng lời của bạn dưới 30 từ, "so_lieu": con số chính nếu có, "ma_lien_quan": [...], "nguon": [{"bao": tên, "url": link đã mở được, "gio_dang": thời điểm đăng}], "muc": "✔" nếu có nguồn chính thức (sbv.gov.vn, hsx.vn, federalreserve.gov, trang công ty, cơ quan nhà nước) hoặc hai nguồn độc lập khớp số, "◐" nếu một nguồn, "✖" nếu các nguồn mâu thuẫn}. Không chép nguyên văn bài báo. Không bịa link: không mở được thì bỏ mục đó.
 
 ## Bước 7. Viết bản tin (vừa một màn hình điện thoại, không bảng)
 
 ```
 Bản tin sáng <thứ> <dd/mm> · phiên <dd/mm>
 Thị trường: VN-Index <dong> (<pt>), VN30 <dong> (<pt>). Khối ngoại HOSE <mua/bán ròng> <x> tỷ; 5 phiên <y> tỷ.
+Vĩ mô: chép các câu trong `vi_mo` (giữ nguyên nhãn ✔/◐), nối thành 1–2 dòng; thêm Brent, vàng từ `hang_hoa`.
 MBB <dong> (<pt>): <một câu kỹ thuật từ vi_tri, rsi14, macd, kl_so_voi_tb20, chuoi_phien>. 6 phiên tới: 80% trong <vung_80>, xác suất tăng <xs_tang>. <vi_the nếu có>
 TCB …   CTG …   HPG …   (mỗi mã một đoạn ngắn như MBB)
 Đáng chú ý: tối đa 3 tin ✔ liên quan nhất, mỗi tin một câu, kèm tên báo.
