@@ -286,18 +286,18 @@ ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,l
 2026-12-01,vix,19.08,-12.68,✔,Cboe VIX,19.08,,,nguồn cấp 1,2026-12-07 23:51
 2026-12-02,nasdaq,24689.01,-0.45,✔,nasdaq.com COMP,24689.01,,,nguồn cấp 1,2026-12-07 23:55
 2026-12-02,nikkei,60632.73,0.46,✔,indexes.nikkei.co.jp N225,60632.73,,,nguồn cấp 1,2026-12-07 23:55
-2026-12-02,ust10y,5.07,,✔,treasury.gov 10 Yr,5.07,,,+1 điểm cơ bản so với 01/12; nguồn cấp 1,2026-12-12 11:29
-2026-12-02,ust2y,4.86,,✔,treasury.gov 2 Yr,4.86,,,+2 điểm cơ bản so với 01/12; nguồn cấp 1,2026-12-12 11:29
+2026-12-02,ust10y,5.07,,✔,treasury.gov 10 Yr,5.07,,,+1 điểm cơ bản so với 01/12; nguồn cấp 1,2026-12-12 11:49
+2026-12-02,ust2y,4.86,,✔,treasury.gov 2 Yr,4.86,,,+2 điểm cơ bản so với 01/12; nguồn cấp 1,2026-12-12 11:49
 2026-12-02,vix,18.21,-4.56,✔,Cboe VIX,18.21,,,nguồn cấp 1,2026-12-07 23:51
 2026-12-03,nasdaq,24773.02,0.34,✔,nasdaq.com COMP,24773.02,,,nguồn cấp 1,2026-12-07 23:55
 2026-12-03,nikkei,61609.9,1.61,✔,indexes.nikkei.co.jp N225,61609.9,,,nguồn cấp 1,2026-12-07 23:55
-2026-12-03,ust10y,5.08,,✔,treasury.gov 10 Yr,5.08,,,+1 điểm cơ bản so với 02/12; nguồn cấp 1,2026-12-12 11:29
-2026-12-03,ust2y,4.86,,✔,treasury.gov 2 Yr,4.86,,,+0 điểm cơ bản so với 02/12; nguồn cấp 1,2026-12-12 11:29
+2026-12-03,ust10y,5.08,,✔,treasury.gov 10 Yr,5.08,,,+1 điểm cơ bản so với 02/12; nguồn cấp 1,2026-12-12 11:49
+2026-12-03,ust2y,4.86,,✔,treasury.gov 2 Yr,4.86,,,+0 điểm cơ bản so với 02/12; nguồn cấp 1,2026-12-12 11:49
 2026-12-03,vix,18.46,1.37,✔,Cboe VIX,18.46,,,nguồn cấp 1,2026-12-07 23:51
 2026-12-04,nasdaq,24186.78,-2.37,✔,nasdaq.com COMP,24186.78,,,nguồn cấp 1,2026-12-07 23:55
 2026-12-04,nikkei,59944.73,-2.7,✔,indexes.nikkei.co.jp N225,59944.73,,,nguồn cấp 1,2026-12-07 23:55
-2026-12-04,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,-7 điểm cơ bản so với 03/12; nguồn cấp 1,2026-12-12 11:29
-2026-12-04,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,,,-7 điểm cơ bản so với 03/12; nguồn cấp 1,2026-12-12 11:29
+2026-12-04,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,-7 điểm cơ bản so với 03/12; nguồn cấp 1,2026-12-12 11:49
+2026-12-04,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,,,-7 điểm cơ bản so với 03/12; nguồn cấp 1,2026-12-12 11:49
 2026-12-04,vix,21.67,17.39,✔,Cboe VIX,21.67,,,nguồn cấp 1,2026-12-07 23:51
 2026-12-07,dow,50420.61,,◐,CNBC .DJI,50420.61,,,một nguồn,2026-12-08 00:02
 2026-12-07,dxy,104.644,,◐,CNBC .DXY,104.644,,,một nguồn,2026-12-08 00:02
@@ -307,7 +307,7 @@ ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,l
 2026-12-07,nikkei,59623.36,-0.54,✔,indexes.nikkei.co.jp N225,59623.36,CNBC .N225,59623.36,nguồn cấp 1,2026-12-07 23:59
 2026-12-07,shanghai,3600.621,,◐,CNBC .SSEC,3600.621,,,một nguồn,2026-12-08 00:02
 2026-12-07,sp500,7222.54,,◐,CNBC .SPX,7222.54,,,một nguồn,2026-12-08 00:02
-2026-12-07,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,+0 điểm cơ bản so với 04/12; nguồn cấp 1,2026-12-12 11:29
+2026-12-07,ust10y,5.01,,✔,treasury.gov 10 Yr,5.01,,,+0 điểm cơ bản so với 04/12; nguồn cấp 1,2026-12-12 11:49
 2026-12-07,ust2y,4.79,,✔,treasury.gov 2 Yr,4.79,CNBC US2Y,4.786,+0 điểm cơ bản so với 04/12; nguồn cấp 1,2026-12-08 00:02
 2026-12-07,vang,3803.9,,◐,CNBC @GC.1,3803.9,,,một nguồn,2026-12-08 00:02
 2026-12-07,vix,23.26,7.34,✔,Cboe VIX,23.26,,,nguồn cấp 1,2026-12-08 21:18
@@ -331,8 +331,8 @@ ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,l
 2026-12-09,shanghai,3635.071,-0.12,◐,CNBC .SSEC,3635.071,,,một nguồn,2026-12-10 00:00
 2026-12-09,sp500,7258.07,0.01,◐,CNBC .SPX,7258.07,,,một nguồn,2026-12-10 00:00
 2026-12-09,usd_vcb_ban,26180.0,-0.19,✔,vietcombank.com.vn USD,26180.0,,,cập nhật 13:34 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-09 06:40
-2026-12-09,ust10y,4.92,,✔,treasury.gov 10 Yr,4.92,,,-9 điểm cơ bản so với 08/12; nguồn cấp 1,2026-12-12 11:29
-2026-12-09,ust2y,4.78,,✔,treasury.gov 2 Yr,4.78,,,-5 điểm cơ bản so với 08/12; nguồn cấp 1,2026-12-12 11:29
+2026-12-09,ust10y,4.92,,✔,treasury.gov 10 Yr,4.92,,,-9 điểm cơ bản so với 08/12; nguồn cấp 1,2026-12-12 11:49
+2026-12-09,ust2y,4.78,,✔,treasury.gov 2 Yr,4.78,,,-5 điểm cơ bản so với 08/12; nguồn cấp 1,2026-12-12 11:49
 2026-12-09,vang,3858.9,1.5,◐,CNBC @GC.1,3858.9,,,một nguồn,2026-12-10 00:00
 2026-12-09,vix,20.73,-5.04,✔,Cboe VIX,20.73,,,nguồn cấp 1,2026-12-10 09:56
 2026-12-10,dow,49148.59,-3.13,◐,CNBC .DJI,49148.59,,,một nguồn,2026-12-11 02:32
@@ -344,8 +344,8 @@ ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,l
 2026-12-10,shanghai,3652.708,0.49,◐,CNBC .SSEC,3652.708,,,một nguồn,2026-12-10 09:56
 2026-12-10,sp500,7046.57,-2.91,◐,CNBC .SPX,7046.57,,,một nguồn,2026-12-11 02:32
 2026-12-10,usd_vcb_ban,26160.0,-0.08,✔,vietcombank.com.vn USD,26160.0,,,cập nhật 17:16 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-10 10:20
-2026-12-10,ust10y,4.93,,✔,treasury.gov 10 Yr,4.93,,,+1 điểm cơ bản so với 09/12; nguồn cấp 1,2026-12-12 11:29
-2026-12-10,ust2y,4.78,,✔,treasury.gov 2 Yr,4.78,,,+0 điểm cơ bản so với 09/12; nguồn cấp 1,2026-12-12 11:29
+2026-12-10,ust10y,4.93,,✔,treasury.gov 10 Yr,4.93,,,+1 điểm cơ bản so với 09/12; nguồn cấp 1,2026-12-12 11:49
+2026-12-10,ust2y,4.78,,✔,treasury.gov 2 Yr,4.78,,,+0 điểm cơ bản so với 09/12; nguồn cấp 1,2026-12-12 11:49
 2026-12-10,vang,3674.1,-1.91,◐,CNBC @GC.1,3674.1,,,một nguồn,2026-12-11 02:32
 2026-12-10,vix,26.23,26.53,✔,Cboe VIX,26.23,CNBC .VIX,26.23,nguồn cấp 1,2026-12-11 02:32
 2026-12-11,dow,48993.88,-0.31,◐,CNBC .DJI,48993.88,,,một nguồn,2026-12-12 11:29
@@ -357,7 +357,7 @@ ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,l
 2026-12-11,shanghai,3629.098,-0.65,◐,CNBC .SSEC,3629.098,,,một nguồn,2026-12-11 11:06
 2026-12-11,sp500,7066.17,0.28,◐,CNBC .SPX,7066.17,,,một nguồn,2026-12-12 11:29
 2026-12-11,usd_vcb_ban,26250.0,0.34,✔,vietcombank.com.vn USD,26250.0,,,cập nhật 21:24 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-11 14:27
-2026-12-11,ust10y,4.88,,✔,treasury.gov 10 Yr,4.88,CNBC US10Y,4.895,-5 điểm cơ bản so với 10/12; nguồn cấp 1,2026-12-12 11:29
-2026-12-11,ust2y,4.74,,✔,treasury.gov 2 Yr,4.74,,,-4 điểm cơ bản so với 10/12; nguồn cấp 1; CNBC US2Y lệch (4.761),2026-12-12 11:29
+2026-12-11,ust10y,4.88,,✔,treasury.gov 10 Yr,4.88,CNBC US10Y,4.895,-5 điểm cơ bản so với 10/12; nguồn cấp 1,2026-12-12 11:49
+2026-12-11,ust2y,4.74,,✔,treasury.gov 2 Yr,4.74,,,-4 điểm cơ bản so với 10/12; nguồn cấp 1; CNBC US2Y lệch (4.761),2026-12-12 11:49
 2026-12-11,vix,23.25,-11.36,✔,Cboe VIX,23.25,CNBC .VIX,23.25,nguồn cấp 1,2026-12-12 11:29
-2026-12-12,usd_vcb_ban,26250.0,0.0,✔,vietcombank.com.vn USD,26250.0,,,cập nhật 18:23 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-12 11:29
+2026-12-12,usd_vcb_ban,26250.0,0.0,✔,vietcombank.com.vn USD,26250.0,,,cập nhật 18:37 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-12 11:49
