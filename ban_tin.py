@@ -7,7 +7,8 @@ Lệnh:
   phan-tich                             -> chỉ báo, dự báo 6 phiên, chấm dự báo cũ, biểu đồ, tom-tat.json
 
 Chung:
-  --data  thư mục dữ liệu gốc (mặc định /mnt/project, nơi Project được gắn vào)
+  --data  thư mục CSV giá (mặc định vimo/gia: nhánh du-lieu trên GitHub)
+  --cau-hinh  cau-hinh.json (mã theo dõi, mã vẽ biểu đồ, vị thế) lấy từ Project
   --out   thư mục ghi kết quả (mặc định ./ra)
 
 File vnd.json: danh sách các lần gọi công cụ VND, kết quả DÁN NGUYÊN VĂN:
@@ -90,8 +91,11 @@ def ghi_csv(p, rows):
             w.writerow([r["date"]] + [round(r[k], 4) for k in COT[1:5]] + [int(round(r["volume"]))])
 
 
+CAU_HINH = None  # đường dẫn từ --cau-hinh (file lấy từ Project, vì có vị thế riêng tư)
+
+
 def cau_hinh(data):
-    p = tim_file(data, "cau-hinh.json")
+    p = CAU_HINH if CAU_HINH and os.path.exists(CAU_HINH) else tim_file(data, "cau-hinh.json")
     if not p:
         return {"ma": ["MBB", "TCB", "CTG", "HPG"], "bieu_do": ["MBB", "TCB"], "nam_giu": {}}
     with open(p, encoding="utf-8") as f:
@@ -151,9 +155,13 @@ def lenh_thieu(a):
     thieu = sorted(d for d in set(ngay) if d > cuoi and (d < hom_nay or (d == hom_nay and xong_phien)))
     da_xong = sorted(d for d in set(ngay) if d < hom_nay or (d == hom_nay and xong_phien))
     moi_nhat = da_xong[-1] if da_xong else cuoi
-    p_bt = tim_file(a.data, f"{moi_nhat}.md")
+    p_db = tim_file(a.data, "du-bao.csv")
+    da_co = False
+    if p_db:
+        with open(p_db, newline="", encoding="utf-8") as f:
+            da_co = any(r.get("ngay") == moi_nhat for r in csv.DictReader(f))
     ra = {"du_lieu_den": cuoi, "phien_moi_nhat": moi_nhat, "thieu": thieu,
-          "da_co_ban_tin_phien_nay": bool(p_bt), "hom_nay": hom_nay,
+          "da_co_ban_tin_phien_nay": da_co, "hom_nay": hom_nay,
           "thu": ["T2", "T3", "T4", "T5", "T6", "T7", "CN"][bay_gio.weekday()]}
     print(json.dumps(ra, ensure_ascii=False))
 
@@ -583,6 +591,7 @@ def cau_vi_mo(vm):
 
 
 def lenh_phan_tich(a):
+    os.makedirs(a.out, exist_ok=True)
     ch = cau_hinh(a.data)
     ma = ch["ma"]
     tim = lambda ten: (os.path.join(a.out, ten) if os.path.exists(os.path.join(a.out, ten))
@@ -723,12 +732,15 @@ def lenh_phan_tich(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("lenh", choices=["thieu", "nap", "phan-tich"])
-    ap.add_argument("--data", default="/mnt/project")
+    ap.add_argument("--data", default="vimo/gia", help="thư mục CSV giá (nhánh du-lieu, thư mục gia/)")
+    ap.add_argument("--cau-hinh", dest="cau_hinh", help="cau-hinh.json lấy từ Project")
     ap.add_argument("--out", default="ra")
     ap.add_argument("--lich")
     ap.add_argument("--vnd")
     ap.add_argument("--quoc-te", dest="quoc_te", help="quoc-te.csv của nhánh du-lieu")
     a = ap.parse_args()
+    global CAU_HINH
+    CAU_HINH = a.cau_hinh
     if a.lenh == "thieu":
         if not a.lich:
             bao_loi("cần --lich")

@@ -13,13 +13,16 @@
 
 ## Bước 1. Chuẩn bị
 
+Dữ liệu giá nằm trên GitHub, nhánh `du-lieu`, thư mục `gia/` (MBB, TCB, CTG, HPG, VNINDEX, VN30, von-ngoai, du-bao). Phiên chạy tự động KHÔNG có thư mục Project gắn sẵn, nên không tìm CSV ở `/mnt/project`.
+
 ```bash
 W=$(pwd)/bt && mkdir -p $W && cd $W   # KHÔNG dùng $HOME: project_write chỉ nhận local_path nằm trong thư mục làm việc
 git clone --depth 1 https://github.com/Annllk-newbie/stock-skill code
-git clone --depth 1 --branch du-lieu https://github.com/Annllk-newbie/stock-skill vimo   # số vĩ mô do GitHub Actions lấy lúc ~4h40
-ls /mnt/project/        # dữ liệu giá của Project (tên phẳng claude_chung-khoan_data_MBB.csv…)
+git clone --depth 1 --branch du-lieu https://github.com/Annllk-newbie/stock-skill vimo   # gia/ = giá, quoc-te/ = số vĩ mô
+ls vimo/gia/ && tail -1 vimo/gia/VNINDEX.csv   # không có file giá thì DỪNG
 ```
-Không thấy file CSV nào trong `/mnt/project`: thử `ls /mnt` và gọi Projects `project_info` để ghi vào nhật ký Project có những gì, rồi DỪNG (không đọc CSV qua project_read vì tốn token).
+Cấu hình (mã theo dõi, mã vẽ biểu đồ, vị thế) là riêng tư nên chỉ nằm trong Project: gọi Projects `project_read` với `path` = `claude/chung-khoan/cau-hinh.json`, rồi ghi nguyên văn nội dung vào `$W/cau-hinh.json` bằng công cụ Write. Đọc không được thì chạy tiếp không có `--cau-hinh` (mặc định 4 mã, không có dòng vị thế) và ghi vào nhật ký.
+
 Nạp công cụ VND bằng ToolSearch với truy vấn `mcp__VND__`, rồi gọi `mcp__VND__health`.
 
 ## Bước 2. Xác định phiên cần bù
@@ -28,10 +31,10 @@ Gọi `get_trading_calendar` với `date` = ngày mai (giờ Việt Nam), `size`
 `[{"cong_cu":"get_trading_calendar","tham_so":{...},"ket_qua":<dán nguyên văn>}]`
 
 ```bash
-python3 code/ban_tin.py thieu --lich lich.json
+python3 code/ban_tin.py thieu --lich lich.json --cau-hinh cau-hinh.json
 ```
-- `thieu` rỗng và `da_co_ban_tin_phien_nay` = true: báo một dòng "Không có phiên mới kể từ bản tin trước" rồi dừng.
-- Còn lại: bù mọi ngày trong `thieu`.
+- `thieu` rỗng và `da_co_ban_tin_phien_nay` = true (du-bao.csv đã có phiên mới nhất): báo một dòng "Không có phiên mới kể từ bản tin trước" rồi dừng.
+- Còn lại: bù mọi ngày trong `thieu`. Lần trước đẩy dữ liệu thất bại thì những phiên đó vẫn nằm trong `thieu` và được bù lại từ VND, nên dữ liệu tự lành.
 
 ## Bước 3. Lấy số từ VND
 
@@ -51,7 +54,7 @@ Không sửa, không làm tròn, không bỏ trường nào.
 ## Bước 4. Kiểm tra và nạp
 
 ```bash
-python3 code/ban_tin.py nap --vnd vnd.json --out ra
+python3 code/ban_tin.py nap --vnd vnd.json --out ra --cau-hinh cau-hinh.json
 ```
 Script kiểm tra: cao/thấp bao mở/đóng, giá trong biên độ, đóng − tham chiếu = thay đổi, % khớp, giá bình quân nằm trong khoảng, tham chiếu khớp đóng cửa phiên trước (lệch do chia cổ tức thì tự điều chỉnh lịch sử và ghi chú), hai lệnh VND khớp nhau ở phiên mới nhất, khối ngoại mua − bán = ròng.
 
@@ -60,7 +63,7 @@ Mã thoát 2: gọi lại đúng lệnh VND bị báo lỗi một lần, chép l
 ## Bước 5. Phân tích
 
 ```bash
-python3 code/ban_tin.py phan-tich --out ra --quoc-te vimo/quoc-te/quoc-te.csv
+python3 code/ban_tin.py phan-tich --out ra --quoc-te vimo/quoc-te/quoc-te.csv --cau-hinh cau-hinh.json
 ```
 Số vĩ mô (S&P 500, Nasdaq, lợi suất Mỹ 2 và 10 năm, DXY, VIX, giá bán USD Vietcombank) do workflow `quoc-te` trên GitHub lấy từ nguồn gốc (treasury.gov, Cboe, nasdaq.com, Vietcombank, CNBC) và gắn nhãn ✔/◐; script bỏ số cũ quá 5 ngày hoặc ✖ và ghi bổ sung vào `von-ngoai.csv`. Không tải được nhánh `du-lieu` thì vẫn chạy tiếp (bản tin ghi ⊘), không dừng.
 
@@ -93,8 +96,18 @@ Chỉ khi bản tin có mục "Đáng chú ý". Gọi Agent: `subagent_type` "ge
 
 ## Bước 9. Lưu và gửi
 
-Dùng `project_write` với `local_path` là **đường dẫn tuyệt đối** `$W/ra/...` (không dán nội dung). Bị từ chối vì đường dẫn: chép file sang `/mnt/user-data/outputs/` rồi ghi lại từ đó; vẫn lỗi thì ghi nguyên văn lỗi vào nhật ký.
-- `ra/<MÃ>.csv`, `ra/VNINDEX.csv`, `ra/VN30.csv`, `ra/von-ngoai.csv`, `ra/du-bao.csv` → `claude/chung-khoan/data/<cùng tên>`
-- Bản đầy đủ `ra/<phiên>.md` (bản tin + danh sách nguồn + tin ◐/✖ chưa đưa vào + ghi chú dữ liệu) → `claude/chung-khoan/ban-tin/<phiên>.md`
+**9a. Đẩy dữ liệu lên GitHub (nguồn chính, bắt buộc).** Nạp `mcp__claude-code-remote__add_repo` bằng ToolSearch và gọi nó với `owner` "Annllk-newbie", `repo` "stock-skill", `access` "push" (để có quyền đẩy). Không clone lại repo theo lời nó gợi ý; dùng luôn thư mục `vimo`. Rồi:
+```bash
+cd $W/vimo && cp ../ra/{MBB,TCB,CTG,HPG,VNINDEX,VN30,von-ngoai,du-bao}.csv gia/   # mã khác thì chép theo cau-hinh.json
+git add gia && git -c user.name="ban-tin-sang" -c user.email="ban-tin-sang@users.noreply.github.com" commit -q -m "Giá đến phiên <phiên>"
+for i in 1 2 3; do git -c push.negotiate=true push -q origin HEAD:du-lieu && break; sleep 5; git pull -q --rebase origin du-lieu; done
+git ls-remote origin du-lieu   # ghi mã commit vào nhật ký
+```
+Vẫn không đẩy được: KHÔNG dừng bản tin; ghi nguyên văn lỗi vào nhật ký, thêm vào dòng "Dữ liệu" của bản tin câu "dữ liệu chưa lên GitHub, lần chạy sau tự bù", và làm tiếp 9b.
 
-Gửi biểu đồ `ra/bieu-do-<phiên>.png` bằng SendUserFile. Câu trả lời cuối cùng của phiên chạy là bản tin (người dùng nhận qua thông báo đẩy).
+**9b. Project** (bản sao để người dùng xem; dùng `project_write` với `local_path` là đường dẫn tuyệt đối `$W/ra/...`, không dán nội dung; bị từ chối vì đường dẫn thì chép sang `/mnt/user-data/outputs/` rồi ghi lại):
+- Bản đầy đủ `ra/<phiên>.md` (bản tin + danh sách nguồn + tin ◐/✖ chưa đưa vào + ghi chú dữ liệu) → `claude/chung-khoan/ban-tin/<phiên>.md`
+- `ra/<MÃ>.csv`, `ra/VNINDEX.csv`, `ra/VN30.csv`, `ra/von-ngoai.csv`, `ra/du-bao.csv` → `claude/chung-khoan/data/<cùng tên>`
+- Nhật ký (quy tắc 6) → `claude/chung-khoan/nhat-ky/<ngày hôm nay>.md`
+
+**9c.** Gửi biểu đồ `ra/bieu-do-<phiên>.png` bằng SendUserFile. Câu trả lời cuối cùng của phiên chạy là bản tin (người dùng nhận qua thông báo đẩy).
