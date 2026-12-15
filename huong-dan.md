@@ -34,6 +34,7 @@ Gọi `get_trading_calendar` với `date` = ngày mai (giờ Việt Nam), `size`
 python3 code/ban_tin.py thieu --lich lich.json --cau-hinh cau-hinh.json
 ```
 - `thieu` rỗng và `da_co_ban_tin_phien_nay` = true (du-bao.csv đã có phiên mới nhất): báo một dòng "Không có phiên mới kể từ bản tin trước" rồi dừng.
+  **Trừ khi người dùng tự gõ yêu cầu chạy lại** (ví dụ "chạy lại bản tin", "làm lại bản tin sáng"): khi đó bỏ qua bước 3–4 (giá đã kiểm tra và đã lưu), chạy thẳng bước 5–8 trên dữ liệu đang có, ghi đè bản tin của phiên đó ở bước 9b; bước 9a chỉ đẩy `du-bao.csv` và `von-ngoai.csv` nếu có thay đổi. Phiên chạy theo lịch không bao giờ dùng chế độ này.
 - Còn lại: bù mọi ngày trong `thieu`. Lần trước đẩy dữ liệu thất bại thì những phiên đó vẫn nằm trong `thieu` và được bù lại từ VND, nên dữ liệu tự lành.
 
 ## Bước 3. Lấy số từ VND
