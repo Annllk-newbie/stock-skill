@@ -1,10 +1,10 @@
 {
- "lay_luc_utc": "2026-12-16 09:48",
+ "lay_luc_utc": "2026-12-16 19:24",
  "nguon": {
-  "cnbc:.SPX": "ok (1 ngày, mới nhất 2026-12-15)",
+  "cnbc:.SPX": "ok (0 ngày, mới nhất —)",
   "nasdaq:COMP": "ok (13 ngày, mới nhất 2026-12-15)",
-  "cnbc:.IXIC": "ok (1 ngày, mới nhất 2026-12-15)",
-  "cnbc:.DJI": "ok (1 ngày, mới nhất 2026-12-15)",
+  "cnbc:.IXIC": "ok (0 ngày, mới nhất —)",
+  "cnbc:.DJI": "ok (0 ngày, mới nhất —)",
   "nikkei:N225": "ok (15 ngày, mới nhất 2026-12-16)",
   "cnbc:.N225": "ok (1 ngày, mới nhất 2026-12-16)",
   "cnbc:.HSI": "ok (1 ngày, mới nhất 2026-12-16)",
@@ -18,7 +18,7 @@
   "cboe:VIX": "ok (14 ngày, mới nhất 2026-12-15)",
   "cnbc:.VIX": "ok (0 ngày, mới nhất —)",
   "cnbc:@GC.1": "ok (0 ngày, mới nhất —)",
-  "vcb:USD": "ok (1 ngày, mới nhất 2026-12-16)"
+  "vcb:USD": "ok (1 ngày, mới nhất 2026-12-17)"
  },
  "moi_nhat": {
   "nikkei": {
@@ -94,9 +94,9 @@
    "nhan": "◐"
   },
   "usd_vcb_ban": {
-   "ngay": "2026-12-16",
+   "ngay": "2026-12-17",
    "gia_tri": 26260.0,
-   "thay_doi_pct": 0.08,
+   "thay_doi_pct": 0.0,
    "nhan": "✔"
   }
  }
