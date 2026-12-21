@@ -1,49 +1,49 @@
 {
- "lay_luc_utc": "2026-12-19 01:12",
+ "lay_luc_utc": "2026-12-21 18:52",
  "nguon": {
-  "nasdaq:COMP": "LỖI: https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index&fromdate=2026-11-29&todate=2026-12-19&limit=60: The read operation timed out",
-  "cnbc:.SPX": "ok (1 ngày, mới nhất 2026-12-18)",
-  "cnbc:.IXIC": "ok (1 ngày, mới nhất 2026-12-18)",
-  "cnbc:.DJI": "ok (1 ngày, mới nhất 2026-12-18)",
-  "nikkei:N225": "ok (15 ngày, mới nhất 2026-12-18)",
-  "cnbc:.N225": "ok (1 ngày, mới nhất 2026-12-18)",
-  "cnbc:.HSI": "ok (1 ngày, mới nhất 2026-12-18)",
-  "cnbc:.SSEC": "ok (1 ngày, mới nhất 2026-12-18)",
-  "cnbc:.KS11": "ok (1 ngày, mới nhất 2026-12-18)",
+  "nasdaq:COMP": "LỖI: https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index&fromdate=2026-12-01&todate=2026-12-21&limit=60: The read operation timed out",
+  "cnbc:.SPX": "ok (0 ngày, mới nhất —)",
+  "cnbc:.IXIC": "ok (0 ngày, mới nhất —)",
+  "cnbc:.DJI": "ok (0 ngày, mới nhất —)",
+  "nikkei:N225": "ok (15 ngày, mới nhất 2026-12-21)",
+  "cnbc:.N225": "ok (1 ngày, mới nhất 2026-12-21)",
+  "cnbc:.HSI": "ok (1 ngày, mới nhất 2026-12-21)",
+  "cnbc:.SSEC": "ok (1 ngày, mới nhất 2026-12-21)",
+  "cnbc:.KS11": "ok (1 ngày, mới nhất 2026-12-21)",
   "treasury:10 Yr": "ok (242 ngày, mới nhất 2026-12-18)",
-  "cnbc:US10Y": "ok (1 ngày, mới nhất 2026-12-18)",
+  "cnbc:US10Y": "ok (0 ngày, mới nhất —)",
   "treasury:2 Yr": "ok (242 ngày, mới nhất 2026-12-18)",
-  "cnbc:US2Y": "ok (1 ngày, mới nhất 2026-12-18)",
-  "cnbc:.DXY": "ok (1 ngày, mới nhất 2026-12-18)",
-  "cboe:VIX": "ok (14 ngày, mới nhất 2026-12-17)",
-  "cnbc:.VIX": "ok (1 ngày, mới nhất 2026-12-18)",
-  "cnbc:@GC.1": "ok (1 ngày, mới nhất 2026-12-18)",
-  "vcb:USD": "ok (1 ngày, mới nhất 2026-12-19)"
+  "cnbc:US2Y": "ok (0 ngày, mới nhất —)",
+  "cnbc:.DXY": "ok (0 ngày, mới nhất —)",
+  "cboe:VIX": "ok (14 ngày, mới nhất 2026-12-18)",
+  "cnbc:.VIX": "ok (0 ngày, mới nhất —)",
+  "cnbc:@GC.1": "ok (0 ngày, mới nhất —)",
+  "vcb:USD": "ok (1 ngày, mới nhất 2026-12-22)"
  },
  "moi_nhat": {
   "nikkei": {
-   "ngay": "2026-12-18",
-   "gia_tri": "60482.35",
-   "thay_doi_pct": "1.2",
+   "ngay": "2026-12-21",
+   "gia_tri": 61438.76,
+   "thay_doi_pct": 1.58,
    "nhan": "✔"
   },
   "ust10y": {
    "ngay": "2026-12-18",
-   "gia_tri": 4.98,
-   "thay_doi_pct": null,
+   "gia_tri": "4.98",
+   "thay_doi_pct": "",
    "nhan": "✔"
   },
   "ust2y": {
    "ngay": "2026-12-18",
-   "gia_tri": 4.81,
-   "thay_doi_pct": null,
+   "gia_tri": "4.81",
+   "thay_doi_pct": "",
    "nhan": "✔"
   },
   "vix": {
    "ngay": "2026-12-18",
-   "gia_tri": "17.39",
-   "thay_doi_pct": "-14.67",
-   "nhan": "◐"
+   "gia_tri": 17.39,
+   "thay_doi_pct": -14.67,
+   "nhan": "✔"
   },
   "nasdaq": {
    "ngay": "2026-12-18",
@@ -64,21 +64,21 @@
    "nhan": "◐"
   },
   "hang_seng": {
-   "ngay": "2026-12-18",
-   "gia_tri": "22006.64",
-   "thay_doi_pct": "0.61",
+   "ngay": "2026-12-21",
+   "gia_tri": 22214.8,
+   "thay_doi_pct": 0.95,
    "nhan": "◐"
   },
   "kospi": {
-   "ngay": "2026-12-18",
-   "gia_tri": "5150.48",
-   "thay_doi_pct": "-0.06",
+   "ngay": "2026-12-21",
+   "gia_tri": 5290.34,
+   "thay_doi_pct": 2.72,
    "nhan": "◐"
   },
   "shanghai": {
-   "ngay": "2026-12-18",
-   "gia_tri": "3619.74",
-   "thay_doi_pct": "0.1",
+   "ngay": "2026-12-21",
+   "gia_tri": 3624.261,
+   "thay_doi_pct": 0.12,
    "nhan": "◐"
   },
   "sp500": {
@@ -94,9 +94,9 @@
    "nhan": "◐"
   },
   "usd_vcb_ban": {
-   "ngay": "2026-12-19",
-   "gia_tri": 26250.0,
-   "thay_doi_pct": 0.0,
+   "ngay": "2026-12-22",
+   "gia_tri": 26340.0,
+   "thay_doi_pct": 0.34,
    "nhan": "✔"
   }
  }
