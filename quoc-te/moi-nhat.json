@@ -1,102 +1,102 @@
 {
- "lay_luc_utc": "2026-12-21 18:52",
+ "lay_luc_utc": "2026-12-22 02:51",
  "nguon": {
-  "nasdaq:COMP": "LỖI: https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index&fromdate=2026-12-01&todate=2026-12-21&limit=60: The read operation timed out",
-  "cnbc:.SPX": "ok (0 ngày, mới nhất —)",
-  "cnbc:.IXIC": "ok (0 ngày, mới nhất —)",
-  "cnbc:.DJI": "ok (0 ngày, mới nhất —)",
-  "nikkei:N225": "ok (15 ngày, mới nhất 2026-12-21)",
-  "cnbc:.N225": "ok (1 ngày, mới nhất 2026-12-21)",
-  "cnbc:.HSI": "ok (1 ngày, mới nhất 2026-12-21)",
-  "cnbc:.SSEC": "ok (1 ngày, mới nhất 2026-12-21)",
-  "cnbc:.KS11": "ok (1 ngày, mới nhất 2026-12-21)",
-  "treasury:10 Yr": "ok (242 ngày, mới nhất 2026-12-18)",
-  "cnbc:US10Y": "ok (0 ngày, mới nhất —)",
-  "treasury:2 Yr": "ok (242 ngày, mới nhất 2026-12-18)",
-  "cnbc:US2Y": "ok (0 ngày, mới nhất —)",
-  "cnbc:.DXY": "ok (0 ngày, mới nhất —)",
-  "cboe:VIX": "ok (14 ngày, mới nhất 2026-12-18)",
-  "cnbc:.VIX": "ok (0 ngày, mới nhất —)",
-  "cnbc:@GC.1": "ok (0 ngày, mới nhất —)",
+  "nasdaq:COMP": "LỖI: https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index&fromdate=2026-12-02&todate=2026-12-22&limit=60: The read operation timed out",
+  "cnbc:.SPX": "ok (1 ngày, mới nhất 2026-12-21)",
+  "cnbc:.IXIC": "ok (1 ngày, mới nhất 2026-12-21)",
+  "cnbc:.DJI": "ok (1 ngày, mới nhất 2026-12-21)",
+  "nikkei:N225": "ok (14 ngày, mới nhất 2026-12-21)",
+  "cnbc:.N225": "ok (0 ngày, mới nhất —)",
+  "cnbc:.HSI": "ok (0 ngày, mới nhất —)",
+  "cnbc:.SSEC": "ok (0 ngày, mới nhất —)",
+  "cnbc:.KS11": "ok (0 ngày, mới nhất —)",
+  "treasury:10 Yr": "ok (243 ngày, mới nhất 2026-12-21)",
+  "cnbc:US10Y": "ok (1 ngày, mới nhất 2026-12-21)",
+  "treasury:2 Yr": "ok (243 ngày, mới nhất 2026-12-21)",
+  "cnbc:US2Y": "ok (1 ngày, mới nhất 2026-12-21)",
+  "cnbc:.DXY": "ok (1 ngày, mới nhất 2026-12-21)",
+  "cboe:VIX": "ok (14 ngày, mới nhất 2026-12-21)",
+  "cnbc:.VIX": "ok (1 ngày, mới nhất 2026-12-21)",
+  "cnbc:@GC.1": "ok (1 ngày, mới nhất 2026-12-21)",
   "vcb:USD": "ok (1 ngày, mới nhất 2026-12-22)"
  },
  "moi_nhat": {
   "nikkei": {
    "ngay": "2026-12-21",
-   "gia_tri": 61438.76,
-   "thay_doi_pct": 1.58,
+   "gia_tri": "61438.76",
+   "thay_doi_pct": "1.58",
    "nhan": "✔"
   },
   "ust10y": {
-   "ngay": "2026-12-18",
-   "gia_tri": "4.98",
-   "thay_doi_pct": "",
+   "ngay": "2026-12-21",
+   "gia_tri": 5.02,
+   "thay_doi_pct": null,
    "nhan": "✔"
   },
   "ust2y": {
-   "ngay": "2026-12-18",
-   "gia_tri": "4.81",
-   "thay_doi_pct": "",
+   "ngay": "2026-12-21",
+   "gia_tri": 4.86,
+   "thay_doi_pct": null,
    "nhan": "✔"
   },
   "vix": {
-   "ngay": "2026-12-18",
-   "gia_tri": 17.39,
-   "thay_doi_pct": -14.67,
+   "ngay": "2026-12-21",
+   "gia_tri": 17.0,
+   "thay_doi_pct": -2.24,
    "nhan": "✔"
   },
   "nasdaq": {
-   "ngay": "2026-12-18",
-   "gia_tri": "24888.179",
-   "thay_doi_pct": "1.92",
+   "ngay": "2026-12-21",
+   "gia_tri": 25017.284,
+   "thay_doi_pct": 0.52,
    "nhan": "◐"
   },
   "dow": {
-   "ngay": "2026-12-18",
-   "gia_tri": "49574.63",
-   "thay_doi_pct": "1.23",
+   "ngay": "2026-12-21",
+   "gia_tri": 49799.83,
+   "thay_doi_pct": 0.45,
    "nhan": "◐"
   },
   "dxy": {
-   "ngay": "2026-12-18",
-   "gia_tri": "106.441",
-   "thay_doi_pct": "0.37",
+   "ngay": "2026-12-21",
+   "gia_tri": 106.274,
+   "thay_doi_pct": 0.11,
    "nhan": "◐"
   },
   "hang_seng": {
    "ngay": "2026-12-21",
-   "gia_tri": 22214.8,
-   "thay_doi_pct": 0.95,
+   "gia_tri": "22214.8",
+   "thay_doi_pct": "0.95",
    "nhan": "◐"
   },
   "kospi": {
    "ngay": "2026-12-21",
-   "gia_tri": 5290.34,
-   "thay_doi_pct": 2.72,
+   "gia_tri": "5290.34",
+   "thay_doi_pct": "2.72",
    "nhan": "◐"
   },
   "shanghai": {
    "ngay": "2026-12-21",
-   "gia_tri": 3624.261,
-   "thay_doi_pct": 0.12,
+   "gia_tri": "3624.261",
+   "thay_doi_pct": "0.12",
    "nhan": "◐"
   },
   "sp500": {
-   "ngay": "2026-12-18",
-   "gia_tri": "7301.33",
-   "thay_doi_pct": "1.46",
+   "ngay": "2026-12-21",
+   "gia_tri": 7349.16,
+   "thay_doi_pct": 0.66,
    "nhan": "◐"
   },
   "vang": {
-   "ngay": "2026-12-18",
-   "gia_tri": "3675.1",
-   "thay_doi_pct": "-1.59",
+   "ngay": "2026-12-21",
+   "gia_tri": 3631.3,
+   "thay_doi_pct": -0.13,
    "nhan": "◐"
   },
   "usd_vcb_ban": {
    "ngay": "2026-12-22",
-   "gia_tri": 26340.0,
-   "thay_doi_pct": 0.34,
+   "gia_tri": 26320.0,
+   "thay_doi_pct": 0.27,
    "nhan": "✔"
   }
  }
