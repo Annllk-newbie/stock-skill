@@ -1,5 +1,5 @@
 {
- "lay_luc_utc": "2026-12-23 01:43",
+ "lay_luc_utc": "2026-12-23 02:12",
  "nguon": {
   "nasdaq:COMP": "LỖI: https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index&fromdate=2026-12-03&todate=2026-12-23&limit=60: The read operation timed out",
   "cnbc:.SPX": "ok (1 ngày, mới nhất 2026-12-22)",
@@ -41,25 +41,25 @@
   },
   "vix": {
    "ngay": "2026-12-22",
-   "gia_tri": 17.35,
-   "thay_doi_pct": 2.06,
+   "gia_tri": "17.35",
+   "thay_doi_pct": "2.06",
    "nhan": "◐"
   },
   "nasdaq": {
    "ngay": "2026-12-22",
-   "gia_tri": 24745.98,
-   "thay_doi_pct": -1.08,
+   "gia_tri": "24745.98",
+   "thay_doi_pct": "-1.08",
    "nhan": "◐"
   },
   "dow": {
    "ngay": "2026-12-22",
-   "gia_tri": 49781.23,
-   "thay_doi_pct": -0.04,
+   "gia_tri": "49781.23",
+   "thay_doi_pct": "-0.04",
    "nhan": "◐"
   },
   "dxy": {
    "ngay": "2026-12-22",
-   "gia_tri": 106.171,
+   "gia_tri": 106.168,
    "thay_doi_pct": 0.06,
    "nhan": "◐"
   },
@@ -83,14 +83,14 @@
   },
   "sp500": {
    "ngay": "2026-12-22",
-   "gia_tri": 7318.07,
-   "thay_doi_pct": -0.42,
+   "gia_tri": "7318.07",
+   "thay_doi_pct": "-0.42",
    "nhan": "◐"
   },
   "vang": {
    "ngay": "2026-12-22",
-   "gia_tri": 3613.0,
-   "thay_doi_pct": 0.16,
+   "gia_tri": 3614.2,
+   "thay_doi_pct": 0.19,
    "nhan": "◐"
   },
   "usd_vcb_ban": {
