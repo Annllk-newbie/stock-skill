@@ -1,5 +1,5 @@
 {
- "lay_luc_utc": "2026-12-26 01:43",
+ "lay_luc_utc": "2026-12-26 02:15",
  "nguon": {
   "nasdaq:COMP": "LỖI: https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index&fromdate=2026-12-06&todate=2026-12-26&limit=60: The read operation timed out",
   "cnbc:.SPX": "ok (1 ngày, mới nhất 2026-12-24)",
