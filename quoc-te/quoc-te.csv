@@ -468,10 +468,11 @@ ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,l
 2026-12-24,shanghai,3583.724,0.14,◐,CNBC .SSEC,3583.724,,,một nguồn,2026-12-24 16:24
 2026-12-24,sp500,7430.93,0.71,◐,CNBC .SPX,7430.93,,,một nguồn,2026-12-25 01:45
 2026-12-24,usd_vcb_ban,26150.0,-0.38,✔,vietcombank.com.vn USD,26150.0,,,cập nhật 23:21 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-24 16:24
-2026-12-24,ust10y,5.04,,✔,treasury.gov 10 Yr,5.04,CNBC US10Y,5.028,+1 điểm cơ bản so với 23/12; nguồn cấp 1,2026-12-25 16:29
-2026-12-24,ust2y,4.85,,✔,treasury.gov 2 Yr,4.85,CNBC US2Y,4.855,-1 điểm cơ bản so với 23/12; nguồn cấp 1,2026-12-25 16:29
+2026-12-24,ust10y,5.04,,✔,treasury.gov 10 Yr,5.04,CNBC US10Y,5.028,+1 điểm cơ bản so với 23/12; nguồn cấp 1,2026-12-26 01:43
+2026-12-24,ust2y,4.85,,✔,treasury.gov 2 Yr,4.85,CNBC US2Y,4.855,-1 điểm cơ bản so với 23/12; nguồn cấp 1,2026-12-26 01:43
 2026-12-24,vang,3651.5,0.91,◐,CNBC @GC.1,3651.5,,,một nguồn,2026-12-25 01:45
 2026-12-24,vix,14.82,-5.48,✔,Cboe VIX,14.82,CNBC .VIX,14.82,nguồn cấp 1,2026-12-25 02:28
 2026-12-25,nikkei,60245.04,-0.61,✔,indexes.nikkei.co.jp N225,60245.04,CNBC .N225,60245.04,nguồn cấp 1,2026-12-25 16:29
 2026-12-25,shanghai,3557.737,-0.73,◐,CNBC .SSEC,3557.737,,,một nguồn,2026-12-25 16:29
 2026-12-25,usd_vcb_ban,26100.0,-0.19,✔,vietcombank.com.vn USD,26100.0,,,cập nhật 23:15 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-25 16:29
+2026-12-26,usd_vcb_ban,26100.0,0.0,✔,vietcombank.com.vn USD,26100.0,,,cập nhật 08:39 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-26 01:43
