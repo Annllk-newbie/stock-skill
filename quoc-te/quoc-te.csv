@@ -476,3 +476,8 @@ ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,l
 2026-12-25,shanghai,3557.737,-0.73,◐,CNBC .SSEC,3557.737,,,một nguồn,2026-12-25 16:29
 2026-12-25,usd_vcb_ban,26100.0,-0.19,✔,vietcombank.com.vn USD,26100.0,,,cập nhật 23:15 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-25 16:29
 2026-12-26,usd_vcb_ban,26100.0,0.0,✔,vietcombank.com.vn USD,26100.0,,,cập nhật 09:12 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-26 02:15
+2026-12-28,hang_seng,22383.55,-1.38,◐,CNBC .HSI,22383.55,,,một nguồn,2026-12-28 19:57
+2026-12-28,kospi,5139.09,-2.05,◐,CNBC .KS11,5139.09,,,một nguồn,2026-12-28 19:57
+2026-12-28,nikkei,59947.27,-0.49,✔,indexes.nikkei.co.jp N225,59947.27,CNBC .N225,59947.27,nguồn cấp 1,2026-12-28 19:57
+2026-12-28,shanghai,3553.67,-0.11,◐,CNBC .SSEC,3553.67,,,một nguồn,2026-12-28 19:57
+2026-12-29,usd_vcb_ban,26160.0,0.23,✔,vietcombank.com.vn USD,26160.0,,,cập nhật 02:52 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-28 19:57
