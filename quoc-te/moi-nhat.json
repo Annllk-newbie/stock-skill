@@ -1,5 +1,5 @@
 {
- "lay_luc_utc": "2027-01-01 02:06",
+ "lay_luc_utc": "2027-01-01 02:41",
  "nguon": {
   "treasury:10 Yr": "LỖI: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_valu",
   "treasury:2 Yr": "LỖI: home.treasury.gov: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 404: Not Found)",
@@ -15,7 +15,7 @@
   "cnbc:US10Y": "ok (1 ngày, mới nhất 2026-12-31)",
   "cnbc:US2Y": "ok (1 ngày, mới nhất 2026-12-31)",
   "cnbc:.DXY": "ok (1 ngày, mới nhất 2026-12-31)",
-  "cboe:VIX": "ok (12 ngày, mới nhất 2026-12-30)",
+  "cboe:VIX": "ok (13 ngày, mới nhất 2026-12-31)",
   "cnbc:.VIX": "ok (1 ngày, mới nhất 2026-12-31)",
   "cnbc:@GC.1": "ok (1 ngày, mới nhất 2026-12-31)",
   "vcb:USD": "ok (1 ngày, mới nhất 2027-01-01)"
@@ -43,24 +43,24 @@
    "ngay": "2026-12-31",
    "gia_tri": 17.69,
    "thay_doi_pct": 5.17,
-   "nhan": "◐"
+   "nhan": "✔"
   },
   "nasdaq": {
    "ngay": "2026-12-31",
-   "gia_tri": 24493.168,
-   "thay_doi_pct": -0.96,
+   "gia_tri": "24493.168",
+   "thay_doi_pct": "-0.96",
    "nhan": "◐"
   },
   "dow": {
    "ngay": "2026-12-31",
-   "gia_tri": 49520.78,
-   "thay_doi_pct": -0.88,
+   "gia_tri": "49520.78",
+   "thay_doi_pct": "-0.88",
    "nhan": "◐"
   },
   "dxy": {
    "ngay": "2026-12-31",
-   "gia_tri": 107.44,
-   "thay_doi_pct": 0.37,
+   "gia_tri": "107.44",
+   "thay_doi_pct": "0.37",
    "nhan": "◐"
   },
   "hang_seng": {
@@ -83,14 +83,14 @@
   },
   "sp500": {
    "ngay": "2026-12-31",
-   "gia_tri": 7265.61,
-   "thay_doi_pct": -0.9,
+   "gia_tri": "7265.61",
+   "thay_doi_pct": "-0.9",
    "nhan": "◐"
   },
   "vang": {
    "ngay": "2026-12-31",
-   "gia_tri": 3588.9,
-   "thay_doi_pct": 1.56,
+   "gia_tri": "3588.9",
+   "thay_doi_pct": "1.56",
    "nhan": "◐"
   },
   "usd_vcb_ban": {
