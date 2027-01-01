@@ -521,8 +521,9 @@ ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,l
 2026-12-31,shanghai,3610.972,0.76,◐,CNBC .SSEC,3610.972,,,một nguồn,2026-12-31 17:06
 2026-12-31,sp500,7265.61,-0.9,◐,CNBC .SPX,7265.61,,,một nguồn,2027-01-01 02:06
 2026-12-31,usd_vcb_ban,26200.0,0.23,✔,vietcombank.com.vn USD,26200.0,,,cập nhật 23:54 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-31 17:06
-2026-12-31,ust10y,5.2,,◐,CNBC US10Y,5.2,,,một nguồn,2027-01-01 02:41
-2026-12-31,ust2y,4.983,,◐,CNBC US2Y,4.983,,,một nguồn,2027-01-01 02:41
+2026-12-31,ust10y,5.2,,◐,CNBC US10Y,5.2,,,một nguồn,2027-01-01 17:17
+2026-12-31,ust2y,4.983,,◐,CNBC US2Y,4.983,,,một nguồn,2027-01-01 17:17
 2026-12-31,vang,3588.9,1.56,◐,CNBC @GC.1,3588.9,,,một nguồn,2027-01-01 02:06
 2026-12-31,vix,17.69,5.17,✔,Cboe VIX,17.69,CNBC .VIX,17.69,nguồn cấp 1,2027-01-01 02:41
 2027-01-01,usd_vcb_ban,26200.0,0.0,✔,vietcombank.com.vn USD,26200.0,,,cập nhật 09:38 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2027-01-01 02:41
+2027-01-02,usd_vcb_ban,26200.0,0.0,✔,vietcombank.com.vn USD,26200.0,,,cập nhật 00:10 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2027-01-01 17:17

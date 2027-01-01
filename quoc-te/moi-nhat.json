@@ -1,5 +1,5 @@
 {
- "lay_luc_utc": "2027-01-01 02:41",
+ "lay_luc_utc": "2027-01-01 17:17",
  "nguon": {
   "treasury:10 Yr": "LỖI: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_valu",
   "treasury:2 Yr": "LỖI: home.treasury.gov: bỏ qua sau 3 lần lỗi liên tiếp (HTTP Error 404: Not Found)",
@@ -18,7 +18,7 @@
   "cboe:VIX": "ok (13 ngày, mới nhất 2026-12-31)",
   "cnbc:.VIX": "ok (1 ngày, mới nhất 2026-12-31)",
   "cnbc:@GC.1": "ok (1 ngày, mới nhất 2026-12-31)",
-  "vcb:USD": "ok (1 ngày, mới nhất 2027-01-01)"
+  "vcb:USD": "ok (1 ngày, mới nhất 2027-01-02)"
  },
  "moi_nhat": {
   "nikkei": {
@@ -41,8 +41,8 @@
   },
   "vix": {
    "ngay": "2026-12-31",
-   "gia_tri": 17.69,
-   "thay_doi_pct": 5.17,
+   "gia_tri": "17.69",
+   "thay_doi_pct": "5.17",
    "nhan": "✔"
   },
   "nasdaq": {
@@ -94,7 +94,7 @@
    "nhan": "◐"
   },
   "usd_vcb_ban": {
-   "ngay": "2027-01-01",
+   "ngay": "2027-01-02",
    "gia_tri": 26200.0,
    "thay_doi_pct": 0.0,
    "nhan": "✔"
