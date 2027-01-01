@@ -514,6 +514,15 @@ ngay,muc,gia_tri,thay_doi_pct,nhan,nguon_1,gia_tri_1,nguon_2,gia_tri_2,ghi_chu,l
 2026-12-30,ust2y,4.83,,✔,treasury.gov 2 Yr,4.83,,,-2 điểm cơ bản so với 29/12; nguồn cấp 1,2026-12-31 17:06
 2026-12-30,vang,3544.8,0.32,◐,CNBC @GC.1,3544.8,,,một nguồn,2026-12-31 02:32
 2026-12-30,vix,16.82,8.17,✔,Cboe VIX,16.82,CNBC .VIX,16.82,nguồn cấp 1,2026-12-31 02:32
+2026-12-31,dow,49520.78,-0.88,◐,CNBC .DJI,49520.78,,,một nguồn,2027-01-01 02:06
+2026-12-31,dxy,107.44,0.37,◐,CNBC .DXY,107.44,,,một nguồn,2027-01-01 02:06
 2026-12-31,hang_seng,22773.48,0.22,◐,CNBC .HSI,22773.48,,,một nguồn,2026-12-31 17:06
+2026-12-31,nasdaq,24493.168,-0.96,◐,CNBC .IXIC,24493.168,,,một nguồn,2027-01-01 02:06
 2026-12-31,shanghai,3610.972,0.76,◐,CNBC .SSEC,3610.972,,,một nguồn,2026-12-31 17:06
+2026-12-31,sp500,7265.61,-0.9,◐,CNBC .SPX,7265.61,,,một nguồn,2027-01-01 02:06
 2026-12-31,usd_vcb_ban,26200.0,0.23,✔,vietcombank.com.vn USD,26200.0,,,cập nhật 23:54 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2026-12-31 17:06
+2026-12-31,ust10y,5.2,,◐,CNBC US10Y,5.2,,,một nguồn,2027-01-01 02:06
+2026-12-31,ust2y,4.983,,◐,CNBC US2Y,4.983,,,một nguồn,2027-01-01 02:06
+2026-12-31,vang,3588.9,1.56,◐,CNBC @GC.1,3588.9,,,một nguồn,2027-01-01 02:06
+2026-12-31,vix,17.69,5.17,◐,CNBC .VIX,17.69,,,một nguồn,2027-01-01 02:06
+2027-01-01,usd_vcb_ban,26200.0,0.0,✔,vietcombank.com.vn USD,26200.0,,,cập nhật 08:51 giờ Việt Nam; nguồn cấp 1 (trang của chính ngân hàng),2027-01-01 02:06
